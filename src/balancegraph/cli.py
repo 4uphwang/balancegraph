@@ -24,7 +24,8 @@ def main() -> None:
     t.add_argument("action", choices=["check", "release", "gaps", "questions", "graph-check", "extra", "history"])
     t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
-    a.add_argument("action", choices=["make", "run", "score"])
+    a.add_argument("action", choices=["make", "run", "score", "export"])
+    a.add_argument("--offline", action="store_true", help="score: results/와 eval/gold_*.json만으로 채점(가공 데이터·API 불필요)")
     a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h", "graph3"], default="vector")
     a.add_argument("--per-type", type=int, default=0, help="꼴마다 앞에서 몇 문항(0이면 전부)")
     a.add_argument("--only", default=None, help="이 꼴만(예: history)")
@@ -133,9 +134,15 @@ def main() -> None:
                 qa.answer(args.system, qs, rag.Index(), b, out)
             finally:
                 print(f"{args.system}: {len(qs)}문항, 이번 호출 {b.calls}회 ${b.spent:.4f} → {out}")
+        elif args.action == "export":
+            print(qa.export(args.system, out), qa.GOLD, len(qa.gold_table()))
         else:
-            res = qa.score(out)
-            Path(f"reports/qa_{'v2_' if timeline.V2 else ''}{args.system}-haiku-5.5.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+            if args.offline:
+                res = qa.score(Path(f"results/qa/{'v2' if timeline.V2 else 'v1'}/{args.system}.jsonl"), offline=True)
+            else:
+                res = qa.score(out)
+                Path(f"reports/qa_{'v2_' if timeline.V2 else ''}{args.system}-haiku-5.5.json").write_text(
+                    json.dumps(res, ensure_ascii=False, indent=1))
             res.pop("rows")
             print(json.dumps(res, ensure_ascii=False, indent=1))
     elif args.cmd == "extract":

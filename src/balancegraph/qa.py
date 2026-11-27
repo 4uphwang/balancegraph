@@ -389,14 +389,16 @@ def _f1(pred: set, gold: set) -> float:
     return 0.0 if not tp else 2 * tp / (len(pred) + len(gold))
 
 
-def grade(q: dict, a: dict | None, ch: dict, rel: dict, nm_rev: dict) -> dict:
+def grade(q: dict, a: dict | None, ch: dict, rel: dict, nm_rev: dict, gold: dict | None = None) -> dict:
+    """gold가 있으면(오프라인 채점, eval/gold_*.json) 그 값을 쓰고, 없으면 가공 데이터에서 정답을 계산한다."""
+    tg = (lambda: gold["gold"]) if gold else (lambda: time_qa.gold(q, ch, rel))
     if not a:
         return {"ok": 0.0, "abstain": False, "invalid": True}
     t = q["qtype"]
     if a.get("unknown") and not (a.get("value") or a.get("entities") or a.get("prs") or a.get("yes_no") is not None):
         return {"ok": 0.0, "abstain": True}
     if t in ("before_pr", "as_of"):
-        g = timeline._norm(time_qa.gold(q, ch, rel))
+        g = timeline._norm(tg())
         v = a.get("value") or ""
         ok = value_eq(v, g, path=q["path"])
         if not ok and LENIENT_UNITS:  # 평가 수리: 정답이 단위 없는 수(150)인데 "150 moves"처럼 단위를 붙인 답
@@ -405,14 +407,16 @@ def grade(q: dict, a: dict | None, ch: dict, rel: dict, nm_rev: dict) -> dict:
                 ok = abs(float(m.group(1)) - g) <= 1e-6 * max(1, abs(g))
         return {"ok": float(ok)}
     if t == "in_release":
-        return {"ok": float(a.get("yes_no") is not None and a["yes_no"] == time_qa.gold(q, ch, rel))}
+        return {"ok": float(a.get("yes_no") is not None and a["yes_no"] == tg())}
     if t == "history":
-        g = set(time_qa.gold(q, ch, rel))
+        g = set(tg())
         p = set(a.get("prs") or [])
         return {"ok": float(p == g), "f1": _f1(p, g)}
     if t == "why":
         return {"ok": float(bool(set(a.get("prs") or []) & set(q["gold"])))}
     g = {x.split(":", 1)[1].lower() for x in q["gold"]}
+    if gold:
+        nm_rev = {k: set(v) for k, v in gold.get("names", {}).items()}
     preds = a.get("entities") or []
     hit: set[str] = set()
     for x in preds:  # id나 이름. 이름이면 그 이름을 가진 id 가운데 정답에 있는 것으로 본다
@@ -438,18 +442,77 @@ def dev_qids(per_type: int = 4) -> set[str]:
     return out
 
 
-def score(run_dir: Path) -> dict:
-    qs = {q["qid"]: q for q in all_questions()}
+def _records(src: Path) -> list[dict]:
+    """답 기록. 폴더(runs/qa/…, 문항마다 JSON) 또는 results/qa/…/<system>.jsonl(채점에 필요한 칸만)."""
+    if src.suffix == ".jsonl":
+        return [json.loads(line) for line in src.read_text().splitlines() if line.strip()]
+    return [json.loads(f.read_text()) for f in sorted(src.glob("*.json"))]
+
+
+GOLD = Path("eval/gold_v2.json" if timeline.V2 else "eval/gold_v1.json")
+
+
+def gold_table() -> dict:
+    """문항마다 정답 값(게임 데이터 값, CC BY-SA)과 실제 master 이력의 PR, 여러 단계 정답의 이름 → id. 가공 데이터가 있어야 만든다."""
+    qs = all_questions()
     ch = timeline.chains()
     rel = {r["pr"]: r["release"] for r in prepare.read("releases.jsonl")}
-    nm_rev: dict[str, set[str]] = defaultdict(set)
-    for uid, n in names().items():
-        nm_rev[n.lower()].add(uid.split(":", 1)[1].lower())
+    nm = names()
+    hp = prepare.OUT / timeline.HISTORY
+    full = json.loads(hp.read_text()) if hp.exists() else {}
+    out = {}
+    for q in qs:
+        row: dict = {}
+        if q["qtype"] in time_qa.CYPHER:
+            g = time_qa.gold(q, ch, rel)
+            row["gold"] = timeline._norm(g) if q["qtype"] in ("before_pr", "as_of") else g
+            if q["qtype"] == "history" and full:
+                evs = full.get(f"{q['entity']}|{q['path']}", {"events": []})["events"]
+                row["master_prs"] = sorted({e["pr"] for e in evs if not e["gone"]}, key=lambda x: (x is None, x or 0))
+        elif q["qtype"] != "why":
+            names_map: dict[str, list[str]] = defaultdict(list)
+            for uid in q["gold"]:
+                if uid in nm:
+                    names_map[nm[uid].lower()].append(uid.split(":", 1)[1].lower())
+            row["names"] = names_map
+        out[q["qid"]] = row
+    GOLD.write_text(json.dumps({"note": "qa score --offline용 정답 표. 값은 CDDA 게임 데이터(CC BY-SA 3.0)", "questions": out},
+                               ensure_ascii=False, indent=0))
+    return out
+
+
+SLIM = ("qid", "cost", "cypher", "cypher_error", "code_entities", "retrieved_prs")
+
+
+def export(system: str, src: Path) -> Path:
+    """답 기록에서 채점에 필요한 칸만 남겨 results/에 둔다(모델이 쓴 자유 문장 answer.answer와 질문 글은 뺀다)."""
+    dst = Path(f"results/qa/{'v2' if timeline.V2 else 'v1'}/{system}.jsonl")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    for rec in _records(src):
+        a = rec.get("answer")
+        slim = {k: rec[k] for k in SLIM if k in rec}
+        slim["answer"] = {k: a[k] for k in ("value", "yes_no", "entities", "prs", "unknown")} if a else None
+        lines.append(json.dumps(slim, ensure_ascii=False))
+    dst.write_text("\n".join(lines) + "\n")
+    return dst
+
+
+def score(run_dir: Path, offline: bool = False) -> dict:
+    qs = {q["qid"]: q for q in all_questions()}
+    gt = json.loads(GOLD.read_text())["questions"] if offline else None
+    ch, rel, nm_rev = {}, {}, defaultdict(set)
+    if not offline:
+        ch = timeline.chains()
+        rel = {r["pr"]: r["release"] for r in prepare.read("releases.jsonl")}
+        for uid, n in names().items():
+            nm_rev[n.lower()].add(uid.split(":", 1)[1].lower())
     rows = []
-    for f in sorted(run_dir.glob("*.json")):
-        rec = json.loads(f.read_text())
+    answers = {}
+    for rec in _records(run_dir):
         q = qs[rec["qid"]]
-        g = grade(q, rec.get("answer"), ch, rel, nm_rev)
+        answers[q["qid"]] = rec.get("answer") or {}
+        g = grade(q, rec.get("answer"), ch, rel, nm_rev, gold=gt[q["qid"]] if gt else None)
         rows.append({"qid": q["qid"], "qtype": q["qtype"], **g, "cost": rec["cost"],
                      "cypher_error": rec.get("cypher_error")})
     by = defaultdict(list)
@@ -460,14 +523,17 @@ def score(run_dir: Path) -> dict:
                       **({"f1": round(sum(r.get("f1", 0) for r in rs) / len(rs), 3)} if any("f1" in r for r in rs) else {})}
     # 3장 보강의 전체 이력으로 history 질문을 실제 master 기준으로도 채점한다(Balance PR만 본 정답은 13/20이 불완전)
     hp = prepare.OUT / timeline.HISTORY
-    if hp.exists():
-        full = json.loads(hp.read_text())
+    full = json.loads(hp.read_text()) if (not offline and hp.exists()) else None
+    if full is not None or gt:
         for r in rows:
             if r["qtype"] != "history":
                 continue
             q = qs[r["qid"]]
-            true = {e["pr"] for e in full.get(f"{q['entity']}|{q['path']}", {"events": []})["events"] if not e["gone"]}
-            a = (json.loads((run_dir / f"{q['qid']}.json").read_text()).get("answer") or {})
+            if gt:
+                true = set(gt[q["qid"]].get("master_prs", []))
+            else:
+                true = {e["pr"] for e in full.get(f"{q['entity']}|{q['path']}", {"events": []})["events"] if not e["gone"]}
+            a = answers[q["qid"]]
             r["ok_master"] = float(set(a.get("prs") or []) == true)
             r["f1_master"] = round(_f1(set(a.get("prs") or []), true), 3)
     dev = dev_qids()

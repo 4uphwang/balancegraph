@@ -1,0 +1,1344 @@
+{
+"note": "qa score --offline용 정답 표. 값은 CDDA 게임 데이터(CC BY-SA 3.0)",
+"questions": {
+"t000": {
+"gold": "750 ml"
+},
+"t001": {
+"gold": 9
+},
+"t002": {
+"gold": "You pop a melatonin tablet."
+},
+"t003": {
+"gold": "wire"
+},
+"t004": {
+"gold": "light_plus_battery_cell"
+},
+"t005": {
+"gold": "cutlass"
+},
+"t006": {
+"gold": 30
+},
+"t007": {
+"gold": "12 ml"
+},
+"t008": {
+"gold": "14 cm"
+},
+"t009": {
+"gold": 2
+},
+"t010": {
+"gold": 150
+},
+"t011": {
+"gold": "30 USD"
+},
+"t012": {
+"gold": "10 cm"
+},
+"t013": {
+"gold": 61
+},
+"t014": {
+"gold": "line"
+},
+"t015": {
+"gold": 3
+},
+"t016": {
+"gold": "4 kg"
+},
+"t017": {
+"gold": "line"
+},
+"t018": {
+"gold": "prof_quenching"
+},
+"t019": {
+"gold": 25
+},
+"t020": {
+"gold": 80
+},
+"t021": {
+"gold": "hand_bionic_basic_r"
+},
+"t022": {
+"gold": "prof_quenching"
+},
+"t023": {
+"gold": "prof_case_hardening"
+},
+"t024": {
+"gold": "light_disposable_cell"
+},
+"t025": {
+"gold": 20
+},
+"t026": {
+"gold": "prof_elastics"
+},
+"t027": {
+"gold": "3 h"
+},
+"t028": {
+"gold": 1
+},
+"t029": {
+"gold": 1.45
+},
+"t030": {
+"gold": "1845 g"
+},
+"t031": {
+"gold": "light_disposable_cell"
+},
+"t032": {
+"gold": "dry_rice_bag_plastic_3"
+},
+"t033": {
+"gold": "radio_tower_1"
+},
+"t034": {
+"gold": "prof_quenching"
+},
+"t035": {
+"gold": "prof_quenching"
+},
+"t036": {
+"gold": "prof_case_hardening"
+},
+"t037": {
+"gold": 5
+},
+"t038": {
+"gold": "3 h 40 m"
+},
+"t039": {
+"gold": "86 ml"
+},
+"t040": {
+"gold": "light_battery_cell"
+},
+"t041": {
+"gold": 20
+},
+"t042": {
+"gold": "light_battery_cell"
+},
+"t043": {
+"gold": 15
+},
+"t044": {
+"gold": 15
+},
+"t045": {
+"gold": "medium_battery_cell"
+},
+"t046": {
+"gold": "light_battery_cell"
+},
+"t047": {
+"gold": "470 ml"
+},
+"t048": {
+"gold": "light_plus_battery_cell"
+},
+"t049": {
+"gold": "2 h 10 m"
+},
+"t050": {
+"gold": "65 USD"
+},
+"t051": {
+"gold": "light_battery_cell"
+},
+"t052": {
+"gold": "6400 g"
+},
+"t053": {
+"gold": "light_battery_cell"
+},
+"t054": {
+"gold": "heavy_flashlight"
+},
+"t055": {
+"gold": 15
+},
+"t056": {
+"gold": "light_battery_cell"
+},
+"t057": {
+"gold": "flashlight"
+},
+"t058": {
+"gold": "medimedium_battery_cellum_atomic_battery_cell"
+},
+"t059": {
+"gold": "light_plus_battery_cell"
+},
+"t060": {
+"gold": "25 cm"
+},
+"t061": {
+"gold": "2 USD"
+},
+"t062": {
+"gold": "medium_battery_cell"
+},
+"t063": {
+"gold": "light_plus_battery_cell"
+},
+"t064": {
+"gold": "7500 ml"
+},
+"t065": {
+"gold": "2 h"
+},
+"t066": {
+"gold": "450 g"
+},
+"t067": {
+"gold": "flashlight"
+},
+"t068": {
+"gold": "dry_rice_various"
+},
+"t069": {
+"gold": 100
+},
+"t070": {
+"gold": "2 h 30 m"
+},
+"t071": {
+"gold": "light_disposable_cell"
+},
+"t072": {
+"gold": "4 W"
+},
+"t073": {
+"gold": "light_disposable_cell"
+},
+"t074": {
+"gold": 2
+},
+"t075": {
+"gold": "camera_pro"
+},
+"t076": {
+"gold": 15
+},
+"t077": {
+"gold": "medium_battery_cell"
+},
+"t078": {
+"gold": "medium_battery_cell"
+},
+"t079": {
+"gold": "dry_rice_bag_plastic_3"
+},
+"t080": {
+"gold": [
+74894,
+84479
+],
+"master_prs": [
+68758,
+71096,
+71187,
+71323,
+73277,
+74894,
+76326,
+79097,
+79471,
+79999,
+83308,
+84226,
+84479,
+84560,
+85702,
+87006
+]
+},
+"t081": {
+"gold": [
+87181,
+87252
+],
+"master_prs": [
+87181,
+87252
+]
+},
+"t082": {
+"gold": [
+86821,
+86894
+],
+"master_prs": [
+86821,
+86894
+]
+},
+"t083": {
+"gold": [
+84738,
+86146
+],
+"master_prs": [
+84738,
+84976,
+86146
+]
+},
+"t084": {
+"gold": [
+83004,
+83742
+],
+"master_prs": [
+83004,
+83742
+]
+},
+"t085": {
+"gold": [
+87144,
+87181
+],
+"master_prs": [
+87144,
+87181,
+87252
+]
+},
+"t086": {
+"gold": [
+75865,
+76029
+],
+"master_prs": [
+75865,
+76029
+]
+},
+"t087": {
+"gold": [
+87181,
+87252
+],
+"master_prs": [
+87181,
+87252
+]
+},
+"t088": {
+"gold": [
+75865,
+76029
+],
+"master_prs": [
+71346,
+75865,
+76029
+]
+},
+"t089": {
+"gold": [
+86735,
+86821
+],
+"master_prs": [
+80170,
+86735,
+86821
+]
+},
+"t090": {
+"gold": [
+86849,
+86972
+],
+"master_prs": [
+86821,
+86849,
+86972
+]
+},
+"t091": {
+"gold": [
+84245,
+85855
+],
+"master_prs": [
+84245
+]
+},
+"t092": {
+"gold": [
+71145,
+81455
+],
+"master_prs": [
+71145,
+80493,
+81455
+]
+},
+"t093": {
+"gold": [
+75865,
+76029
+],
+"master_prs": [
+75865,
+76029
+]
+},
+"t094": {
+"gold": [
+82604,
+85511
+],
+"master_prs": [
+72432,
+78367,
+82604,
+82794,
+85511
+]
+},
+"t095": {
+"gold": [
+81620,
+84815
+],
+"master_prs": [
+81620,
+84815
+]
+},
+"t096": {
+"gold": [
+83004,
+87185
+],
+"master_prs": [
+74392,
+83004,
+84775,
+87185
+]
+},
+"t097": {
+"gold": [
+87144,
+87181
+],
+"master_prs": [
+86911,
+87144,
+87181,
+87252
+]
+},
+"t098": {
+"gold": [
+76029,
+80496,
+81880
+],
+"master_prs": [
+69581,
+71205,
+71666,
+71936,
+73277,
+73993,
+74033,
+74221,
+74490,
+75548,
+75844,
+76029,
+76486,
+76759,
+78851,
+79471,
+79965,
+80042,
+80264,
+80496,
+80706,
+81000,
+81160,
+81655,
+81880,
+82989,
+83244,
+83361,
+83413,
+84455,
+85011,
+87124
+]
+},
+"t099": {
+"gold": [
+81625,
+84579
+],
+"master_prs": [
+73253,
+81625,
+84579
+]
+},
+"t100": {
+"gold": false
+},
+"t101": {
+"gold": true
+},
+"t102": {
+"gold": false
+},
+"t103": {
+"gold": true
+},
+"t104": {
+"gold": true
+},
+"t105": {
+"gold": false
+},
+"t106": {
+"gold": true
+},
+"t107": {
+"gold": false
+},
+"t108": {
+"gold": false
+},
+"t109": {
+"gold": true
+},
+"t110": {
+"gold": false
+},
+"t111": {
+"gold": false
+},
+"t112": {
+"gold": false
+},
+"t113": {
+"gold": false
+},
+"t114": {
+"gold": false
+},
+"t115": {
+"gold": false
+},
+"t116": {
+"gold": false
+},
+"t117": {
+"gold": false
+},
+"t118": {
+"gold": false
+},
+"t119": {
+"gold": true
+},
+"t120": {
+"gold": true
+},
+"t121": {
+"gold": false
+},
+"t122": {
+"gold": true
+},
+"t123": {
+"gold": false
+},
+"t124": {
+"gold": true
+},
+"t125": {
+"gold": true
+},
+"t126": {
+"gold": true
+},
+"t127": {
+"gold": false
+},
+"t128": {
+"gold": false
+},
+"t129": {
+"gold": true
+},
+"t130": {
+"gold": true
+},
+"t131": {
+"gold": true
+},
+"t132": {
+"gold": false
+},
+"t133": {
+"gold": true
+},
+"t134": {
+"gold": false
+},
+"t135": {
+"gold": true
+},
+"t136": {
+"gold": false
+},
+"t137": {
+"gold": true
+},
+"t138": {
+"gold": true
+},
+"t139": {
+"gold": true
+},
+"m000": {
+"names": {
+"tempered arm guard": [
+"armor_qt_armguard"
+],
+"tempered light arm guard": [
+"armor_qt_lightarmguard"
+]
+}
+},
+"m001": {
+"names": {
+"clay pellet": [
+"pebble_clay"
+],
+"clay canning pot": [
+"pot_canning_clay"
+]
+}
+},
+"m002": {
+"names": {
+"chitin cow armor": [
+"chitin_armor_cow"
+],
+"chitin horse armor": [
+"chitin_armor_horse"
+]
+}
+},
+"m003": {
+"names": {
+"pair of bronze vambraces": [
+"armguard_bronze"
+],
+"bronze tipped atlatl spear": [
+"bronze_atlatl_spear"
+],
+"pair of bronze greaves": [
+"legguard_bronze"
+],
+"bronze pike": [
+"pike_bronze"
+],
+"bronze spear": [
+"spear_bronze"
+],
+"dory": [
+"spear_dory"
+]
+}
+},
+"m004": {
+"names": {
+"pair of light survivor boots": [
+"boots_lsurvivor"
+],
+"pair of survivor boots": [
+"boots_survivor"
+],
+"pair of winter survivor boots": [
+"boots_wsurvivor"
+],
+"pair of faux fur winter survivor boots": [
+"boots_wsurvivor_nofur"
+],
+"kevlar firesuit": [
+"fsurvivor_jumpsuit"
+]
+}
+},
+"m005": {
+"names": {
+"medium steel arm guard": [
+"armor_mc_armguard"
+],
+"medium steel light arm guard": [
+"armor_mc_lightarmguard"
+]
+}
+},
+"m006": {
+"names": {
+"steel-plated kevlar jumpsuit": [
+"hsurvivor_jumpsuit"
+],
+"light kevlar jumpsuit": [
+"lsurvivor_jumpsuit"
+],
+"kevlar jumpsuit": [
+"survivor_jumpsuit"
+],
+"compression top": [
+"under_armor"
+],
+"compression shorts": [
+"under_armor_shorts"
+],
+"fur kevlar jumpsuit": [
+"wsurvivor_jumpsuit"
+],
+"faux fur kevlar jumpsuit": [
+"wsurvivor_jumpsuit_nofur"
+]
+}
+},
+"m007": {
+"names": {
+"electric lighter": [
+"electric_lighter"
+],
+"metal rpg die": [
+"metal_rpg_die"
+]
+}
+},
+"m008": {
+"names": {
+"high steel arm guard": [
+"armor_hc_armguard"
+],
+"high steel light arm guard": [
+"armor_hc_lightarmguard"
+],
+"flint and steel": [
+"flint_steel"
+],
+"national guard bayonet": [
+"knife_combat"
+],
+"usmc bayonet": [
+"knife_combat_marine"
+]
+}
+},
+"m009": {
+"names": {
+"small powder paper bag": [
+"bag_paper_powder"
+],
+"large powder paper bag": [
+"bag_paper_powder_bulk"
+],
+"generic hard bound fiction book": [
+"book_fict_hard_tpl"
+],
+"paperback novel": [
+"book_fict_soft_tpl"
+],
+"cigarette": [
+"cig_lit"
+],
+"cigar": [
+"cigar_lit"
+],
+"joint": [
+"joint_lit"
+],
+"paper wrapper": [
+"wrapper"
+]
+}
+},
+"m010": {
+"names": {
+"pro fishing rod": [
+"fishing_rod_professional"
+],
+"telescoping fishing rod (packed)": [
+"fishing_rod_tele_packed"
+],
+"lead": [
+"lead"
+]
+}
+},
+"m011": {
+"names": {
+"generic hard bound fiction book": [
+"book_fict_hard_tpl"
+],
+"egg carton": [
+"carton_egg"
+],
+"matchbook": [
+"matches"
+],
+"matchbox": [
+"ref_matches"
+],
+"survival match": [
+"survival_match"
+],
+"aluminum foil roll": [
+"wrapper_foil_roll"
+]
+}
+},
+"m012": {
+"names": {
+"wool cloak": [
+"cloak_wool"
+],
+"greatcoat": [
+"greatcoat"
+]
+}
+},
+"m013": {
+"names": {
+"slime": [
+"mon_blob"
+],
+"brain slime": [
+"mon_blob_brain"
+],
+"big slime": [
+"mon_blob_large"
+],
+"small slime": [
+"mon_blob_small"
+],
+"amoebic mold": [
+"mon_gelatin"
+],
+"slime microbian": [
+"mon_player_blob"
+],
+"slime ocularium": [
+"mon_slime_ocularium"
+]
+}
+},
+"m014": {
+"names": {
+"egg salad sandwich": [
+"sandwich_egg_salad"
+],
+"fluffernutter sandwich": [
+"sandwich_pbf"
+]
+}
+},
+"m015": {
+"names": {
+"riot chest guard": [
+"armor_riot_torso"
+],
+"pair of bifocal glasses": [
+"glasses_bifocal"
+],
+"pair of reading glasses": [
+"glasses_reading"
+],
+"heavy-duty flashlight (off)": [
+"heavy_flashlight"
+],
+"leg ammo pouch": [
+"legpouch_large"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m016": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m017": {
+"names": {
+"heavy battery": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity)": [
+"heavy_plus_battery_cell"
+],
+"scrap metal": [
+"scrap"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m018": {
+"names": {
+"flashlight (off)": [
+"flashlight"
+],
+"pair of bifocal glasses": [
+"glasses_bifocal"
+],
+"pair of reading glasses": [
+"glasses_reading"
+],
+"lighter": [
+"lighter"
+],
+"matchbook": [
+"matches"
+],
+"matchbox": [
+"ref_matches"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m019": {
+"names": {
+"dress": [
+"dress"
+],
+"ripped jeans": [
+"jeans_ripped"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"leather skirt": [
+"skirt_leather"
+],
+"long skirt": [
+"skirt_long"
+],
+"compression shorts": [
+"under_armor_shorts"
+]
+}
+},
+"m020": {
+"names": {
+"dress": [
+"dress"
+],
+"ripped jeans": [
+"jeans_ripped"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"leather skirt": [
+"skirt_leather"
+],
+"long skirt": [
+"skirt_long"
+],
+"compression shorts": [
+"under_armor_shorts"
+]
+}
+},
+"m021": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m022": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m023": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m024": {
+"names": {
+"heavy battery": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m025": {
+"names": {
+"scrap metal": [
+"scrap"
+]
+}
+},
+"m026": {
+"names": {
+"american flag": [
+"american_flag"
+],
+"summer hard hat": [
+"hat_hard_hooded"
+],
+"thermal electric balaclava": [
+"thermal_mask"
+],
+"pair of thermal electric socks": [
+"thermal_socks"
+],
+"headlamp": [
+"wearable_light"
+]
+}
+},
+"m027": {
+"names": {
+"flashlight (off)": [
+"flashlight"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m028": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m029": {
+"names": {
+"heavy battery": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m030": {
+"names": {
+"hardened heavy chestplate": [
+"armor_ch_heavy_chestplate"
+],
+"high steel heavy chestplate": [
+"armor_hc_heavy_chestplate"
+],
+"medium steel heavy chestplate": [
+"armor_mc_heavy_chestplate"
+],
+"tempered heavy chestplate": [
+"armor_qt_heavy_chestplate"
+]
+}
+},
+"m031": {
+"names": {
+"hardened light chestplate": [
+"armor_ch_light_chestplate"
+],
+"high steel light chestplate": [
+"armor_hc_light_chestplate"
+],
+"medium steel light chestplate": [
+"armor_mc_light_chestplate"
+],
+"tempered light chestplate": [
+"armor_qt_light_chestplate"
+]
+}
+},
+"m032": {
+"names": {
+"tainted blood": [
+"blood_tainted"
+],
+"dehydrated tainted meat": [
+"dry_meat_tainted"
+],
+"leech bark": [
+"meat_bark"
+],
+"alien fronds": [
+"meat_frond"
+]
+}
+},
+"m033": {
+"names": {
+"smartphone - flashlight": [
+"smart_phone_flashlight"
+],
+"smartphone (locked)": [
+"smart_phone_locked"
+],
+"smartphone (locked) - flashlight": [
+"smart_phone_locked_flashlight"
+],
+"smartphone - music": [
+"smartphone_music"
+]
+}
+},
+"m034": {
+"names": {
+"colossal crayfish": [
+"mon_crayfish_mega"
+],
+"oversized crayfish": [
+"mon_crayfish_small"
+]
+}
+},
+"m035": {
+"names": {}
+},
+"m036": {
+"names": {}
+},
+"m037": {
+"names": {
+"dusted skeletal zombie": [
+"mon_skeleton_dusted"
+],
+"skeletal executioner": [
+"mon_skeleton_executioner"
+],
+"fungal stalk skeleton": [
+"mon_skeleton_fungalize"
+],
+"fungal skeletal zombie": [
+"mon_skeleton_fungus"
+],
+"sawbones": [
+"mon_skeleton_medical"
+],
+"skeletal reaper": [
+"mon_skeleton_reaper"
+],
+"skeletal slasher": [
+"mon_skeleton_slasher"
+]
+}
+},
+"m038": {
+"names": {
+"ornate fur coat": [
+"art_coat"
+],
+"faux fur coat": [
+"coat_faux_fur"
+]
+}
+},
+"m039": {
+"names": {
+"pair of hardened brigandine gloves": [
+"ch_brigandine_hands"
+],
+"pair of high steel brigandine gloves": [
+"hc_brigandine_hands"
+],
+"pair of medium steel brigandine gloves": [
+"mc_brigandine_hands"
+],
+"pair of tempered brigandine gloves": [
+"qt_brigandine_hands"
+]
+}
+},
+"m040": {
+"names": {
+"shelf stable milk": [
+"milk_uht"
+],
+"chocolate milk": [
+"milk_choc"
+],
+"raw milk": [
+"milk_raw"
+],
+"reconstituted milk": [
+"milk_reconstituted"
+],
+"sweetened milk": [
+"sweet_milk"
+]
+}
+},
+"m041": {
+"names": {}
+},
+"m042": {
+"names": {}
+},
+"m043": {
+"names": {}
+},
+"m044": {
+"names": {
+"mercenary ghost": [
+"mon_xedra_soldier"
+],
+"hunter-killer zombie": [
+"mon_zombie_soldier_blackops_2"
+]
+}
+},
+"m045": {},
+"m046": {},
+"m047": {},
+"m048": {},
+"m049": {},
+"m050": {},
+"m051": {},
+"m052": {},
+"m053": {},
+"m054": {},
+"m055": {},
+"m056": {},
+"m057": {},
+"m058": {},
+"m059": {}
+}
+}
