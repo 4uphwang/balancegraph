@@ -50,7 +50,7 @@ def make(seed: int | None = None, n_each: int = 40) -> list[dict]:
         qs.append({"qtype": "as_of", "entity": uid, "path": path, "when": t, "where": when})
     # v2: history도 끝 값(수·문자열) 경로만. 'armor' 같은 목록 통째 경로는 하위 경로 변경까지 세야 하는지 모호했다
     hist = multi_scalar if timeline.V2 else multi
-    for (uid, path), cs in rng.sample(hist, min(n_each // 2, len(hist))):
+    for (uid, path), _cs in rng.sample(hist, min(n_each // 2, len(hist))):
         qs.append({"qtype": "history", "entity": uid, "path": path})
     rel = {r["pr"]: r for r in prepare.read("releases.jsonl")}
     prs = sorted(p for p in rel if p in test)
@@ -135,7 +135,7 @@ def check() -> dict:
     got = graph_answers(qs)
     by = defaultdict(lambda: [0, 0])
     bad = []
-    for q, g in zip(qs, got):
+    for q, g in zip(qs, got, strict=False):
         want = gold(q, ch, rel)
         want = want if q["qtype"] in ("history", "in_release") else _j(timeline._norm(want))
         ok = g == want

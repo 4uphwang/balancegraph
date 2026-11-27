@@ -50,7 +50,7 @@ def _value(data, uid: str, path: str):
     fam, eid = uid.split(":", 1)
     found = objects(data, "").get((fam, eid))
     if not found:
-        return None if path else None
+        return None
     if path == "":
         return True
     return timeline._norm(timeline.get(found[0], path))

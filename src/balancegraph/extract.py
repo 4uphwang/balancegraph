@@ -15,7 +15,6 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from . import llm, prepare
-from .fetch import RAW
 
 
 class Direction(str, Enum):
@@ -146,7 +145,7 @@ def run(model: str, prs: list[int], out_dir: Path, workers: int = 6, max_tokens:
         pr, cs = prs[n], comments.get(n, [])
         rec: dict = {"pr": n, "model": model, "prompt": PROMPT_VERSION, "input": "processed", "max_tokens": max_tokens}
         try:
-            for attempt in range(3):  # v2: 빈 답(deepseek에서 40건 중 2건)이면 다시 묻는다
+            for _attempt in range(3):  # v2: 빈 답(deepseek에서 40건 중 2건)이면 다시 묻는다
                 rep = llm.chat(model, SYSTEM, prepare.discussion(pr, cs), schema=schema, max_tokens=max_tokens)
                 if rep.text.strip():
                     break

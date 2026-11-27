@@ -9,9 +9,8 @@ from __future__ import annotations
 
 import json
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
-from .fetch import REPO, RAW, _client, _get
+from .fetch import RAW, REPO, _client, _get
 
 FILES = RAW / "files"
 SKIP_DIRS = ("data/json/mapgen", "data/json/mapgen_palettes", "data/json/overmap")

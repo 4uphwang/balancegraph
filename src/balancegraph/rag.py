@@ -41,7 +41,7 @@ def chunks() -> list[dict]:
         head = f"PR #{p['pr']}: {p['title']}"
         for key in SECTION_ORDER:
             text = p["sections"].get(key, "").strip()
-            if not text or key == "testing" and len(text) < 40:
+            if not text or (key == "testing" and len(text) < 40):
                 continue
             for k, piece in enumerate(_split(text)):
                 out.append({"pr": p["pr"], "part": f"body:{key}:{k}", "text": f"{head}\n[{key}]\n{piece}"})

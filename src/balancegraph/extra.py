@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import diff, prepare, snapshots, timeline
-from .fetch import REPO, RAW, _client, _get, fetch_pr
+from .fetch import RAW, REPO, _client, _get, fetch_pr
 
 QUERY = (f'repo:{REPO} is:pr is:merged label:"[JSON]" merged:2024-01-22..2026-06-06 -label:Mods '
          '-label:"Game: Balance" audit in:title')

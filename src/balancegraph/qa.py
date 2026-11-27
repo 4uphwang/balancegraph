@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import random
 import re
@@ -25,7 +26,7 @@ from pydantic import BaseModel
 
 from . import llm, prepare, time_qa, timeline
 from .extract import strict_schema
-from .graph import _j, driver
+from .graph import driver
 from .score import value_eq
 
 EVAL = Path("eval/multihop_questions_v2.json" if timeline.V2 else "eval/multihop_questions.json")
@@ -198,7 +199,7 @@ def run_cypher(session, cy: str) -> tuple[str, str | None]:
         return "", "write clause refused"
     try:
         rows = [dict(r) for r in session.run(cy, timeout=20)]
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         return "", str(e)[:300]
     out = json.dumps(rows[:50], ensure_ascii=False, default=str)
     return out[:6000], None
@@ -210,7 +211,7 @@ def run_cypher3(session, cy: str) -> tuple[str, str | None, list[str] | None]:
         return "", "write clause refused", None
     try:
         rows = [dict(r) for r in session.run(cy, timeout=20)]
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         return "", str(e)[:300], None
     uids = None
     if rows and "answer_uid" in rows[0]:
@@ -247,7 +248,7 @@ class Resolver:
     def __call__(self, question: str, k: int = 3) -> list[tuple[str, list[str]]]:
         q = question.lower()
         spans = []
-        for name, uids in self.by.items():  # 이름이 질문 안에 낱말 경계로 들어 있나(괄호 "(off)" 같은 것도 그대로)
+        for name, _uids in self.by.items():  # 이름이 질문 안에 낱말 경계로 들어 있나(괄호 "(off)" 같은 것도 그대로)
             if len(name) < 3 or name in _STOP:
                 continue
             i = q.find(name)
@@ -305,9 +306,9 @@ def facts(session, uids: list[str], max_paths: int = 20, outside: bool = False, 
             for o in session.run(FACTS_OUTSIDE, uids=[r["uid"]]):
                 by[o["path"]].append({"path": o["path"], "old": o["old"], "new": o["new"], "pr": o["pr"],
                                       "at": o["at"], "until": None, "release": "not a balance PR"})
-            for path, cs in by.items():
+            for cs in by.values():
                 cs.sort(key=lambda c: c["at"])
-                for a, b in zip(cs, cs[1:]):
+                for a, b in itertools.pairwise(cs):
                     a["until"] = b["at"]
         if not by:
             lines.append("  no direct balance changes recorded")
@@ -333,7 +334,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
     g3 = system_name == "graph3"
     recs = []
     with driver() as d, d.session(default_access_mode="READ") as s:
-        for q, t, h in zip(qs, texts, hits):
+        for q, t, h in zip(qs, texts, hits, strict=False):
             f = out / f"{q['qid']}.json"
             if f.exists():
                 recs.append(json.loads(f.read_text()))

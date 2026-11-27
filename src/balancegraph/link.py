@@ -13,7 +13,6 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 
-
 INDEX = Path("runs/name_index.json")
 LINK_VERSION = "v2"  # 채점 결과 파일 이름에 남긴다. v1: 정규화+유사도만, v2: 괄호·종류 설명 제거
 _DROP = re.compile(r"^(a |an |the |pairs? of |set of )")
@@ -91,7 +90,7 @@ def link(mention: str) -> list[str]:
 
 def mentioned(text: str, entity: str) -> bool:
     """토론 글에 엔티티 id나 이름이 그대로 나오는가(텍스트만으로 찾을 수 있는 상한 진단용)."""
-    idx, _ = index()
+    _idx, _ = index()
     t = " " + norm(text.replace("\n", " ")) + " "
     keys = [norm(entity)] + [k for k, ids in _names_of().get(entity, [])]
     return any(k and f" {k} " in t for k in keys)

@@ -72,7 +72,7 @@ def run(index, split: list[int], k: int = 50) -> dict:
     texts = [text(q, names) for q in qs]
     results = index.search(texts, k)
     rows = []
-    for q, t, res in zip(qs, texts, results):
+    for q, _t, res in zip(qs, texts, results, strict=False):
         ranked: list[int] = []
         for _, ch in res:
             if ch["pr"] not in ranked:

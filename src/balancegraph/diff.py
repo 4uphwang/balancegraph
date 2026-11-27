@@ -32,7 +32,7 @@ SKIP_TYPES = {
 COSMETIC = {
     "name", "description", "color", "symbol", "looks_like", "ascii_picture", "snippet_category",
     "bash_message", "sound", "sound_fail", "message", "msg", "info", "//", "//1", "//2", "//3", "//4",
-    "variants", "looks_like", "sprite", "revert_msg", "death_drops_message", "use_message",
+    "variants", "sprite", "revert_msg", "death_drops_message", "use_message",
     "type", "subtypes",  # 아이템 종류 이전(ARMOR → ITEM)은 밸런스 변경이 아니다
 }
 STRUCTURAL = {"proportional", "relative", "extend", "delete"}  # copy-from 자식의 덮어쓰기 연산자
@@ -150,7 +150,7 @@ def leaf_diff(a, b, path: str = ""):
     if KEYED and isinstance(a, list) and isinstance(b, list):
         ka, kb = list_keys(a), list_keys(b)
         if ka and kb:
-            da, db = dict(zip(ka, a)), dict(zip(kb, b))
+            da, db = dict(zip(ka, a, strict=False)), dict(zip(kb, b, strict=False))
             out = []
             for k in ka + [k for k in kb if k not in da]:
                 sub = f"{path}[{k}]"
@@ -175,7 +175,7 @@ def leaf_diff(a, b, path: str = ""):
     if (isinstance(a, list) and isinstance(b, list) and len(a) == len(b) and a
             and all(isinstance(x, dict) for x in a + b)):
         out = []
-        for i, (x, y) in enumerate(zip(a, b)):
+        for i, (x, y) in enumerate(zip(a, b, strict=False)):
             out += leaf_diff(x, y, f"{path}[{i}]")
         return out
     if isinstance(a, list) and isinstance(b, list) and sorted(map(json.dumps, a)) == sorted(map(json.dumps, b)):

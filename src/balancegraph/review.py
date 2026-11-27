@@ -10,7 +10,6 @@
 from __future__ import annotations
 
 import hashlib
-import html
 import json
 import random
 from collections import Counter, defaultdict
@@ -118,7 +117,7 @@ def score(labs: list[dict] | None = None) -> dict:
         ex = rec["extraction"]
         pred = set()
         gold = set(lab["missed_kinds"])
-        for item, j in zip(ex["rationales"], lab["rationales"]):
+        for item, j in zip(ex["rationales"], lab["rationales"], strict=False):
             r_n += 1
             pred.add(item["kind"])
             if j["verdict"] == "unsupported":
@@ -128,7 +127,7 @@ def score(labs: list[dict] | None = None) -> dict:
             r_kind += true_kind == item["kind"]
             conf[(item["kind"], true_kind)] += 1
             gold.add(true_kind)
-        for item, j in zip(ex["objections"], lab["objections"]):
+        for item, j in zip(ex["objections"], lab["objections"], strict=False):
             o_n += 1
             if j["verdict"] == "unsupported":
                 continue
@@ -290,7 +289,7 @@ def prelabel(model: str = "openrouter:openai/gpt-oss-120b@low", budget_usd: floa
             break
         rec = json.loads((RUN / f"{p}.json").read_text())
         ex = rec["extraction"]
-        listing = "\n".join([f"## Rationales"] + [f"{k}. [{r['kind']}] {r['summary']}" for k, r in enumerate(ex["rationales"])]
+        listing = "\n".join(["## Rationales"] + [f"{k}. [{r['kind']}] {r['summary']}" for k, r in enumerate(ex["rationales"])]
                             + ["## Objections"] + [f"{k}. [{o['outcome']}] {o['summary']}" for k, o in enumerate(ex["objections"])])
         user = prepare.discussion(prs[int(p)], cm[int(p)], limit=10**9) + "\n\n# Extraction to check\n" + listing
         row: dict = {"digest": _digest(rec)}
@@ -503,12 +502,12 @@ def judge_labels(name: str = "sonnet") -> list[dict]:
         j = v["judgement"]
         ex = json.loads((RUN / f"{p}.json").read_text())["extraction"]
         rs = []
-        for k, r in enumerate(ex["rationales"]):
+        for k, _r in enumerate(ex["rationales"]):
             lab = judge_label(j, "rationales", k)
             rs.append({"verdict": "unsupported", "kind": None} if lab == "unsupported"
                       else {"verdict": "supported", "kind": lab})
         os_ = []
-        for k, o in enumerate(ex["objections"]):
+        for k, _o in enumerate(ex["objections"]):
             lab = judge_label(j, "objections", k)
             os_.append({"verdict": "unsupported", "outcome": None} if lab == "unsupported"
                        else {"verdict": "supported", "outcome": lab})

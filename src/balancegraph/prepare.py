@@ -43,7 +43,7 @@ def clean_text(s: str) -> str:
 def sections(body: str) -> dict[str, str]:
     parts = _SECTION.split(body)
     out = {"preamble": parts[0].strip()} if parts[0].strip() else {}
-    for title, text in zip(parts[1::2], parts[2::2]):
+    for title, text in zip(parts[1::2], parts[2::2], strict=False):
         key = SECTION_KEYS.get(title.strip().lower(), "other")
         out[key] = (out.get(key, "") + "\n" + text.strip()).strip()
     return out

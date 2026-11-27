@@ -6,14 +6,14 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from .diff import load_gold
 from . import prepare
+from .diff import load_gold
 from .link import LINK_VERSION, mentioned
+from .score import aggregate, load_extractions, score_pr
 
 # 정답 판. g1: diff.build(raw에서 바로), g2: prepare 표(경로 보고 단위 해석, 봇 댓글 뺀 상한),
 # g3: 아이템 종류를 ITEM으로 묶음(0.I 종류 통합), 단위만 바뀐 값은 cosmetic
 GOLD_VERSION = "g3"
-from .score import aggregate, load_extractions, score_pr
 
 
 def gold_by_pr(inherited: bool = False) -> dict[int, list[dict]]:

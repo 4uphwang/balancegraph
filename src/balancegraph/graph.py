@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+import itertools
 import json
 import os
 from collections import defaultdict
@@ -110,7 +111,7 @@ def structure(by_id: dict[str, list[str]]) -> list[dict]:
         for r in prepare.read(f"snapshots/{ver}.jsonl"):
             o, src = r["obj"], f"{r['type']}:{r['id']}"
 
-            def add(rel, ids, prefer, role=""):
+            def add(rel, ids, prefer, role="", src=src, ver=ver):
                 for i in ids:
                     for dst in resolve(i, prefer):
                         if dst != src:
@@ -191,7 +192,7 @@ def load(extract_run: Path = EXTRACT_RUN) -> dict:
     nexts = []
     for rs in chain.values():
         rs.sort(key=lambda r: (r["merged_at"], r["pr"]))
-        for a, b in zip(rs, rs[1:]):
+        for a, b in itertools.pairwise(rs):
             a["valid_to"] = b["merged_at"]
             nexts.append({"a": a["uid"], "b": b["uid"]})
     # 릴리스 소속(release.py): master 머지 ≠ 릴리스 포함. 0.I는 2025-07-08에 갈라진 안정판이다.

@@ -27,3 +27,18 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 150  # 한국어 설명과 LLM 프롬프트 문자열은 나누지 않는다(나누면 프롬프트가 바뀐다)
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "RUF"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # 한국어 문서·주석의 가운뎃점(·) 등 모호 문자 경고
+  "E731",  # 짧은 한 줄 lambda는 그대로 둔다
+  "UP042",  # str+Enum은 pydantic 스키마 출력과 맞춰 둔다
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/balancegraph/review.py" = ["E501"]  # 검수 화면 HTML·프롬프트 문자열

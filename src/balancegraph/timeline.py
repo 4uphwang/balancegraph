@@ -14,11 +14,10 @@ k번째 변경의 새 값은 k번째 머지 시각부터 k+1번째 머지 시각
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
-
-import os
 
 from . import prepare
 from .diff import _elem_key, family, objects
@@ -124,7 +123,7 @@ def intervals(chain: list[dict]) -> list[dict]:
 
 
 def check(start: str = MASTER_START, end: str = MASTER_END) -> dict:
-    H, I = snapshot(start), snapshot(end)
+    H, snap_i = snapshot(start), snapshot(end)
     ch = chains()
     stat = defaultdict(lambda: [0, 0])  # 이름 -> [맞음, 전체]
     examples: dict[str, list] = defaultdict(list)
@@ -132,7 +131,7 @@ def check(start: str = MASTER_START, end: str = MASTER_END) -> dict:
     for (uid, path), cs in ch.items():
         kind = "entity" if path == "" else "attr"
         s = _snap_has(H, uid, path, _val(cs[0], "old"))
-        e = _snap_has(I, uid, path, _val(cs[-1], "new"))
+        e = _snap_has(snap_i, uid, path, _val(cs[-1], "new"))
         links = [_val(cs[k], "old") == _val(cs[k - 1], "new") for k in range(1, len(cs))]
         for name, ok in (("start", s), ("end", e)):
             stat[f"{kind}_{name}"][0] += ok

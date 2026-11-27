@@ -33,22 +33,22 @@ def _status(c, sha: str) -> str:
     return js["status"]
 
 
-def survived(pr: int, I: dict, rows: list[dict]) -> tuple[int, int]:
+def survived(pr: int, snap_i: dict, rows: list[dict]) -> tuple[int, int]:
     """그 PR의 직접 속성 변경 가운데 새 값이 0.I에 그대로 있는 수."""
     xs = [r for r in rows if r["pr"] == pr]
-    ok = sum(timeline._snap_has(I, f"{family(r['kind'])}:{r['entity']}", r["path"], r["new"]) for r in xs)
+    ok = sum(timeline._snap_has(snap_i, f"{family(r['kind'])}:{r['entity']}", r["path"], r["new"]) for r in xs)
     return ok, len(xs)
 
 
 def build() -> dict:
-    I = timeline.snapshot("0.I")
+    snap_i = timeline.snapshot("0.I")
     rows = [c for c in prepare.read("changes.jsonl") if not c["cosmetic"] and not c["inherited_from"] and c["path"]]
     out = []
     with _client() as c:
         for p in sorted(prepare.read("prs.jsonl"), key=lambda x: x["merged_at"]):
             raw = json.loads((Path("raw/prs") / f"{p['pr']}.json").read_text())
             st = _status(c, raw["merge_commit_sha"])
-            ok, n = survived(p["pr"], I, rows)
+            ok, n = survived(p["pr"], snap_i, rows)
             anc = st in ("ahead", "identical")  # 0.I가 그 커밋보다 앞서 있다 = 조상
             if anc:
                 rel = "0.I"
