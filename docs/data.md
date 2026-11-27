@@ -10,7 +10,11 @@
 | `entities.jsonl` | 40,802 | id, type(아이템은 ITEM으로 묶음), raw_types{버전: 원래 종류}, names, versions, files{버전: 경로}, copy_from{버전: 부모}, abstract | `Entity` |
 | `inherits.jsonl` | 14,767 | version, child, child_type, parent | `COPY_FROM` |
 | `snapshots/<버전>.jsonl` | 0.H 34,797 / 0.I 38,885 | id, type, obj(원본 객체) | `Version` 스냅샷 |
+| `releases.jsonl` | 348 | pr, merged_at, ancestor_of_0.I, survived, attr_changes, release | `RELEASED_IN`(3장) |
 | `changes.jsonl` | 11,617 (직접·cosmetic 아님 6,777) | pr, kind, entity, path, attr, op, old, new, old_std, new_std, dim, direction, cosmetic, inherited_from, file, merged_at | `Change` |
+
+3장에서 더 받은 원본(raw/, 커밋하지 않음): `raw/versions/master-2024-01-04`(0.H가 갈라진 master 커밋 f255964),
+`raw/versions/master-2026-06-06`(6840044), `raw/release/`(compare API 결과), `raw/gaps/`(표본 추적에 쓴 커밋 목록과 파일).
 
 ## 정리 규칙
 - 본문: 템플릿 주석(`<!-- -->`)을 지우고 `####` 절로 나눈다. Summary의 따옴표 안을 한 줄 요약으로 쓴다.

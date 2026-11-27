@@ -1,0 +1,926 @@
+{
+"seed": 20261127,
+"note": "id·경로·PR·시각만. 질문 글은 time_qa.text(), 정답은 time_qa.gold().",
+"questions": [
+{
+"qtype": "before_pr",
+"entity": "ITEM:boobytrap",
+"path": "use_action.moves",
+"pr": 81665,
+"qid": "t000"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:armor_qt_chestplate",
+"path": "proficiencies[5].proficiency",
+"pr": 86735,
+"qid": "t001"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:spear_shaft_sharpened",
+"path": "techniques",
+"pr": 77812,
+"qid": "t002"
+},
+{
+"qtype": "before_pr",
+"entity": "uncraft:kiln_done",
+"path": "components",
+"pr": 77139,
+"qid": "t003"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:union_suit",
+"path": "warmth",
+"pr": 74189,
+"qid": "t004"
+},
+{
+"qtype": "before_pr",
+"entity": "mutation:INTERSTICE_RESONANCE_2",
+"path": "vitamin_cost",
+"pr": 86340,
+"qid": "t005"
+},
+{
+"qtype": "before_pr",
+"entity": "vehicle_part:roller_drum",
+"path": "flags",
+"pr": 85283,
+"qid": "t006"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:hsurvivor_jumpsuit",
+"path": "volume",
+"pr": 85635,
+"qid": "t007"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:leg_sheath6",
+"path": "pocket_data[0].max_item_length",
+"pr": 77850,
+"qid": "t008"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:survivor_jumpsuit",
+"path": "pocket_data",
+"pr": 85635,
+"qid": "t009"
+},
+{
+"qtype": "before_pr",
+"entity": "MONSTER:mon_zllama",
+"path": "families",
+"pr": 75340,
+"qid": "t010"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:sandwich_pb",
+"path": "volume",
+"pr": 80955,
+"qid": "t011"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:stanag20",
+"path": "weight",
+"pr": 71540,
+"qid": "t012"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:eink_tablet_pc",
+"path": "volume",
+"pr": 76029,
+"qid": "t013"
+},
+{
+"qtype": "before_pr",
+"entity": "scenario:summer_advanced_start",
+"path": "start_of_cataclysm.day",
+"pr": 81492,
+"qid": "t014"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:kpf9mag",
+"path": "volume",
+"pr": 71540,
+"qid": "t015"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:cop_holster_field",
+"path": "entries",
+"pr": 71145,
+"qid": "t016"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:bhp9mag_13rd",
+"path": "weight",
+"pr": 71540,
+"qid": "t017"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:landmine",
+"path": "use_action.bury.moves",
+"pr": 81665,
+"qid": "t018"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:reloaded_50bmg",
+"path": "components",
+"pr": 72023,
+"qid": "t019"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:mp5mag_40rd",
+"path": "material",
+"pr": 71540,
+"qid": "t020"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:boots_survivor",
+"path": "armor[2].material",
+"pr": 85635,
+"qid": "t021"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:armor_ch_armguard",
+"path": "proficiencies[6].proficiency",
+"pr": 86735,
+"qid": "t022"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:reloaded_4570_sp",
+"path": "components",
+"pr": 72023,
+"qid": "t023"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:hamburger_wheat_free",
+"path": "components",
+"pr": 73439,
+"qid": "t024"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:medieval",
+"path": "entries",
+"pr": 81343,
+"qid": "t025"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:integrated_horns_curled",
+"path": "techniques",
+"pr": 85269,
+"qid": "t026"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_rapier",
+"path": "steps[0].time",
+"pr": 86972,
+"qid": "t027"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_mace",
+"path": "steps[1].time",
+"pr": 86972,
+"qid": "t028"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:HOOVES_KICK_CRIT_AGAINST_LARGE",
+"path": "flat_bonuses[0].scale",
+"pr": 85269,
+"qid": "t029"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_tiresuit",
+"path": "flags",
+"pr": 80260,
+"qid": "t030"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:carver_on",
+"path": "power_draw",
+"pr": 76029,
+"qid": "t031"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:SUS_evac_shelter_supply_closet",
+"path": "entries[4].item",
+"pr": 75865,
+"qid": "t032"
+},
+{
+"qtype": "before_pr",
+"entity": "martial_art:style_aikido",
+"path": "static_buffs[1].flat_bonuses[0].scale",
+"pr": 84178,
+"qid": "t033"
+},
+{
+"qtype": "before_pr",
+"entity": "proficiency:prof_wp_hymenoptera",
+"path": "time_to_learn",
+"pr": 75340,
+"qid": "t034"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:reloaded_338lapua_fmjbt",
+"path": "components",
+"pr": 72023,
+"qid": "t035"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:fancy_rifle_cartridge_necklace",
+"path": "components",
+"pr": 76204,
+"qid": "t036"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:matchhead_30carbine_jsp",
+"path": "components",
+"pr": 74722,
+"qid": "t037"
+},
+{
+"qtype": "before_pr",
+"entity": "nested_category:nested_boots_survivor",
+"path": "nested_category_data",
+"pr": 85635,
+"qid": "t038"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:reloaded_762_51_incendiary",
+"path": "components",
+"pr": 72023,
+"qid": "t039"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:resonance_measurement_device",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-08-26T00:00:00Z",
+"where": "before",
+"qid": "t040"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:gobag_contents",
+"path": "items[16].item",
+"when": "2024-08-26T19:43:26Z",
+"where": "between",
+"qid": "t041"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:ch_steel_staff",
+"path": "tools",
+"when": "2026-04-29T07:27:07Z",
+"where": "between",
+"qid": "t042"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_heavy_leg_guard",
+"path": "armor[0].encumbrance",
+"when": "2026-05-25T10:58:21Z",
+"where": "between",
+"qid": "t043"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:mil_armor",
+"path": "items",
+"when": "2025-08-14T12:55:07Z",
+"where": "after",
+"qid": "t044"
+},
+{
+"qtype": "as_of",
+"entity": "terrain:t_drystone_wall_half",
+"path": "flags",
+"when": "2024-11-19T14:52:17Z",
+"where": "between",
+"qid": "t045"
+},
+{
+"qtype": "as_of",
+"entity": "weather_type:fog",
+"path": "priority",
+"when": "2025-12-20T00:00:00Z",
+"where": "before",
+"qid": "t046"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:lucern_hammer",
+"path": "steps[10].time",
+"when": "2026-05-05T00:00:00Z",
+"where": "before",
+"qid": "t047"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:hood_wsurvivor",
+"path": "material",
+"when": "2024-11-24T00:00:00Z",
+"where": "before",
+"qid": "t048"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:sloppyjoe",
+"path": "components",
+"when": "2024-12-10T08:20:47Z",
+"where": "after",
+"qid": "t049"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:longguns_cop_in_field_no_gun",
+"path": "items",
+"when": "2024-01-25T05:18:06Z",
+"where": "between",
+"qid": "t050"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight",
+"path": "longest_side",
+"when": "2024-09-01T00:00:00Z",
+"where": "before",
+"qid": "t051"
+},
+{
+"qtype": "as_of",
+"entity": "MONSTER:mon_star_vampire_coiling",
+"path": "special_attacks",
+"when": "2025-08-27T14:07:06Z",
+"where": "between",
+"qid": "t052"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:hsurvivor_jumpsuit",
+"path": "flags",
+"when": "2026-03-08T19:31:42Z",
+"where": "after",
+"qid": "t053"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:eink_tablet_pc",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-09-01T21:58:58Z",
+"where": "after",
+"qid": "t054"
+},
+{
+"qtype": "as_of",
+"entity": "weather_type:mist",
+"path": "priority",
+"when": "2025-12-20T04:15:17Z",
+"where": "between",
+"qid": "t055"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:ch_warhammer",
+"path": "steps[7].time",
+"when": "2026-05-12T02:09:26Z",
+"where": "after",
+"qid": "t056"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:SUS_junk_drawer_handy",
+"path": "entries[4].ammo-item",
+"when": "2024-08-26T19:43:26Z",
+"where": "between",
+"qid": "t057"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:paella_valenciana",
+"path": "components",
+"when": "2024-05-08T00:00:00Z",
+"where": "before",
+"qid": "t058"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:char_kiln",
+"path": "weight",
+"when": "2024-10-20T11:37:42Z",
+"where": "between",
+"qid": "t059"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:charged_mp3",
+"path": "entries[0].item",
+"when": "2024-08-26T00:00:00Z",
+"where": "before",
+"qid": "t060"
+},
+{
+"qtype": "as_of",
+"entity": "profession:photojournalist",
+"path": "items.both.entries[8].item",
+"when": "2024-08-26T19:43:26Z",
+"where": "between",
+"qid": "t061"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:qt_warhammer",
+"path": "steps[7].time",
+"when": "2026-05-07T00:00:00Z",
+"where": "before",
+"qid": "t062"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:robofac_armor_anchor",
+"path": "pocket_data[7].default_magazine",
+"when": "2024-08-26T00:00:00Z",
+"where": "before",
+"qid": "t063"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:ch_warhammer",
+"path": "using",
+"when": "2026-04-29T07:27:07Z",
+"where": "between",
+"qid": "t064"
+},
+{
+"qtype": "as_of",
+"entity": "requirement:real_knives",
+"path": "tools",
+"when": "2026-05-07T00:00:00Z",
+"where": "before",
+"qid": "t065"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:camera",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-09-01T21:58:58Z",
+"where": "after",
+"qid": "t066"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:qt_warhammer",
+"path": "replace_materials.mc_steel",
+"when": "2026-05-06T21:10:03Z",
+"where": "after",
+"qid": "t067"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_plate",
+"path": "armor",
+"when": "2026-05-25T10:58:21Z",
+"where": "after",
+"qid": "t068"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:ch_warhammer",
+"path": "tools",
+"when": "2026-04-29T07:27:07Z",
+"where": "between",
+"qid": "t069"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:thermal_mask",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-08-26T00:00:00Z",
+"where": "before",
+"qid": "t070"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_lightarmguard",
+"path": "armor",
+"when": "2026-05-25T10:58:21Z",
+"where": "after",
+"qid": "t071"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:hiking",
+"path": "items",
+"when": "2024-09-01T00:00:00Z",
+"where": "before",
+"qid": "t072"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:qt_aztec_spear",
+"path": "tools",
+"when": "2026-04-29T00:00:00Z",
+"where": "before",
+"qid": "t073"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:science",
+"path": "items",
+"when": "2026-01-06T04:53:55Z",
+"where": "after",
+"qid": "t074"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:ch_steel_staff",
+"path": "using",
+"when": "2026-04-29T00:00:00Z",
+"where": "before",
+"qid": "t075"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_light_leg_guard",
+"path": "armor[0].encumbrance",
+"when": "2026-05-27T03:36:14Z",
+"where": "after",
+"qid": "t076"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_heavy_leg_guard",
+"path": "armor[0].coverage",
+"when": "2026-05-27T03:36:14Z",
+"where": "after",
+"qid": "t077"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_heavyarmguard",
+"path": "armor[0].encumbrance",
+"when": "2026-05-25T00:00:00Z",
+"where": "before",
+"qid": "t078"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:sharp_rock",
+"path": "flags",
+"when": "2025-11-13T03:42:34Z",
+"where": "after",
+"qid": "t079"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_light_leg_guard",
+"path": "armor[0].encumbrance",
+"qid": "t080"
+},
+{
+"qtype": "history",
+"entity": "ITEM:qt_warhammer",
+"path": "replace_materials.mc_steel",
+"qid": "t081"
+},
+{
+"qtype": "history",
+"entity": "faction:exodii",
+"path": "price_rules",
+"qid": "t082"
+},
+{
+"qtype": "history",
+"entity": "ITEM:sharp_rock",
+"path": "flags",
+"qid": "t083"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_heavyplate",
+"path": "armor",
+"qid": "t084"
+},
+{
+"qtype": "history",
+"entity": "item_group:gobag_contents",
+"path": "items[16].item",
+"qid": "t085"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_leg_guard",
+"path": "armor[0].encumbrance",
+"qid": "t086"
+},
+{
+"qtype": "history",
+"entity": "ITEM:resonance_measurement_device",
+"path": "pocket_data[0].default_magazine",
+"qid": "t087"
+},
+{
+"qtype": "history",
+"entity": "recipe:ch_mace",
+"path": "using",
+"qid": "t088"
+},
+{
+"qtype": "history",
+"entity": "recipe:qt_warhammer",
+"path": "steps[7].time",
+"qid": "t089"
+},
+{
+"qtype": "history",
+"entity": "weather_type:mist",
+"path": "priority",
+"qid": "t090"
+},
+{
+"qtype": "history",
+"entity": "item_group:sidearms_cop_in_field",
+"path": "items",
+"qid": "t091"
+},
+{
+"qtype": "history",
+"entity": "ITEM:diving_flashlight_small",
+"path": "pocket_data[0].default_magazine",
+"qid": "t092"
+},
+{
+"qtype": "history",
+"entity": "MONSTER:mon_star_vampire_coiling",
+"path": "special_attacks",
+"qid": "t093"
+},
+{
+"qtype": "history",
+"entity": "MONSTER:mon_zombie_brute",
+"path": "melee_damage[0].amount",
+"qid": "t094"
+},
+{
+"qtype": "history",
+"entity": "ITEM:skull_abstract",
+"path": "flags",
+"qid": "t095"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_light_chestplate",
+"path": "armor",
+"qid": "t096"
+},
+{
+"qtype": "history",
+"entity": "item_group:pawn",
+"path": "items",
+"qid": "t097"
+},
+{
+"qtype": "history",
+"entity": "item_group:dry_goods",
+"path": "entries[17].group",
+"qid": "t098"
+},
+{
+"qtype": "history",
+"entity": "item_group:science",
+"path": "items",
+"qid": "t099"
+},
+{
+"qtype": "in_release",
+"pr": 72637,
+"qid": "t100"
+},
+{
+"qtype": "in_release",
+"pr": 84662,
+"qid": "t101"
+},
+{
+"qtype": "in_release",
+"pr": 74296,
+"qid": "t102"
+},
+{
+"qtype": "in_release",
+"pr": 76618,
+"qid": "t103"
+},
+{
+"qtype": "in_release",
+"pr": 81958,
+"qid": "t104"
+},
+{
+"qtype": "in_release",
+"pr": 76691,
+"qid": "t105"
+},
+{
+"qtype": "in_release",
+"pr": 86911,
+"qid": "t106"
+},
+{
+"qtype": "in_release",
+"pr": 83799,
+"qid": "t107"
+},
+{
+"qtype": "in_release",
+"pr": 75865,
+"qid": "t108"
+},
+{
+"qtype": "in_release",
+"pr": 85360,
+"qid": "t109"
+},
+{
+"qtype": "in_release",
+"pr": 84975,
+"qid": "t110"
+},
+{
+"qtype": "in_release",
+"pr": 85523,
+"qid": "t111"
+},
+{
+"qtype": "in_release",
+"pr": 85051,
+"qid": "t112"
+},
+{
+"qtype": "in_release",
+"pr": 86603,
+"qid": "t113"
+},
+{
+"qtype": "in_release",
+"pr": 86407,
+"qid": "t114"
+},
+{
+"qtype": "in_release",
+"pr": 84956,
+"qid": "t115"
+},
+{
+"qtype": "in_release",
+"pr": 81665,
+"qid": "t116"
+},
+{
+"qtype": "in_release",
+"pr": 84173,
+"qid": "t117"
+},
+{
+"qtype": "in_release",
+"pr": 75340,
+"qid": "t118"
+},
+{
+"qtype": "in_release",
+"pr": 72536,
+"qid": "t119"
+},
+{
+"qtype": "in_release",
+"pr": 85790,
+"qid": "t120"
+},
+{
+"qtype": "in_release",
+"pr": 77215,
+"qid": "t121"
+},
+{
+"qtype": "in_release",
+"pr": 86231,
+"qid": "t122"
+},
+{
+"qtype": "in_release",
+"pr": 81343,
+"qid": "t123"
+},
+{
+"qtype": "in_release",
+"pr": 80639,
+"qid": "t124"
+},
+{
+"qtype": "in_release",
+"pr": 79087,
+"qid": "t125"
+},
+{
+"qtype": "in_release",
+"pr": 85894,
+"qid": "t126"
+},
+{
+"qtype": "in_release",
+"pr": 85290,
+"qid": "t127"
+},
+{
+"qtype": "in_release",
+"pr": 74101,
+"qid": "t128"
+},
+{
+"qtype": "in_release",
+"pr": 74056,
+"qid": "t129"
+},
+{
+"qtype": "in_release",
+"pr": 75850,
+"qid": "t130"
+},
+{
+"qtype": "in_release",
+"pr": 86312,
+"qid": "t131"
+},
+{
+"qtype": "in_release",
+"pr": 73458,
+"qid": "t132"
+},
+{
+"qtype": "in_release",
+"pr": 85380,
+"qid": "t133"
+},
+{
+"qtype": "in_release",
+"pr": 75505,
+"qid": "t134"
+},
+{
+"qtype": "in_release",
+"pr": 87181,
+"qid": "t135"
+},
+{
+"qtype": "in_release",
+"pr": 81058,
+"qid": "t136"
+},
+{
+"qtype": "in_release",
+"pr": 81211,
+"qid": "t137"
+},
+{
+"qtype": "in_release",
+"pr": 74513,
+"qid": "t138"
+},
+{
+"qtype": "in_release",
+"pr": 78947,
+"qid": "t139"
+}
+]
+}

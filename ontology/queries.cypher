@@ -29,3 +29,24 @@ OPTIONAL MATCH (cs)-[:MENTIONS]->(m)
 WITH cs, changed, collect(DISTINCT m) AS mentioned
 RETURN sum(size(changed)) AS changed_entities, sum(size(mentioned)) AS mentioned_entities,
        sum(size([x IN mentioned WHERE x IN changed])) AS both;
+
+// 6. 시간: master 머지와 릴리스 포함은 다르다. PR을 릴리스 소속으로 나눈다(3장)
+MATCH (cs:ChangeSet)
+RETURN cs.release AS release, count(*) AS prs,
+       toString(date(min(cs.merged_at))) AS first, toString(date(max(cs.merged_at))) AS last ORDER BY release;
+
+// 7. 시간: 그 날짜 기준 값(as-of). 무게가 두 번 이상 바뀐 아이템 하나를 세 날짜로 본다
+MATCH (c:Change {path:'weight', inherited:false, cosmetic:false})-[:ON]->(e:Entity)
+WITH e, c ORDER BY c.valid_from
+WITH e, collect(c) AS cs WHERE size(cs) >= 2
+WITH e, cs LIMIT 1
+UNWIND ['2024-06-01', '2025-06-01', '2026-06-01'] AS d
+WITH e, cs, d, [x IN cs WHERE x.valid_from <= datetime(d)] AS done
+RETURN e.uid AS entity, d AS as_of, CASE WHEN size(done) = 0 THEN cs[0].old ELSE done[-1].new END AS weight;
+
+// 8. 시간+멀티홉: 0.I 릴리스에 들어가지 않은(master에만 있는) 무게·부피 변경과 그 이유
+MATCH (cs:ChangeSet)-[:HAS_CHANGE]->(c:Change {cosmetic:false, inherited:false})-[:ON]->(e:Entity {type:'ITEM'})
+WHERE c.attr IN ['weight', 'volume'] AND NOT EXISTS { (cs)-[:RELEASED_IN]->(:Version {tag:'0.I'}) }
+OPTIONAL MATCH (cs)-[:JUSTIFIED_BY]->(r)
+RETURN cs.pr AS pr, cs.title AS title, count(DISTINCT e) AS items, collect(DISTINCT r.kind)[..3] AS reasons
+ORDER BY items DESC LIMIT 5;

@@ -8,7 +8,9 @@
 - Rationale {uid, kind, summary, source}, Objection {uid, summary, outcome, source}  (LLM 추출, 검수 전)
 관계
 - (ChangeSet)-[:HAS_CHANGE]->(Change)-[:ON]->(Entity), (Change)-[:INHERITED_FROM]->(Entity 부모)
-- (ChangeSet)-[:RELEASED_IN]->(Version), (Version)-[:NEXT]->(Version), (Entity)-[:EXISTS_IN]->(Version)
+- (ChangeSet)-[:RELEASED_IN {backport}]->(Version)  0.I 브랜치에 실제로 들어간 PR만(release.py). 나머지는 ChangeSet.release='after_0.I'
+- (Version)-[:NEXT]->(Version), (Entity)-[:EXISTS_IN]->(Version)
+- (Change)-[:NEXT_VALUE]->(Change)  같은 (엔티티, 경로)의 다음 직접 변경. Change.valid_from~valid_to(없으면 지금까지)
 - (Entity)-[:COPY_FROM|MADE_OF|RESULT|USES|DROPS|CONTAINS {versions}]->(Entity)  게임 데이터 구조
 - (ChangeSet)-[:JUSTIFIED_BY]->(Rationale)-[:ABOUT]->(Entity), (ChangeSet)-[:RAISED]->(Objection)
 - (ChangeSet)-[:MENTIONS {attribute}]->(Entity)   토론에서 뽑은 변경 표현을 이은 것
@@ -180,8 +182,22 @@ def load(extract_run: Path = EXTRACT_RUN) -> dict:
             "cosmetic": c["cosmetic"], "inherited": bool(c["inherited_from"]), "parent": parent,
             "merged_at": c["merged_at"],
         })
+    # 3장 시간축: 같은 (엔티티, 경로)의 직접 변경을 머지 순서로 잇는다. 새 값은 다음 변경 전까지 유효하다.
+    chain: dict[tuple, list[dict]] = defaultdict(list)
+    for r in ch_rows:
+        if not r["cosmetic"] and not r["inherited"]:
+            chain[(r["entity"], r["path"])].append(r)
+    nexts = []
+    for rs in chain.values():
+        rs.sort(key=lambda r: (r["merged_at"], r["pr"]))
+        for a, b in zip(rs, rs[1:]):
+            a["valid_to"] = b["merged_at"]
+            nexts.append({"a": a["uid"], "b": b["uid"]})
+    # 릴리스 소속(release.py): master 머지 ≠ 릴리스 포함. 0.I는 2025-07-08에 갈라진 안정판이다.
+    rel_path = prepare.OUT / "releases.jsonl"
+    release = {r["pr"]: r["release"] for r in prepare.read("releases.jsonl")} if rel_path.exists() else {}
     pr_rows = [{"pr": p["pr"], "title": p["title"], "summary": p["summary"], "merged_at": p["merged_at"],
-                "labels": p["labels"]} for p in prs]
+                "labels": p["labels"], "release": release.get(p["pr"], "unknown")} for p in prs]
 
     rat, obj, men = [], [], []
     for f in sorted(extract_run.glob("*.json")):
@@ -218,12 +234,16 @@ def load(extract_run: Path = EXTRACT_RUN) -> dict:
         _run(s, """UNWIND $rows AS r MATCH (e:Entity {uid: r.uid}) UNWIND r.versions AS t
                    MATCH (v:Version {tag: t}) CREATE (e)-[:EXISTS_IN]->(v)""", ent_rows)
         _run(s, """UNWIND $rows AS r CREATE (c:ChangeSet) SET c = r, c.merged_at = datetime(r.merged_at)
-                   WITH c MATCH (v:Version {tag: '0.I'}) CREATE (c)-[:RELEASED_IN]->(v)""", pr_rows)
+                   WITH c, r WHERE r.release STARTS WITH '0.I' MATCH (v:Version {tag: '0.I'})
+                   CREATE (c)-[x:RELEASED_IN]->(v) SET x.backport = r.release <> '0.I'""", pr_rows)
         _run(s, """UNWIND $rows AS r
                    MATCH (cs:ChangeSet {pr: r.pr}), (e:Entity {uid: r.entity})
                    CREATE (c:Change) SET c = r {.uid, .path, .attr, .op, .old, .new, .old_std, .new_std, .dim,
-                                                .direction, .cosmetic, .inherited}, c.valid_from = datetime(r.merged_at)
+                                                .direction, .cosmetic, .inherited}, c.valid_from = datetime(r.merged_at),
+                                                c.valid_to = CASE WHEN r.valid_to IS NULL THEN null ELSE datetime(r.valid_to) END
                    CREATE (cs)-[:HAS_CHANGE]->(c)-[:ON]->(e)""", ch_rows)
+        _run(s, """UNWIND $rows AS r MATCH (a:Change {uid: r.a}), (b:Change {uid: r.b})
+                   CREATE (a)-[:NEXT_VALUE]->(b)""", nexts)
         _run(s, """UNWIND $rows AS r MATCH (c:Change {uid: r.uid}), (p:Entity {uid: r.parent})
                    CREATE (c)-[:INHERITED_FROM]->(p)""", [r for r in ch_rows if r["parent"]])
         by_rel: dict[str, list[dict]] = defaultdict(list)

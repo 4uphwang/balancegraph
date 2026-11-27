@@ -23,7 +23,8 @@
 | `(ChangeSet)-[:JUSTIFIED_BY]->(Rationale)` | 변경 이유 |
 | `(Rationale)-[:ABOUT]->(Entity)` | 이유가 가리키는 엔티티(예: "다른 총보다 너무 세서") |
 | `(ChangeSet)-[:RAISED]->(Objection)` | 리뷰에서 나온 반대·대안 |
-| `(ChangeSet)-[:RELEASED_IN]->(Version)` | 어느 버전에 들어갔나(합쳐진 날짜 기준) |
+| `(ChangeSet)-[:RELEASED_IN {backport}]->(Version)` | 실제로 그 릴리스 브랜치에 들어간 PR만(3장 `release.py`). 나머지는 `ChangeSet.release = "after_0.I"` |
+| `(Change)-[:NEXT_VALUE]->(Change)` | 같은 (엔티티, 경로)의 다음 직접 변경 |
 | `(Entity)-[:COPY_FROM]->(Entity)` | JSON 상속(`copy-from`). 부모 값이 바뀌면 자식도 바뀐다 |
 | `(Entity)-[:MADE_OF]->(Entity:material)` | 재료 |
 | `(Entity:recipe)-[:RESULT]->(Entity)`, `-[:USES]->` | 레시피의 결과와 재료·도구 |
@@ -42,8 +43,16 @@
 
 ## 시간
 
-- `Change`는 `valid_from = merged_at`을 가진다. 같은 속성의 다음 `Change`가 나오면 앞의 값은 끝난다.
-- `Version` 스냅샷은 정답 확인용이다. 0.H 값에 0.H~0.I 사이 `Change`를 순서대로 적용하면 0.I 값과 맞아야 한다. 맞지 않는 곳은 추출이 놓친 변경이다.
+- `Change`는 `valid_from = merged_at`, `valid_to = 같은 (엔티티, 경로)의 다음 직접 변경의 merged_at`(없으면 null = 수집 끝까지)을 가진다.
+  "그 날짜 기준 값"은 `valid_from <= 날짜`인 마지막 변경의 `new`, 그런 변경이 없으면 첫 변경의 `old`다.
+- 시간은 두 가지다. **master 머지 시각**(`merged_at`)과 **릴리스 포함**(`RELEASED_IN`). CDDA는 안정판을 master에서 갈라 따로 다듬어서
+  둘이 다르다. 0.H 브랜치는 2024-01-04, 0.I 브랜치는 2025-07-08에 master에서 갈라졌다. 1장 적재(v1)는 모든 PR을 0.I에 이었는데 틀렸다.
+- 스냅샷 확인(3장): 같은 master 줄기의 두 커밋(0.H가 갈라진 커밋, 2026-06-06 master)을 사슬의 시작·끝과 맞춘다.
+  어긋나는 곳은 대부분 수집하지 않은 PR(Balance 라벨 없음)이 같은 값을 바꾼 경우다. `reports/timeline_check.json`, `reports/timeline_gaps.json`.
+
+## v2 (2026-11-27, 3장)
+- `RELEASED_IN`을 실제 릴리스 소속으로 고쳤다(348 → 182). `ChangeSet.release` ∈ {0.I, 0.I_backport_likely, after_0.I}.
+- `Change.valid_to`, `NEXT_VALUE` 추가.
 
 ## 일부러 넣지 않은 것
 

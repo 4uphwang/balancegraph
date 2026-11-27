@@ -1,0 +1,27 @@
+{
+ "prs": 348,
+ "release": {
+  "0.I": 178,
+  "0.I_backport_likely": 4,
+  "after_0.I": 166
+ },
+ "merged_before_0I_branch": {
+  "prs": 178,
+  "ancestor": 177,
+  "value_in_0I": {
+   "changes": 3002,
+   "survived": 2634,
+   "rate": 0.877
+  }
+ },
+ "merged_after_0I_branch": {
+  "prs": 170,
+  "ancestor": 1,
+  "value_in_0I": {
+   "changes": 2928,
+   "survived": 95,
+   "rate": 0.032
+  }
+ },
+ "note": "value_in_0I: 그 PR이 바꾼 속성의 새 값이 0.I 스냅샷에 그대로 있는 비율. 뒤의 PR이 다시 바꾸면 낮아진다."
+}

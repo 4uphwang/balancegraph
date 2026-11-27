@@ -20,6 +20,9 @@ def main() -> None:
     v = sub.add_parser("review", help="이유·반대 사람 검수: 50건 화면 만들기, 라벨 가져오기, 채점")
     v.add_argument("action", choices=["build", "import", "score", "check-build", "check-import", "check-score"])
     v.add_argument("file", nargs="?", help="import할 내보내기 JSON")
+    t = sub.add_parser("timeline", help="3장 시간축: 값 사슬 확인, 릴리스 소속, 어긋남 표본 추적, 시간 질문")
+    t.add_argument("action", choices=["check", "release", "gaps", "questions", "graph-check"])
+    t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
     e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
@@ -80,6 +83,23 @@ def main() -> None:
             res = review.score()
             Path("reports/rationale_review.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
             print(json.dumps(res, ensure_ascii=False, indent=1))
+    elif args.cmd == "timeline":
+        from . import gaps, release, time_qa, timeline
+
+        if args.action == "check":
+            res = timeline.write_report()
+            res = {k: {a: b["rate"] for a, b in v["checks"].items()} for k, v in res.items()}
+        elif args.action == "release":
+            res = release.build()
+        elif args.action == "gaps":
+            res = {side: gaps.sample(side, args.n) for side in ("start", "end")}
+            Path("reports/timeline_gaps.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+            res = {k: {a: b for a, b in v.items() if a != "rows"} for k, v in res.items()}
+        elif args.action == "questions":
+            res = {"questions": len(time_qa.make()), "file": str(time_qa.EVAL)}
+        else:
+            res = time_qa.check()
+        print(json.dumps(res, ensure_ascii=False, indent=1))
     elif args.cmd == "extract":
         from .extract import run
 

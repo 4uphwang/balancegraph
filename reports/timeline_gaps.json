@@ -1,0 +1,2293 @@
+{
+ "start": {
+  "side": "start",
+  "sampled": 30,
+  "of": 1465,
+  "explained": 30,
+  "file_moved_or_deleted": 0,
+  "not_found": 0,
+  "outside_prs": 31,
+  "outside_pr_kind": {
+   "in_our_set": 4,
+   "no_balance_label": 27
+  },
+  "top_labels": [
+   [
+    "[JSON]",
+    31
+   ],
+   [
+    "astyled",
+    31
+   ],
+   [
+    "json-styled",
+    31
+   ],
+   [
+    "BasicBuildPassed",
+    31
+   ],
+   [
+    "Code: Tests",
+    14
+   ],
+   [
+    "Spawn",
+    10
+   ],
+   [
+    "Crafting / Construction / Recipes",
+    9
+   ],
+   [
+    "[C++]",
+    8
+   ],
+   [
+    "Items: Armor / Clothing",
+    8
+   ],
+   [
+    "Items: Food / Vitamins",
+    6
+   ],
+   [
+    "Mods: Aftershock",
+    6
+   ],
+   [
+    "Mods: Magiclysm",
+    5
+   ]
+  ],
+  "rows": [
+   {
+    "entity": "monster_attack:hulk_wide_swing",
+    "path": "blockable",
+    "prs": [
+     85520
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "178948e99e",
+      "date": "2026-01-13T03:35:52Z",
+      "msg": "Increase hulk combat ability (#84661)",
+      "pr": 84661,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "Monsters",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:milk_curdled",
+    "path": "vitamins",
+    "prs": [
+     81963
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "8918aa22ef",
+      "date": "2024-06-27T21:25:40Z",
+      "msg": "Vitamin-based allergy (#74763)",
+      "pr": 74763,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Enhancement / Feature>",
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Code: Tests",
+       "[C++]",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "Mods: Dinomod",
+       "Mechanics: Enchantments / Spells",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: TropiCataclysm 🌴",
+       "Mods: Tamable Wildlife",
+       "Mods: Xedra Evolved"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:dry_goods",
+    "path": "entries[17].group",
+    "prs": [
+     81625,
+     84579
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "6fc9b5304e",
+      "date": "2024-04-25T02:43:22Z",
+      "msg": "finished flour storage",
+      "pr": 73253,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "NPC / Factions",
+       "[JSON]",
+       "Map / Mapgen",
+       "Items: Food / Vitamins",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Code: Tests",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: No Hope",
+       "new contributor"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "region_terrain_furniture:default_t_region_tree_forest_dense",
+    "path": "replace_with_terrain",
+    "prs": [
+     84173
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "7146f29031",
+      "date": "2025-09-18T21:33:22Z",
+      "msg": "move region settings for validation of components",
+      "pr": 82955,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Map / Mapgen",
+       "[C++]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "harvest:zombie_kevlar_hulk",
+    "path": "entries",
+    "prs": [
+     86581
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "cefcb0aaef",
+      "date": "2024-02-23T03:29:42Z",
+      "msg": "Boomers Leave Gibs (#71862)",
+      "pr": 71862,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Crafting / Construction / Recipes",
+       "Code: Tests",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "275d14ba77",
+      "date": "2025-11-04T22:48:09Z",
+      "msg": "Zombie flesh is still human flesh (#83579)",
+      "pr": 83579,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Crafting / Construction / Recipes",
+       "Code: Tests",
+       "<Bugfix>",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "profession:paranormal_investigator",
+    "path": "items.both.entries[13].container-item",
+    "prs": [
+     76029
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "848b5e02d1",
+      "date": "2024-08-13T05:03:04Z",
+      "msg": "Start with a wallet (#75581)",
+      "pr": 75581,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Enhancement / Feature>",
+       "[JSON]",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:ballista",
+    "path": "dispersion",
+    "prs": [
+     76809
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "fe92a1c632",
+      "date": "2024-01-26T03:01:04Z",
+      "msg": "Ballista (#71177)",
+      "pr": 71177,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "[C++]",
+       "Items: Ammo / Guns",
+       "[Python]",
+       "Code: Tooling",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:peach",
+    "path": "price_postapoc",
+    "prs": [
+     80332
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "aa93ac3594",
+      "date": "2024-04-23T13:03:17Z",
+      "msg": "Replace `price` and `price_postapoc` int with string (#73195)",
+      "pr": 73195,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Documentation>",
+       "NPC / Factions",
+       "[JSON]",
+       "Items: Magazines",
+       "Items: Gunmod / Toolmod",
+       "Bionics",
+       "Map / Mapgen",
+       "Vehicles",
+       "Items: Food / Vitamins",
+       "Items: Battery / UPS",
+       "Crafting / Construction / Recipes",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "Monsters",
+       "Fields / Furniture / Terrain / Traps",
+       "[Markdown]",
+       "Items: Ammo / Guns",
+       "Melee",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "Mods: Generic Guns",
+       "Items: Archery",
+       "Mods: Dinomod",
+       "Items: Containers",
+       "Mechanics: Enchantments / Spells",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing",
+       "Appliance/Power Grid",
+       "Mods: No Hope",
+       "Mods: Defense Mode",
+       "Mods: MMA",
+       "Mods: Innawood 🌲",
+       "Mods: TropiCataclysm 🌴",
+       "Mods: Tamable Wildlife",
+       "Mods: Xedra Evolved",
+       "Mods: Bombastic Perks",
+       "Mods: Mind Over Matter"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:survivor_jumpsuit",
+    "path": "melee_damage",
+    "prs": [
+     85635
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "1c4635d20d",
+      "date": "2024-09-07T18:40:33Z",
+      "msg": "Pruning the old ``to-hit`` syntax - Part 7 (#76238)",
+      "pr": 76238,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Code: Tests",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:guns_rifle_rare_223",
+    "path": "items[4].group",
+    "prs": [
+     75154
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "c6baa453b0",
+      "date": "2024-04-22T03:25:23Z",
+      "msg": "Item demographics test and gun appearance rate rebalancing. (#73037)",
+      "pr": 73037,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Map / Mapgen",
+       "Spawn",
+       "Code: Tests",
+       "[C++]",
+       "Fields / Furniture / Terrain / Traps",
+       "Code: Infrastructure / Style / Static Analysis",
+       "Items: Ammo / Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "2f7458e85b",
+      "date": "2024-06-18T04:57:15Z",
+      "msg": "Remove FS2000, Colt Lightning  (#74610)",
+      "pr": 74610,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Gunmod / Toolmod",
+       "Spawn",
+       "Code: Tests",
+       "<Bugfix>",
+       "Items: Ammo / Guns",
+       "[Python]",
+       "Mods: Generic Guns",
+       "Mods: Dark Days of the Dead",
+       "Code: Tooling",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:qt_warhammer",
+    "path": "steps[13].time",
+    "prs": [
+     86972
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "7279e3a9e3",
+      "date": "2026-05-05T01:41:15Z",
+      "msg": "Merge pull request #86821 from FarFarLakeSea/recipes-v2",
+      "pr": 86821,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "<Documentation>",
+       "Game: Balance",
+       "[JSON]",
+       "Code: Tests",
+       "[Markdown]",
+       "Melee",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:chicken_sandwich",
+    "path": "volume",
+    "prs": [
+     80955
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "150fdfe843",
+      "date": "2024-04-27T03:42:48Z",
+      "msg": "Add poultry meat (#70934)",
+      "pr": 70934,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Crafting / Construction / Recipes",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:atlatl",
+    "path": "sight_dispersion",
+    "prs": [
+     77776
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "4bb9a210e8",
+      "date": "2024-01-14T04:46:16Z",
+      "msg": "Mesoamerican weaponry (#70855)",
+      "pr": 70855,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Code: Tests",
+       "[C++]",
+       "Items: Ammo / Guns",
+       "Melee",
+       "[Python]",
+       "Code: Tooling",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:armor_lc_plate",
+    "path": "armor[1].material[0].thickness",
+    "prs": [
+     87252
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "0d73f836c9",
+      "date": "2026-05-22T09:32:14Z",
+      "msg": "mail changes. plate changes (#87144)",
+      "pr": 87144,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     },
+     {
+      "sha": "feb34c55ce",
+      "date": "2026-05-25T10:58:20Z",
+      "msg": "plate armor coverages (#87181)",
+      "pr": 87181,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:trenchcoat_fur",
+    "path": "armor",
+    "prs": [
+     86911
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "faef7334e9",
+      "date": "2026-04-02T01:47:48Z",
+      "msg": "Tail coverage for appropriate coats/dresses (#86115)",
+      "pr": 86115,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Enhancement / Feature>",
+       "[JSON]",
+       "[C++]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_spear_steel",
+    "path": "proficiencies[3].proficiency",
+    "prs": [
+     86735
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "6c39d5ce4e",
+      "date": "2026-04-18T18:15:13Z",
+      "msg": " adjusted spear and pike recipe to include drift. Added graded steel variants of the spear and pike ",
+      "pr": 86536,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Code: Tests",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "new contributor"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "MONSTER:mon_zombie_brute_grappler",
+    "path": "special_attacks",
+    "prs": [
+     84899
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "17c277bf39",
+      "date": "2024-01-31T04:22:01Z",
+      "msg": "Redesign of zombie Wrestler (#71163)",
+      "pr": 71163,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Monsters",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "new contributor"
+      ]
+     },
+     {
+      "sha": "452092e789",
+      "date": "2024-04-13T18:04:11Z",
+      "msg": "Fix",
+      "pr": 73005,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:skull_opossum",
+    "path": "into",
+    "prs": [
+     87185
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "2c20d49693",
+      "date": "2025-04-21T16:13:59Z",
+      "msg": "BREWABLE, COMPOSTABLE, MILLING, SEED, ENGINE, WHEEL subtypes",
+      "pr": 80666,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "Translation",
+       "[JSON]",
+       "Vehicles",
+       "Items: Food / Vitamins",
+       "Code: Tests",
+       "Code: Infrastructure / Style / Static Analysis",
+       "[Python]",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: TropiCataclysm 🌴"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:skull_feline_small",
+    "path": "into",
+    "prs": [
+     87185
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "2c20d49693",
+      "date": "2025-04-21T16:13:59Z",
+      "msg": "BREWABLE, COMPOSTABLE, MILLING, SEED, ENGINE, WHEEL subtypes",
+      "pr": 80666,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "Translation",
+       "[JSON]",
+       "Vehicles",
+       "Items: Food / Vitamins",
+       "Code: Tests",
+       "Code: Infrastructure / Style / Static Analysis",
+       "[Python]",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: TropiCataclysm 🌴"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_steel_staff",
+    "path": "using",
+    "prs": [
+     86735,
+     86821
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "81061925b0",
+      "date": "2025-03-15T07:51:13Z",
+      "msg": "Case Hardening is Mild Steel",
+      "pr": 80170,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "new contributor"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:propane_cooker",
+    "path": "use_action",
+    "prs": [
+     81665
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "67902af930",
+      "date": "2024-05-09T13:56:59Z",
+      "msg": "Use wash interface to remake a batch heat items menu (#72514)",
+      "pr": 72514,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "Info / User Interface",
+       "[JSON]",
+       "Mods",
+       "[C++]",
+       "<Bugfix>",
+       "Mods: Aftershock",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:cloak_wool",
+    "path": "armor[1].specifically_covers",
+    "prs": [
+     86911
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "1e9e47b1ac",
+      "date": "2024-02-11T06:41:49Z",
+      "msg": "Cloak and Poncho fixes (#71631)",
+      "pr": 71631,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Mods",
+       "Code: Tests",
+       "<Bugfix>",
+       "Mods: Magiclysm",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing",
+       "Mods: Xedra Evolved"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:candle_small_lit",
+    "path": "use_action[0].moves",
+    "prs": [
+     81665
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "25f11da7d0",
+      "date": "2024-12-29T18:27:09Z",
+      "msg": "Add the menorah and small candles to put in it (#78795)",
+      "pr": 78795,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:religious_books",
+    "path": "entries[0].prob",
+    "prs": [
+     71766
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "89fba42ed1",
+      "date": "2024-01-07T16:34:54Z",
+      "msg": "Even more religious books (#70656)",
+      "pr": 70656,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:grim_reaper_robe",
+    "path": "armor",
+    "prs": [
+     86911
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "faef7334e9",
+      "date": "2026-04-02T01:47:48Z",
+      "msg": "Tail coverage for appropriate coats/dresses (#86115)",
+      "pr": 86115,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Enhancement / Feature>",
+       "[JSON]",
+       "[C++]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:scar_l",
+    "path": "price_postapoc",
+    "prs": [
+     78947
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "aa93ac3594",
+      "date": "2024-04-23T13:03:17Z",
+      "msg": "Replace `price` and `price_postapoc` int with string (#73195)",
+      "pr": 73195,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Documentation>",
+       "NPC / Factions",
+       "[JSON]",
+       "Items: Magazines",
+       "Items: Gunmod / Toolmod",
+       "Bionics",
+       "Map / Mapgen",
+       "Vehicles",
+       "Items: Food / Vitamins",
+       "Items: Battery / UPS",
+       "Crafting / Construction / Recipes",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "Monsters",
+       "Fields / Furniture / Terrain / Traps",
+       "[Markdown]",
+       "Items: Ammo / Guns",
+       "Melee",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "Mods: Generic Guns",
+       "Items: Archery",
+       "Mods: Dinomod",
+       "Items: Containers",
+       "Mechanics: Enchantments / Spells",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing",
+       "Appliance/Power Grid",
+       "Mods: No Hope",
+       "Mods: Defense Mode",
+       "Mods: MMA",
+       "Mods: Innawood 🌲",
+       "Mods: TropiCataclysm 🌴",
+       "Mods: Tamable Wildlife",
+       "Mods: Xedra Evolved",
+       "Mods: Bombastic Perks",
+       "Mods: Mind Over Matter"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "MONSTER:mon_science_bot",
+    "path": "starting_ammo.bot_grenade_hack",
+    "prs": [
+     84835
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "040ae80933",
+      "date": "2025-10-17T06:15:51Z",
+      "msg": "Adjust manhacks presence (#83308)",
+      "pr": 83308,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Documentation>",
+       "[JSON]",
+       "Map / Mapgen",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "[Markdown]",
+       "Melee",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Defense Mode",
+       "Mods: Bombastic Perks",
+       "Mods: Mind Over Matter"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:tanning_hide_active",
+    "path": "components",
+    "prs": [
+     86581
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "15763676e4",
+      "date": "2025-11-02T09:13:07Z",
+      "msg": "New tanning object w/o activation and obsoletion of old one",
+      "pr": 83524,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Crafting / Construction / Recipes",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_aztec_sword",
+    "path": "steps[4].proficiencies[0].proficiency",
+    "prs": [
+     86849
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "ddef35264f",
+      "date": "2026-05-02T05:44:34Z",
+      "msg": "Change requirements for all hardened weapons. Add steps to many, many weapon recipes. Fix punch and ",
+      "pr": 86787,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:jacket_jean",
+    "path": "warmth",
+    "prs": [
+     76861,
+     76924
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "d042c35686",
+      "date": "2024-01-05T04:47:21Z",
+      "msg": "Denim expansion (#70534)",
+      "pr": 70534,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "NPC / Factions",
+       "[JSON]",
+       "Spawn",
+       "<Bugfix>",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "end": {
+  "side": "end",
+  "sampled": 30,
+  "of": 646,
+  "explained": 28,
+  "file_moved_or_deleted": 0,
+  "not_found": 0,
+  "outside_prs": 35,
+  "outside_pr_kind": {
+   "no_balance_label": 27,
+   "in_our_set": 8
+  },
+  "top_labels": [
+   [
+    "[JSON]",
+    35
+   ],
+   [
+    "astyled",
+    35
+   ],
+   [
+    "json-styled",
+    35
+   ],
+   [
+    "BasicBuildPassed",
+    35
+   ],
+   [
+    "Spawn",
+    22
+   ],
+   [
+    "Code: Tests",
+    13
+   ],
+   [
+    "Items: Ammo / Guns",
+    12
+   ],
+   [
+    "<Bugfix>",
+    9
+   ],
+   [
+    "Monsters",
+    9
+   ],
+   [
+    "[C++]",
+    9
+   ],
+   [
+    "Mods: Aftershock",
+    9
+   ],
+   [
+    "Items: Armor / Clothing",
+    8
+   ]
+  ],
+  "rows": [
+   {
+    "entity": "item_group:kitchen",
+    "path": "entries[122].item",
+    "prs": [
+     81964
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "977c86c655",
+      "date": "2025-11-30T23:34:24Z",
+      "msg": "Toastems audit (#83913)",
+      "pr": 83913,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Spawn",
+       "Code: Tests",
+       "<Bugfix>",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:tools_robotics",
+    "path": "items",
+    "prs": [
+     75865
+    ],
+    "reached": false,
+    "found": [
+     {
+      "sha": "806f84f8d4",
+      "date": "2025-02-02T03:10:40Z",
+      "msg": "Flesh out e-device item groups (#79471)",
+      "pr": 79471,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "Monsters",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "21a27b377f",
+      "date": "2025-03-10T12:53:06Z",
+      "msg": "Getting rid of \"container\" field + general item and itemgroups cleanup, 1/? (#79999)",
+      "pr": 79999,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "NPC / Factions",
+       "[JSON]",
+       "Missions",
+       "Map / Mapgen",
+       "Vehicles",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "Fields / Furniture / Terrain / Traps",
+       "Items: Ammo / Guns",
+       "Mods: Aftershock",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Xedra Evolved"
+      ]
+     },
+     {
+      "sha": "40a7dd1d0d",
+      "date": "2025-08-09T05:04:39Z",
+      "msg": "Merge pull request #82253 from BalthazarArgall/Glue",
+      "pr": 82253,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "NPC / Factions",
+       "[JSON]",
+       "Missions",
+       "Vehicles",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Code: Tests",
+       "Fields / Furniture / Terrain / Traps",
+       "Items: Ammo / Guns",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing",
+       "Mods: Defense Mode",
+       "Mods: Innawood 🌲",
+       "Mods: Xedra Evolved",
+       "Mods: Mind Over Matter",
+       "Mods: Sky Island"
+      ]
+     },
+     {
+      "sha": "3dbab0f9ed",
+      "date": "2025-10-11T04:29:16Z",
+      "msg": "Recontextualize atomic powered tools  (#83244)",
+      "pr": 83244,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Vehicles",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "Mods: Aftershock",
+       "Mods: Dark Days of the Dead",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing",
+       "Appliance/Power Grid",
+       "Mods: Mind Over Matter"
+      ]
+     },
+     {
+      "sha": "040ae80933",
+      "date": "2025-10-17T06:15:51Z",
+      "msg": "Adjust manhacks presence (#83308)",
+      "pr": 83308,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Documentation>",
+       "[JSON]",
+       "Map / Mapgen",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "[Markdown]",
+       "Melee",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Defense Mode",
+       "Mods: Bombastic Perks",
+       "Mods: Mind Over Matter"
+      ]
+     },
+     {
+      "sha": "a605d2c63e",
+      "date": "2025-11-08T06:49:33Z",
+      "msg": "Merge pull request #83528 from Consoleable/Borax",
+      "pr": 83528,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Map / Mapgen",
+       "Items: Food / Vitamins",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Fields / Furniture / Terrain / Traps",
+       "Items: Ammo / Guns",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Appliance/Power Grid"
+      ]
+     },
+     {
+      "sha": "0617d4e824",
+      "date": "2026-03-08T04:05:53Z",
+      "msg": "Welding and half-face PAPR masks (#85702)",
+      "pr": 85702,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     },
+     {
+      "sha": "f4fe00d113",
+      "date": "2026-05-15T21:23:28Z",
+      "msg": "De-charge a bunch of stuff that should never have had charges (2) (#87006)",
+      "pr": 87006,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "Items: Ammo / Guns",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Xedra Evolved"
+      ]
+     },
+     {
+      "sha": "07c96af798",
+      "date": "2026-05-24T15:55:13Z",
+      "msg": "put decharged items in containers (#87190)",
+      "pr": 87190,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "<Bugfix>",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "3787a03716",
+      "date": "2026-05-31T14:37:25Z",
+      "msg": "De-charge graphite, nuts and bolts (#87332)",
+      "pr": 87332,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Vehicles",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Code: Tests",
+       "[C++]",
+       "<Bugfix>",
+       "Fields / Furniture / Terrain / Traps",
+       "Items: Ammo / Guns",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "d0389eb6c1",
+      "date": "2026-06-06T21:22:55Z",
+      "msg": "graphite spawn and stats adjustments",
+      "pr": 87479,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "<Bugfix>",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:mc_kukri",
+    "path": "qualities",
+    "prs": [
+     72567
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "c95e9cd8c1",
+      "date": "2026-05-11T03:22:46Z",
+      "msg": "Step cutting weapons (#86933)",
+      "pr": 86933,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:pants_survivor",
+    "path": "pocket_data[2].max_contains_weight",
+    "prs": [
+     83618
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "613c6f099f",
+      "date": "2026-02-13T06:17:50Z",
+      "msg": "Project Dodo: Survivor Pants (#85280)",
+      "pr": 85280,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:farming_seeds",
+    "path": "items",
+    "prs": [
+     87110
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "ac7fb964f1",
+      "date": "2026-05-21T02:02:15Z",
+      "msg": "Add New Vegetables - part. 1 (#87117)",
+      "pr": 87117,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Spawn",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "b00b8c3a96",
+      "date": "2026-05-23T15:23:37Z",
+      "msg": "Add New Vegetables - part. 2 (#87149)",
+      "pr": 87149,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Spawn",
+       "Fields / Furniture / Terrain / Traps",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:kpf9mag",
+    "path": "material",
+    "prs": [
+     71540
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "b246d05c35",
+      "date": "2024-10-21T23:33:41Z",
+      "msg": "Remove STI 2011, P-3AT, PF-9, M714, Taurus Spectrum, ZPAP 85, .40 PPQ, .40 90-two, P230, ARX-160, CX",
+      "pr": 77206,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Magazines",
+       "Items: Gunmod / Toolmod",
+       "Spawn",
+       "Code: Tests",
+       "<Bugfix>",
+       "Items: Ammo / Guns",
+       "Mods: Generic Guns",
+       "Mods: Dark Days of the Dead",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Defense Mode"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "npc_class:NC_APIS",
+    "path": "skills[2].level.dice",
+    "prs": [
+     84644
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "831032f1b3",
+      "date": "2026-02-26T20:11:10Z",
+      "msg": "fixes to apis",
+      "pr": 85564,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:matchhead_45_jhp",
+    "path": "components",
+    "prs": [
+     74722
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "d49275175f",
+      "date": "2025-06-19T05:42:51Z",
+      "msg": "Firearm primer making audit (#81299)",
+      "pr": 81299,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Ammo / Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:trash",
+    "path": "items",
+    "prs": [
+     78172
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "fa346c1b3e",
+      "date": "2025-01-20T22:55:55Z",
+      "msg": "efile json",
+      "pr": 79097,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "<Documentation>",
+       "Info / User Interface",
+       "[JSON]",
+       "Map / Mapgen",
+       "Spawn",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "Code: Infrastructure / Style / Static Analysis",
+       "[Markdown]",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "EOC: Effects On Condition"
+      ]
+     },
+     {
+      "sha": "806f84f8d4",
+      "date": "2025-02-02T03:10:40Z",
+      "msg": "Flesh out e-device item groups (#79471)",
+      "pr": 79471,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "Monsters",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "05a64d1931",
+      "date": "2025-02-27T19:01:18Z",
+      "msg": "Rework the trash itemgroups: part 2 (#79848)",
+      "pr": 79848,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "<Documentation>",
+       "NPC / Factions",
+       "[JSON]",
+       "Missions",
+       "Map / Mapgen",
+       "Items: Food / Vitamins",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "<Bugfix>",
+       "Fields / Furniture / Terrain / Traps",
+       "Code: Infrastructure / Style / Static Analysis",
+       "[Markdown]",
+       "Items: Ammo / Guns",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "Mods: Dinomod",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: No Hope",
+       "Mods: TropiCataclysm 🌴",
+       "Mods: Xedra Evolved",
+       "Mods: Mind Over Matter",
+       "Mods: Sky Island",
+       "Mods: Backrooms"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ruger_charger_auto",
+    "path": "components",
+    "prs": [
+     76204
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "237e67f7a6",
+      "date": "2025-06-28T11:34:41Z",
+      "msg": "Remove the Ruger Charger (#81373)",
+      "pr": 81373,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "Spawn",
+       "Code: Tests",
+       "Items: Ammo / Guns",
+       "Mods: Dark Days of the Dead",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:kiln_done",
+    "path": "weight",
+    "prs": [
+     77215
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "fd6b946c27",
+      "date": "2025-01-06T20:11:12Z",
+      "msg": "yet another portable charcoal kiln audit (#78622)",
+      "pr": 78622,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "Crafting / Construction / Recipes",
+       "[C++]",
+       "<Bugfix>",
+       "Fields / Furniture / Terrain / Traps",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:reloaded_45_acp",
+    "path": "components",
+    "prs": [
+     72023
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "d49275175f",
+      "date": "2025-06-19T05:42:51Z",
+      "msg": "Firearm primer making audit (#81299)",
+      "pr": 81299,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Ammo / Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:guns_rifle_rare_223",
+    "path": "items[4].group",
+    "prs": [
+     75154
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "7f6e792f81",
+      "date": "2024-09-27T18:56:32Z",
+      "msg": "Death to rifle_rare",
+      "pr": 76714,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "NPC / Factions",
+       "[JSON]",
+       "Mods",
+       "Map / Mapgen",
+       "Spawn",
+       "Monsters",
+       "Items: Ammo / Guns",
+       "Mods: Magiclysm",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: No Hope",
+       "Mods: Defense Mode",
+       "Mods: Innawood 🌲",
+       "Mods: Mind Over Matter",
+       "Mods: Backrooms"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:qt_estoc",
+    "path": "proficiencies[3].proficiency",
+    "prs": [
+     86735
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "c95e9cd8c1",
+      "date": "2026-05-11T03:22:46Z",
+      "msg": "Step cutting weapons (#86933)",
+      "pr": 86933,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:hk_mp5_10_semi",
+    "path": "valid_mod_locations",
+    "prs": [
+     81354
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "6ac98c410e",
+      "date": "2025-11-08T23:02:46Z",
+      "msg": "Remove Calico, TEC-9, BFG 50, P-32, and BA10 (#83666)",
+      "pr": 83666,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Magazines",
+       "Spawn",
+       "Code: Tests",
+       "Items: Ammo / Guns",
+       "Mods: Generic Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:reloaded_300_winmag",
+    "path": "components",
+    "prs": [
+     72023
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "d49275175f",
+      "date": "2025-06-19T05:42:51Z",
+      "msg": "Firearm primer making audit (#81299)",
+      "pr": 81299,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Ammo / Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:armor_lc_chestplate",
+    "path": "armor",
+    "prs": [
+     87144,
+     87181
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "15498edfff",
+      "date": "2026-05-27T03:36:14Z",
+      "msg": "Plate hotfix (#87252)",
+      "pr": 87252,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:duster",
+    "path": "flags",
+    "prs": [
+     86911
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "1f4e4a7e4d",
+      "date": "2026-06-05T19:17:29Z",
+      "msg": "Cephalopod Leg Tentacles to limbs (#87018)",
+      "pr": 87018,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "MONSTER:mon_leech_pod_cluster",
+    "path": "families",
+    "prs": [
+     75340
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "b3816f36dc",
+      "date": "2025-11-02T20:47:54Z",
+      "msg": "Withdraw weakpoint priviledges from electromagnetics, biochemistry, and burn care (#83553)",
+      "pr": 83553,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Monsters",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     },
+     {
+      "sha": "6f861eac2f",
+      "date": "2025-11-02T20:49:55Z",
+      "msg": "no plant anatomy",
+      "pr": 83556,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Monsters",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:mil_surplus",
+    "path": "items",
+    "prs": [
+     81880
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "76ef13ef73",
+      "date": "2026-05-21T05:41:37Z",
+      "msg": "Make varmint air rifle spawn (#87124)",
+      "pr": 87124,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Spawn",
+       "<Bugfix>",
+       "Items: Ammo / Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_scimitar",
+    "path": "proficiencies[3].proficiency",
+    "prs": [
+     86735
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "c95e9cd8c1",
+      "date": "2026-05-11T03:22:46Z",
+      "msg": "Step cutting weapons (#86933)",
+      "pr": 86933,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_pike",
+    "path": "proficiencies[3].proficiency",
+    "prs": [
+     86735
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "0235b99f1e",
+      "date": "2026-05-07T00:36:48Z",
+      "msg": "Stepping recipes v3 - Piercing weapons (#86849)",
+      "pr": 86849,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:lab_dorm",
+    "path": "items",
+    "prs": [
+     84609
+    ],
+    "reached": false,
+    "found": [
+     {
+      "sha": "f4fe00d113",
+      "date": "2026-05-15T21:23:28Z",
+      "msg": "De-charge a bunch of stuff that should never have had charges (2) (#87006)",
+      "pr": 87006,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Food / Vitamins",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "Code: Tests",
+       "[C++]",
+       "Monsters",
+       "Items: Ammo / Guns",
+       "Mods: Aftershock",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Xedra Evolved"
+      ]
+     },
+     {
+      "sha": "7008dbabb6",
+      "date": "2026-06-06T12:51:51Z",
+      "msg": "put solder in spool, adjust spawning accordingly",
+      "pr": 87468,
+      "file_missing": false,
+      "via_commit": true,
+      "in_set": false,
+      "labels": [
+       "NPC / Factions",
+       "[JSON]",
+       "Spawn",
+       "Mutations / Traits / Professions/ Hobbies",
+       "<Bugfix>",
+       "Mods: Aftershock",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Mods: Backrooms"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_cavalry_sabre",
+    "path": "proficiencies[3].proficiency",
+    "prs": [
+     86735
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "c95e9cd8c1",
+      "date": "2026-05-11T03:22:46Z",
+      "msg": "Step cutting weapons (#86933)",
+      "pr": 86933,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "item_group:mining_rock",
+    "path": "items",
+    "prs": [
+     77951
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "a605d2c63e",
+      "date": "2025-11-08T06:49:33Z",
+      "msg": "Merge pull request #83528 from Consoleable/Borax",
+      "pr": 83528,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Map / Mapgen",
+       "Items: Food / Vitamins",
+       "Crafting / Construction / Recipes",
+       "Spawn",
+       "Fields / Furniture / Terrain / Traps",
+       "Items: Ammo / Guns",
+       "Items: Containers",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Appliance/Power Grid"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:matchhead_40fmj",
+    "path": "components",
+    "prs": [
+     74722
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "d49275175f",
+      "date": "2025-06-19T05:42:51Z",
+      "msg": "Firearm primer making audit (#81299)",
+      "pr": 81299,
+      "file_missing": false,
+      "in_set": false,
+      "labels": [
+       "[JSON]",
+       "Items: Ammo / Guns",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "ITEM:armor_lc_heavy_chestplate",
+    "path": "armor[1].specifically_covers",
+    "prs": [
+     86911
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "0d73f836c9",
+      "date": "2026-05-22T09:32:14Z",
+      "msg": "mail changes. plate changes (#87144)",
+      "pr": 87144,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "technique:ANTLERS_BASH_CRIT",
+    "path": "flat_bonuses[2].scale",
+    "prs": [
+     84912
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "bb97489936",
+      "date": "2026-02-12T18:39:37Z",
+      "msg": "Remove above-and-beyond damage bonus on mutation natural weapon crits (#85269)",
+      "pr": 85269,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "Mutations / Traits / Professions/ Hobbies",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed",
+       "Items: Armor / Clothing"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_wakizashi",
+    "path": "steps",
+    "prs": [
+     86933
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "2335da6181",
+      "date": "2026-05-12T02:09:26Z",
+      "msg": "Merge pull request #86972 from FarFarLakeSea/recipe-audit",
+      "pr": 86972,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   },
+   {
+    "entity": "recipe:ch_arming_sword",
+    "path": "proficiencies[3].proficiency",
+    "prs": [
+     86735
+    ],
+    "reached": true,
+    "found": [
+     {
+      "sha": "c95e9cd8c1",
+      "date": "2026-05-11T03:22:46Z",
+      "msg": "Step cutting weapons (#86933)",
+      "pr": 86933,
+      "file_missing": false,
+      "in_set": true,
+      "labels": [
+       "Game: Balance",
+       "[JSON]",
+       "astyled",
+       "json-styled",
+       "BasicBuildPassed"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

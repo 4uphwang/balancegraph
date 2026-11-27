@@ -1,0 +1,432 @@
+{
+ "master": {
+  "start": "master-2024-01-04",
+  "end": "master-2026-06-06",
+  "chains": 6650,
+  "chain_len": {
+   "1": 6526,
+   "2": 123,
+   "3": 1
+  },
+  "checks": {
+   "attr_end": {
+    "ok": 5171,
+    "n": 5817,
+    "rate": 0.889
+   },
+   "attr_link": {
+    "ok": 89,
+    "n": 113,
+    "rate": 0.788
+   },
+   "attr_multi_chain": {
+    "ok": 89,
+    "n": 112,
+    "rate": 0.795
+   },
+   "attr_start": {
+    "ok": 4352,
+    "n": 5817,
+    "rate": 0.748
+   },
+   "attr_whole_chain": {
+    "ok": 3876,
+    "n": 5817,
+    "rate": 0.666
+   },
+   "entity_end": {
+    "ok": 812,
+    "n": 833,
+    "rate": 0.975
+   },
+   "entity_link": {
+    "ok": 12,
+    "n": 12,
+    "rate": 1.0
+   },
+   "entity_multi_chain": {
+    "ok": 12,
+    "n": 12,
+    "rate": 1.0
+   },
+   "entity_start": {
+    "ok": 818,
+    "n": 833,
+    "rate": 0.982
+   },
+   "entity_whole_chain": {
+    "ok": 797,
+    "n": 833,
+    "rate": 0.957
+   }
+  },
+  "examples": {
+   "attr_end": [
+    {
+     "entity": "item_group:police_armory_shotgun_pick1",
+     "path": "entries",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_boxes_shotshells",
+     "path": "entries",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:longguns_cop",
+     "path": "items",
+     "prs": [
+      71145,
+      75154
+     ]
+    },
+    {
+     "entity": "item_group:longguns_cop_loaded",
+     "path": "items",
+     "prs": [
+      71145,
+      75154
+     ]
+    },
+    {
+     "entity": "item_group:longguns_cop_in_field",
+     "path": "items",
+     "prs": [
+      71145,
+      75154
+     ]
+    }
+   ],
+   "attr_start": [
+    {
+     "entity": "item_group:guns_swat",
+     "path": "items",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "ITEM:stanag30",
+     "path": "weight",
+     "prs": [
+      71540
+     ]
+    },
+    {
+     "entity": "ITEM:stanag30",
+     "path": "volume",
+     "prs": [
+      71540
+     ]
+    },
+    {
+     "entity": "ITEM:calicomag",
+     "path": "weight",
+     "prs": [
+      71540
+     ]
+    },
+    {
+     "entity": "ITEM:calicomag",
+     "path": "volume",
+     "prs": [
+      71540
+     ]
+    }
+   ],
+   "entity_end": [
+    {
+     "entity": "item_group:police_armory_mp7",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_full_mp7mag_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_boxes_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_box_full_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_box_some_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    }
+   ],
+   "entity_start": [
+    {
+     "entity": "item_group:boxed_ruger_charger",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "item_group:nested_ruger_charger",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "ITEM:ruger_charger",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "ITEM:ruger_charger_auto",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "recipe:ruger_charger_auto",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    }
+   ]
+  }
+ },
+ "release_tags": {
+  "start": "0.H",
+  "end": "0.I",
+  "chains": 6650,
+  "chain_len": {
+   "1": 6526,
+   "2": 123,
+   "3": 1
+  },
+  "checks": {
+   "attr_end": {
+    "ok": 2718,
+    "n": 5817,
+    "rate": 0.467
+   },
+   "attr_link": {
+    "ok": 89,
+    "n": 113,
+    "rate": 0.788
+   },
+   "attr_multi_chain": {
+    "ok": 89,
+    "n": 112,
+    "rate": 0.795
+   },
+   "attr_start": {
+    "ok": 4352,
+    "n": 5817,
+    "rate": 0.748
+   },
+   "attr_whole_chain": {
+    "ok": 2183,
+    "n": 5817,
+    "rate": 0.375
+   },
+   "entity_end": {
+    "ok": 376,
+    "n": 833,
+    "rate": 0.451
+   },
+   "entity_link": {
+    "ok": 12,
+    "n": 12,
+    "rate": 1.0
+   },
+   "entity_multi_chain": {
+    "ok": 12,
+    "n": 12,
+    "rate": 1.0
+   },
+   "entity_start": {
+    "ok": 818,
+    "n": 833,
+    "rate": 0.982
+   },
+   "entity_whole_chain": {
+    "ok": 366,
+    "n": 833,
+    "rate": 0.439
+   }
+  },
+  "examples": {
+   "attr_end": [
+    {
+     "entity": "item_group:police_armory_shotgun_pick1",
+     "path": "entries",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_boxes_shotshells",
+     "path": "entries",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:longguns_cop",
+     "path": "items",
+     "prs": [
+      71145,
+      75154
+     ]
+    },
+    {
+     "entity": "item_group:longguns_cop_loaded",
+     "path": "items",
+     "prs": [
+      71145,
+      75154
+     ]
+    },
+    {
+     "entity": "item_group:longguns_cop_in_field",
+     "path": "items",
+     "prs": [
+      71145,
+      75154
+     ]
+    }
+   ],
+   "attr_start": [
+    {
+     "entity": "item_group:guns_swat",
+     "path": "items",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "ITEM:stanag30",
+     "path": "weight",
+     "prs": [
+      71540
+     ]
+    },
+    {
+     "entity": "ITEM:stanag30",
+     "path": "volume",
+     "prs": [
+      71540
+     ]
+    },
+    {
+     "entity": "ITEM:calicomag",
+     "path": "weight",
+     "prs": [
+      71540
+     ]
+    },
+    {
+     "entity": "ITEM:calicomag",
+     "path": "volume",
+     "prs": [
+      71540
+     ]
+    }
+   ],
+   "entity_end": [
+    {
+     "entity": "item_group:police_armory_mp7",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_full_mp7mag_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_boxes_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_box_full_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    },
+    {
+     "entity": "item_group:police_armory_box_some_46mm",
+     "path": "",
+     "prs": [
+      71145
+     ]
+    }
+   ],
+   "entity_start": [
+    {
+     "entity": "item_group:boxed_ruger_charger",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "item_group:nested_ruger_charger",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "ITEM:ruger_charger",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "ITEM:ruger_charger_auto",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    },
+    {
+     "entity": "recipe:ruger_charger_auto",
+     "path": "",
+     "prs": [
+      81373
+     ]
+    }
+   ]
+  }
+ }
+}
