@@ -37,7 +37,14 @@ def make(seed: int = 20261127, n_each: int = 40) -> list[dict]:
     for (uid, path), cs in rng.sample(multi_scalar, min(n_each, len(multi_scalar))):
         a, b = cs[0]["merged_at"], cs[1]["merged_at"]
         when = rng.choice(["before", "between", "after"])
-        t = {"before": a[:10] + "T00:00:00Z", "between": a, "after": cs[-1]["merged_at"]}[when]
+        # 질문에는 날짜만 보이므로 그날 변경이 없는 날의 정오로 잡는다(v1은 머지 시각 그대로라 그날 값이 모호했다)
+        from datetime import datetime, timedelta
+        day = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00")).date()
+        da, db, dz = day(a), day(b), day(cs[-1]["merged_at"])
+        if when == "between" and (db - da).days < 2:
+            when = "after"
+        pick = {"before": da - timedelta(days=1), "between": da + (db - da) // 2, "after": dz + timedelta(days=1)}[when]
+        t = f"{pick.isoformat()}T12:00:00Z"
         qs.append({"qtype": "as_of", "entity": uid, "path": path, "when": t, "where": when})
     for (uid, path), cs in rng.sample(multi, min(n_each // 2, len(multi))):
         qs.append({"qtype": "history", "entity": uid, "path": path})

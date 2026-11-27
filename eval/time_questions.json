@@ -286,7 +286,7 @@
 "qtype": "as_of",
 "entity": "profession:otaku",
 "path": "items.both.entries[9].item",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t040"
 },
@@ -294,7 +294,7 @@
 "qtype": "as_of",
 "entity": "ITEM:armor_lc_heavyarmguard",
 "path": "armor[0].encumbrance",
-"when": "2026-05-25T00:00:00Z",
+"when": "2026-05-24T12:00:00Z",
 "where": "before",
 "qid": "t041"
 },
@@ -302,7 +302,7 @@
 "qtype": "as_of",
 "entity": "profession:urbex",
 "path": "items.both.entries[14].item",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t042"
 },
@@ -310,7 +310,7 @@
 "qtype": "as_of",
 "entity": "weather_type:fog",
 "path": "priority",
-"when": "2025-12-20T04:15:17Z",
+"when": "2026-02-01T12:00:00Z",
 "where": "between",
 "qid": "t043"
 },
@@ -318,7 +318,7 @@
 "qtype": "as_of",
 "entity": "weather_type:mist",
 "path": "priority",
-"when": "2025-12-20T04:15:17Z",
+"when": "2026-02-01T12:00:00Z",
 "where": "between",
 "qid": "t044"
 },
@@ -326,7 +326,7 @@
 "qtype": "as_of",
 "entity": "ITEM:thermal_gloves",
 "path": "pocket_data[0].default_magazine",
-"when": "2025-01-05T22:23:22Z",
+"when": "2025-01-06T12:00:00Z",
 "where": "after",
 "qid": "t045"
 },
@@ -334,7 +334,7 @@
 "qtype": "as_of",
 "entity": "profession:tourist",
 "path": "items.both.entries[12].item",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t046"
 },
@@ -342,7 +342,7 @@
 "qtype": "as_of",
 "entity": "ITEM:heavy_flashlight",
 "path": "volume",
-"when": "2024-09-01T00:00:00Z",
+"when": "2024-08-31T12:00:00Z",
 "where": "before",
 "qid": "t047"
 },
@@ -350,7 +350,7 @@
 "qtype": "as_of",
 "entity": "item_group:charged_mp3",
 "path": "entries[0].item",
-"when": "2024-08-26T00:00:00Z",
+"when": "2024-08-25T12:00:00Z",
 "where": "before",
 "qid": "t048"
 },
@@ -358,7 +358,7 @@
 "qtype": "as_of",
 "entity": "recipe:ch_warhammer",
 "path": "steps[7].time",
-"when": "2026-05-07T00:00:00Z",
+"when": "2026-05-06T12:00:00Z",
 "where": "before",
 "qid": "t049"
 },
@@ -366,7 +366,7 @@
 "qtype": "as_of",
 "entity": "ITEM:heavy_flashlight",
 "path": "price",
-"when": "2024-11-11T18:19:23Z",
+"when": "2024-11-12T12:00:00Z",
 "where": "after",
 "qid": "t050"
 },
@@ -374,7 +374,7 @@
 "qtype": "as_of",
 "entity": "item_group:gobag_contents",
 "path": "items[16].item",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t051"
 },
@@ -382,7 +382,7 @@
 "qtype": "as_of",
 "entity": "ITEM:char_kiln",
 "path": "weight",
-"when": "2024-10-20T00:00:00Z",
+"when": "2024-10-19T12:00:00Z",
 "where": "before",
 "qid": "t052"
 },
@@ -390,7 +390,7 @@
 "qtype": "as_of",
 "entity": "profession:hacker",
 "path": "items.both.entries[8].item",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t053"
 },
@@ -398,7 +398,7 @@
 "qtype": "as_of",
 "entity": "item_group:charged_heavy_flashlight",
 "path": "entries[0].item",
-"when": "2024-09-01T21:58:58Z",
+"when": "2024-09-02T12:00:00Z",
 "where": "after",
 "qid": "t054"
 },
@@ -406,7 +406,7 @@
 "qtype": "as_of",
 "entity": "ITEM:jacket_jean",
 "path": "warmth",
-"when": "2024-10-20T11:24:12Z",
+"when": "2024-10-21T12:00:00Z",
 "where": "after",
 "qid": "t055"
 },
@@ -414,7 +414,7 @@
 "qtype": "as_of",
 "entity": "ITEM:thermal_mask",
 "path": "pocket_data[0].default_magazine",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-10-31T12:00:00Z",
 "where": "between",
 "qid": "t056"
 },
@@ -422,7 +422,7 @@
 "qtype": "as_of",
 "entity": "item_group:premium_contents",
 "path": "items[4].item",
-"when": "2024-09-01T21:58:58Z",
+"when": "2024-09-02T12:00:00Z",
 "where": "after",
 "qid": "t057"
 },
@@ -430,7 +430,7 @@
 "qtype": "as_of",
 "entity": "ITEM:robofac_armor_anchor",
 "path": "pocket_data[7].default_magazine",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t058"
 },
@@ -438,7 +438,7 @@
 "qtype": "as_of",
 "entity": "item_group:charged_cell_phone",
 "path": "entries[0].item",
-"when": "2024-08-26T00:00:00Z",
+"when": "2024-08-25T12:00:00Z",
 "where": "before",
 "qid": "t059"
 },
@@ -446,7 +446,7 @@
 "qtype": "as_of",
 "entity": "ITEM:heavy_flashlight",
 "path": "longest_side",
-"when": "2024-09-01T21:58:58Z",
+"when": "2024-10-06T12:00:00Z",
 "where": "between",
 "qid": "t060"
 },
@@ -454,7 +454,7 @@
 "qtype": "as_of",
 "entity": "ITEM:heavy_flashlight",
 "path": "price_postapoc",
-"when": "2024-09-01T00:00:00Z",
+"when": "2024-08-31T12:00:00Z",
 "where": "before",
 "qid": "t061"
 },
@@ -462,7 +462,7 @@
 "qtype": "as_of",
 "entity": "item_group:charged_laptop",
 "path": "entries[0].item",
-"when": "2024-08-26T19:43:26Z",
+"when": "2024-08-29T12:00:00Z",
 "where": "between",
 "qid": "t062"
 },
@@ -470,7 +470,7 @@
 "qtype": "as_of",
 "entity": "ITEM:thermal_suit",
 "path": "pocket_data[0].default_magazine",
-"when": "2024-08-26T00:00:00Z",
+"when": "2024-08-25T12:00:00Z",
 "where": "before",
 "qid": "t063"
 },
@@ -478,7 +478,7 @@
 "qtype": "as_of",
 "entity": "ITEM:char_kiln",
 "path": "volume",
-"when": "2024-10-20T00:00:00Z",
+"when": "2024-10-19T12:00:00Z",
 "where": "before",
 "qid": "t064"
 },
@@ -486,7 +486,7 @@
 "qtype": "as_of",
 "entity": "recipe:qt_warhammer",
 "path": "steps[7].time",
-"when": "2026-05-07T00:36:49Z",
+"when": "2026-05-09T12:00:00Z",
 "where": "between",
 "qid": "t065"
 },
@@ -494,7 +494,7 @@
 "qtype": "as_of",
 "entity": "ITEM:heavy_flashlight",
 "path": "weight",
-"when": "2024-09-01T00:00:00Z",
+"when": "2024-08-31T12:00:00Z",
 "where": "before",
 "qid": "t066"
 },
@@ -502,7 +502,7 @@
 "qtype": "as_of",
 "entity": "item_group:charged_flashlight",
 "path": "entries[0].item",
-"when": "2024-09-01T21:58:58Z",
+"when": "2024-09-02T12:00:00Z",
 "where": "after",
 "qid": "t067"
 },
@@ -510,7 +510,7 @@
 "qtype": "as_of",
 "entity": "item_group:dry_goods",
 "path": "entries[17].group",
-"when": "2026-01-10T21:41:38Z",
+"when": "2026-01-11T12:00:00Z",
 "where": "after",
 "qid": "t068"
 },
@@ -518,7 +518,7 @@
 "qtype": "as_of",
 "entity": "ITEM:armor_lc_heavy_leg_guard",
 "path": "armor[0].coverage",
-"when": "2026-05-27T03:36:14Z",
+"when": "2026-05-28T12:00:00Z",
 "where": "after",
 "qid": "t069"
 },
@@ -526,7 +526,7 @@
 "qtype": "as_of",
 "entity": "recipe:lucern_hammer",
 "path": "steps[10].time",
-"when": "2026-05-05T01:41:15Z",
+"when": "2026-05-06T12:00:00Z",
 "where": "between",
 "qid": "t070"
 },
@@ -534,7 +534,7 @@
 "qtype": "as_of",
 "entity": "ITEM:diving_flashlight_small",
 "path": "pocket_data[0].default_magazine",
-"when": "2024-08-26T00:00:00Z",
+"when": "2024-08-25T12:00:00Z",
 "where": "before",
 "qid": "t071"
 },
@@ -542,7 +542,7 @@
 "qtype": "as_of",
 "entity": "ITEM:heavy_flashlight_on",
 "path": "power_draw",
-"when": "2024-11-11T18:19:23Z",
+"when": "2024-11-12T12:00:00Z",
 "where": "after",
 "qid": "t072"
 },
@@ -550,7 +550,7 @@
 "qtype": "as_of",
 "entity": "profession:urbex",
 "path": "items.both.entries[15].item",
-"when": "2024-08-26T00:00:00Z",
+"when": "2024-08-25T12:00:00Z",
 "where": "before",
 "qid": "t073"
 },
@@ -558,7 +558,7 @@
 "qtype": "as_of",
 "entity": "MONSTER:mon_zombie_brute",
 "path": "melee_damage[0].amount",
-"when": "2025-07-08T00:00:00Z",
+"when": "2025-07-07T12:00:00Z",
 "where": "before",
 "qid": "t074"
 },
@@ -566,7 +566,7 @@
 "qtype": "as_of",
 "entity": "profession:photojournalist",
 "path": "items.both.entries[8].item",
-"when": "2024-09-01T21:58:58Z",
+"when": "2024-09-02T12:00:00Z",
 "where": "after",
 "qid": "t075"
 },
@@ -574,7 +574,7 @@
 "qtype": "as_of",
 "entity": "ITEM:armor_lc_armguard",
 "path": "armor[0].encumbrance",
-"when": "2026-05-25T00:00:00Z",
+"when": "2026-05-24T12:00:00Z",
 "where": "before",
 "qid": "t076"
 },
@@ -582,7 +582,7 @@
 "qtype": "as_of",
 "entity": "ITEM:flashlight",
 "path": "pocket_data[0].default_magazine",
-"when": "2024-09-01T21:58:58Z",
+"when": "2024-09-02T12:00:00Z",
 "where": "after",
 "qid": "t077"
 },
@@ -590,7 +590,7 @@
 "qtype": "as_of",
 "entity": "ITEM:wearable_light",
 "path": "pocket_data[0].default_magazine",
-"when": "2024-11-07T16:46:41Z",
+"when": "2024-11-08T12:00:00Z",
 "where": "after",
 "qid": "t078"
 },
@@ -598,7 +598,7 @@
 "qtype": "as_of",
 "entity": "item_group:restaurant_mexican_pantry",
 "path": "entries[10].group",
-"when": "2025-07-08T00:00:00Z",
+"when": "2025-07-07T12:00:00Z",
 "where": "before",
 "qid": "t079"
 },

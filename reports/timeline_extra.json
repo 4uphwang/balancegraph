@@ -1,0 +1,49 @@
+{
+ "extra_prs": 77,
+ "extra_changes": 3626,
+ "chains_touched_by_extra": 148,
+ "base_only": {
+  "end": {
+   "ok": 5171,
+   "n": 5817,
+   "rate": 0.889
+  },
+  "link": {
+   "ok": 89,
+   "n": 113,
+   "rate": 0.788
+  },
+  "start": {
+   "ok": 4352,
+   "n": 5817,
+   "rate": 0.748
+  },
+  "whole_chain": {
+   "ok": 3876,
+   "n": 5817,
+   "rate": 0.666
+  }
+ },
+ "base_plus_audit": {
+  "end": {
+   "ok": 5227,
+   "n": 5817,
+   "rate": 0.899
+  },
+  "link": {
+   "ok": 204,
+   "n": 264,
+   "rate": 0.773
+  },
+  "start": {
+   "ok": 4365,
+   "n": 5817,
+   "rate": 0.75
+  },
+  "whole_chain": {
+   "ok": 3925,
+   "n": 5817,
+   "rate": 0.675
+  }
+ }
+}

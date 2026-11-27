@@ -25,7 +25,7 @@ def main() -> None:
     t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
     a.add_argument("action", choices=["make", "run", "score"])
-    a.add_argument("--system", choices=["vector", "graph"], default="vector")
+    a.add_argument("--system", choices=["vector", "graph", "graph2"], default="vector")
     a.add_argument("--per-type", type=int, default=0, help="꼴마다 앞에서 몇 문항(0이면 전부)")
     a.add_argument("--cap", type=float, default=0.25, help="이 실행의 비용 상한($)")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
@@ -93,7 +93,7 @@ def main() -> None:
 
         if args.action == "check":
             res = timeline.write_report()
-            res = {k: {a: b["rate"] for a, b in v["checks"].items()} for k, v in res.items()}
+            res = {k: {a: b["rate"] for a, b in v.get("checks", v).items()} for k, v in res.items()}
         elif args.action == "release":
             res = release.build()
         elif args.action == "gaps":

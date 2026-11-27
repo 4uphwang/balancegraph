@@ -129,10 +129,11 @@ def discussion_raw(pr: dict, limit: int = 40000) -> str:
     return text[:limit]
 
 
-def run(model: str, prs: list[int], out_dir: Path, workers: int = 6) -> list[dict]:
+def run(model: str, prs: list[int], out_dir: Path, workers: int = 6, max_tokens: int = 12000) -> list[dict]:
     """PR마다 결과를 out_dir/<번호>.json에 둔다. 이미 있으면 건너뛴다."""
     out_dir.mkdir(parents=True, exist_ok=True)
     schema = strict_schema(Extraction)
+    wanted = list(prs)  # 넘겨받은 분할만 돈다(전에는 아래 표로 덮어써 늘 348건을 돌았다)
     prs = {p["pr"]: p for p in prepare.read("prs.jsonl")}
     comments: dict[int, list[dict]] = {}
     for c in prepare.read("comments.jsonl"):
@@ -143,10 +144,10 @@ def run(model: str, prs: list[int], out_dir: Path, workers: int = 6) -> list[dic
         if path.exists():
             return json.loads(path.read_text())
         pr, cs = prs[n], comments.get(n, [])
-        rec: dict = {"pr": n, "model": model, "prompt": PROMPT_VERSION, "input": "processed"}
+        rec: dict = {"pr": n, "model": model, "prompt": PROMPT_VERSION, "input": "processed", "max_tokens": max_tokens}
         try:
             for attempt in range(3):  # v2: 빈 답(deepseek에서 40건 중 2건)이면 다시 묻는다
-                rep = llm.chat(model, SYSTEM, prepare.discussion(pr, cs), schema=schema)
+                rep = llm.chat(model, SYSTEM, prepare.discussion(pr, cs), schema=schema, max_tokens=max_tokens)
                 if rep.text.strip():
                     break
             rec.update(prompt_tokens=rep.prompt_tokens, output_tokens=rep.output_tokens, cost=rep.cost,
@@ -158,4 +159,4 @@ def run(model: str, prs: list[int], out_dir: Path, workers: int = 6) -> list[dic
         return rec
 
     with ThreadPoolExecutor(workers) as ex:
-        return list(ex.map(one, prs))
+        return list(ex.map(one, wanted))

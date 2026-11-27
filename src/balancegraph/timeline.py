@@ -154,6 +154,69 @@ def as_of(uid: str, path: str, when: str, ch: dict | None = None):
 
 
 def write_report(path: Path = Path("reports/timeline_check.json")) -> dict:
-    res = {"master": check(), "release_tags": check("0.H", "0.I")}
+    res = {"master": check(), "release_tags": check("0.H", "0.I"), "master_top_level": check_top()}
     path.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
+
+
+# ---- 최상위 속성 단위 사슬(3장 보강) ----
+# 목록 길이가 같으면 diff는 원소 경로(proficiencies[3].proficiency)를, 다르면 목록 전체(proficiencies)를 낸다.
+# 그래서 같은 속성이 PR마다 다른 사슬로 갈렸다. PR 앞뒤 파일에서 최상위 속성값 전체를 꺼내 (엔티티, 최상위 속성)으로 잇는다.
+
+def top(path: str) -> str:
+    return path.split(".")[0].split("[")[0]
+
+
+def top_chains() -> dict[tuple[str, str], list[dict]]:
+    from . import snapshots
+    from .diff import objects as objs_of
+
+    prs = {json.loads(p.read_text())["number"]: json.loads(p.read_text()) for p in Path("raw/prs").glob("*.json")}
+    cache: dict[tuple[str, str], dict] = {}
+
+    def obj(sha: str, file: str, uid: str):
+        k = (sha, file)
+        if k not in cache:
+            try:
+                cache[k] = {f"{t}:{i}": o for (t, i), (o, _) in objs_of(snapshots.load(sha, file), file).items()}
+            except (OSError, ValueError):
+                cache[k] = {}
+        return cache[k].get(uid)
+
+    seen: dict[tuple, dict] = {}
+    for c in prepare.read("changes.jsonl"):
+        if c["cosmetic"] or c["inherited_from"] or c["path"] == "":
+            continue
+        uid, t = f"{family(c['kind'])}:{c['entity']}", top(c["path"])
+        key = (uid, t, c["pr"])
+        if key in seen:
+            continue
+        before, after = snapshots.before_after(prs[c["pr"]])
+        a, b = obj(before, c["file"], uid), obj(after, c["file"], uid)
+        seen[key] = {"pr": c["pr"], "merged_at": c["merged_at"], "path": t, "op": "modified",
+                     "old": _norm(get(a, t)) if a else None, "new": _norm(get(b, t)) if b else None}
+    out: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for (uid, t, _), r in seen.items():
+        out[(uid, t)].append(r)
+    for v in out.values():
+        v.sort(key=lambda r: (r["merged_at"], r["pr"]))
+    return out
+
+
+def check_top(start: str = MASTER_START, end: str = MASTER_END) -> dict:
+    S, E = snapshot(start), snapshot(end)
+    stat = defaultdict(lambda: [0, 0])
+    for (uid, t), cs in top_chains().items():
+        s_ok = _snap_has(S, uid, t, cs[0]["old"])
+        e_ok = _snap_has(E, uid, t, cs[-1]["new"])
+        links = [cs[k]["old"] == cs[k - 1]["new"] for k in range(1, len(cs))]
+        for name, ok in (("start", s_ok), ("end", e_ok), ("whole_chain", s_ok and e_ok and all(links))):
+            stat[name][0] += ok
+            stat[name][1] += 1
+        for ok in links:
+            stat["link"][0] += ok
+            stat["link"][1] += 1
+        if len(cs) > 1:
+            stat["multi_chain"][0] += all(links)
+            stat["multi_chain"][1] += 1
+    return {k: {"ok": a, "n": b, "rate": round(a / b, 3)} for k, (a, b) in sorted(stat.items())}

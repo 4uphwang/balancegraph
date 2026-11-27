@@ -1,15 +1,15 @@
 {
  "all": {
   "n": 200,
-  "acc": 0.575,
-  "abstain": 16,
+  "acc": 0.61,
+  "abstain": 17,
   "f1": 0.259
  },
  "by_type": {
   "as_of": {
    "n": 40,
-   "acc": 0.175,
-   "abstain": 7
+   "acc": 0.35,
+   "abstain": 8
   },
   "before_pr": {
    "n": 40,
@@ -51,7 +51,62 @@
    "abstain": 0
   }
  },
- "cost": 0.1983,
+ "held_out": {
+  "note": "프롬프트를 고칠 때 본 dev 32문항(꼴마다 앞 4개)을 뺀 것",
+  "all": {
+   "n": 168,
+   "acc": 0.607,
+   "abstain": 16,
+   "f1": 0.225
+  },
+  "by_type": {
+   "as_of": {
+    "n": 36,
+    "acc": 0.361,
+    "abstain": 8
+   },
+   "before_pr": {
+    "n": 36,
+    "acc": 0.444,
+    "abstain": 4
+   },
+   "drop": {
+    "n": 11,
+    "acc": 0.455,
+    "abstain": 2,
+    "f1": 0.606
+   },
+   "history": {
+    "n": 16,
+    "acc": 0.5,
+    "abstain": 1,
+    "f1": 0.792
+   },
+   "in_release": {
+    "n": 36,
+    "acc": 1.0,
+    "abstain": 0
+   },
+   "inherit": {
+    "n": 11,
+    "acc": 0.727,
+    "abstain": 0,
+    "f1": 0.861
+   },
+   "material": {
+    "n": 11,
+    "acc": 0.636,
+    "abstain": 1,
+    "f1": 0.821
+   },
+   "why": {
+    "n": 11,
+    "acc": 0.818,
+    "abstain": 0
+   }
+  }
+ },
+ "cost": 0.1985,
  "cypher_errors": 0,
  "rows": [
   {
@@ -809,58 +864,57 @@
   {
    "qid": "t040",
    "qtype": "as_of",
-   "ok": 0.0,
-   "abstain": true,
-   "cost": 0.0011317,
+   "ok": 1.0,
+   "cost": 0.0009192,
    "cypher_error": null
   },
   {
    "qid": "t041",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.001568,
+   "cost": 0.0018815999999999998,
    "cypher_error": null
   },
   {
    "qid": "t042",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0010919,
+   "cost": 0.0013046,
    "cypher_error": null
   },
   {
    "qid": "t043",
    "qtype": "as_of",
-   "ok": 1.0,
-   "cost": 0.0012975,
+   "ok": 0.0,
+   "cost": 0.0008667,
    "cypher_error": null
   },
   {
    "qid": "t044",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0009911,
+   "ok": 1.0,
+   "cost": 0.0012483,
    "cypher_error": null
   },
   {
    "qid": "t045",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0010953,
+   "cost": 0.0013402,
    "cypher_error": null
   },
   {
    "qid": "t046",
    "qtype": "as_of",
-   "ok": 1.0,
-   "cost": 0.0013904999999999998,
+   "ok": 0.0,
+   "cost": 0.0010942,
    "cypher_error": null
   },
   {
    "qid": "t047",
    "qtype": "as_of",
    "ok": 1.0,
-   "cost": 0.0009527,
+   "cost": 0.0012842,
    "cypher_error": null
   },
   {
@@ -868,70 +922,70 @@
    "qtype": "as_of",
    "ok": 0.0,
    "abstain": true,
-   "cost": 0.0012102,
+   "cost": 0.0008177,
    "cypher_error": null
   },
   {
    "qid": "t049",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0024475,
+   "cost": 0.0015061,
    "cypher_error": null
   },
   {
    "qid": "t050",
    "qtype": "as_of",
    "ok": 1.0,
-   "cost": 0.0011763,
+   "cost": 0.0009398,
    "cypher_error": null
   },
   {
    "qid": "t051",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0011579,
+   "cost": 0.0013308,
    "cypher_error": null
   },
   {
    "qid": "t052",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0012964,
+   "ok": 1.0,
+   "cost": 0.0013746000000000001,
    "cypher_error": null
   },
   {
    "qid": "t053",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0012585,
+   "cost": 0.0012068,
    "cypher_error": null
   },
   {
    "qid": "t054",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0015571,
+   "cost": 0.0012069,
    "cypher_error": null
   },
   {
    "qid": "t055",
    "qtype": "as_of",
    "ok": 1.0,
-   "cost": 0.0011771,
+   "cost": 0.0011319,
    "cypher_error": null
   },
   {
    "qid": "t056",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0011163,
+   "ok": 1.0,
+   "cost": 0.0012739000000000001,
    "cypher_error": null
   },
   {
    "qid": "t057",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0012453,
+   "cost": 0.0012698,
    "cypher_error": null
   },
   {
@@ -939,7 +993,7 @@
    "qtype": "as_of",
    "ok": 0.0,
    "abstain": true,
-   "cost": 0.0008731,
+   "cost": 0.0008246999999999999,
    "cypher_error": null
   },
   {
@@ -947,78 +1001,78 @@
    "qtype": "as_of",
    "ok": 0.0,
    "abstain": true,
-   "cost": 0.0009599,
+   "cost": 0.0010352,
    "cypher_error": null
   },
   {
    "qid": "t060",
    "qtype": "as_of",
    "ok": 1.0,
-   "cost": 0.0011361,
+   "cost": 0.0012605,
    "cypher_error": null
   },
   {
    "qid": "t061",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0009503,
+   "ok": 1.0,
+   "cost": 0.0011484,
    "cypher_error": null
   },
   {
    "qid": "t062",
    "qtype": "as_of",
    "ok": 1.0,
-   "cost": 0.001354,
+   "cost": 0.0014342,
    "cypher_error": null
   },
   {
    "qid": "t063",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0015203999999999999,
+   "cost": 0.0014802,
    "cypher_error": null
   },
   {
    "qid": "t064",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0008975000000000001,
+   "ok": 1.0,
+   "cost": 0.0012596,
    "cypher_error": null
   },
   {
    "qid": "t065",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0018306,
+   "cost": 0.001482,
    "cypher_error": null
   },
   {
    "qid": "t066",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0011187,
+   "ok": 1.0,
+   "cost": 0.0010422,
    "cypher_error": null
   },
   {
    "qid": "t067",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0015712999999999999,
+   "abstain": true,
+   "cost": 0.0012636000000000001,
    "cypher_error": null
   },
   {
    "qid": "t068",
    "qtype": "as_of",
    "ok": 0.0,
-   "abstain": true,
-   "cost": 0.0009118,
+   "cost": 0.0012641,
    "cypher_error": null
   },
   {
    "qid": "t069",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0016757,
+   "cost": 0.0014304,
    "cypher_error": null
   },
   {
@@ -1026,63 +1080,65 @@
    "qtype": "as_of",
    "ok": 0.0,
    "abstain": true,
-   "cost": 0.000865,
+   "cost": 0.0010016,
    "cypher_error": null
   },
   {
    "qid": "t071",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0013066,
+   "cost": 0.0013668999999999999,
    "cypher_error": null
   },
   {
    "qid": "t072",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.001142,
+   "ok": 1.0,
+   "cost": 0.0011546,
    "cypher_error": null
   },
   {
    "qid": "t073",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0010609999999999999,
+   "abstain": true,
+   "cost": 0.0012128,
    "cypher_error": null
   },
   {
    "qid": "t074",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0012185,
+   "cost": 0.0011527999999999998,
    "cypher_error": null
   },
   {
    "qid": "t075",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0009042,
+   "cost": 0.0009142,
    "cypher_error": null
   },
   {
    "qid": "t076",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.0015264,
+   "cost": 0.0029933,
    "cypher_error": null
   },
   {
    "qid": "t077",
    "qtype": "as_of",
    "ok": 0.0,
-   "cost": 0.00147,
+   "abstain": true,
+   "cost": 0.0011454,
    "cypher_error": null
   },
   {
    "qid": "t078",
    "qtype": "as_of",
-   "ok": 0.0,
-   "cost": 0.0014851,
+   "ok": 1.0,
+   "cost": 0.0014114,
    "cypher_error": null
   },
   {
@@ -1090,7 +1146,7 @@
    "qtype": "as_of",
    "ok": 0.0,
    "abstain": true,
-   "cost": 0.0009702999999999999,
+   "cost": 0.0008492,
    "cypher_error": null
   },
   {

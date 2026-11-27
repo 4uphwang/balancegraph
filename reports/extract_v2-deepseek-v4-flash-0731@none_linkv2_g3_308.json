@@ -6,36 +6,36 @@
   "openrouter:deepseek/deepseek-v4-flash-0731@none"
  ],
  "prs": 308,
- "errors": 8,
- "cost_usd": 0.0845,
- "prompt_tokens": 405840,
- "output_tokens": 174870,
+ "errors": 2,
+ "cost_usd": 0.0848,
+ "prompt_tokens": 401832,
+ "output_tokens": 179561,
  "scores": {
   "prs": 308,
   "gold_changes": 5938,
   "gold_entities": 3461,
-  "extracted_rows": 1221,
+  "extracted_rows": 1406,
   "entity": {
-   "precision": 0.474,
-   "recall": 0.118,
-   "f1": 0.189,
-   "macro_f1": 0.392
+   "precision": 0.415,
+   "recall": 0.119,
+   "f1": 0.185,
+   "macro_f1": 0.398
   },
   "entity_attr": {
-   "precision": 0.281,
-   "recall": 0.072,
-   "f1": 0.115,
-   "macro_f1": 0.253
+   "precision": 0.246,
+   "recall": 0.073,
+   "f1": 0.112,
+   "macro_f1": 0.258
   },
   "value_acc": {
    "n": 117,
    "acc": 0.718
   },
   "direction_acc": {
-   "n": 210,
+   "n": 211,
    "acc": 0.81
   }
  },
- "rationales": 608,
- "objections": 383
+ "rationales": 620,
+ "objections": 388
 }

@@ -6,36 +6,36 @@
   "openrouter:anthropic/claude-haiku-5.5"
  ],
  "prs": 308,
- "errors": 2,
- "cost_usd": 0.185,
- "prompt_tokens": 827127,
- "output_tokens": 204514,
+ "errors": 0,
+ "cost_usd": 0.1889,
+ "prompt_tokens": 826623,
+ "output_tokens": 212459,
  "scores": {
   "prs": 308,
   "gold_changes": 5938,
   "gold_entities": 3461,
-  "extracted_rows": 1293,
+  "extracted_rows": 1502,
   "entity": {
-   "precision": 0.442,
-   "recall": 0.12,
-   "f1": 0.189,
+   "precision": 0.385,
+   "recall": 0.121,
+   "f1": 0.184,
    "macro_f1": 0.391
   },
   "entity_attr": {
-   "precision": 0.262,
-   "recall": 0.07,
-   "f1": 0.11,
+   "precision": 0.23,
+   "recall": 0.071,
+   "f1": 0.108,
    "macro_f1": 0.249
   },
   "value_acc": {
-   "n": 122,
-   "acc": 0.779
+   "n": 128,
+   "acc": 0.781
   },
   "direction_acc": {
    "n": 189,
    "acc": 0.862
   }
  },
- "rationales": 709,
- "objections": 434
+ "rationales": 724,
+ "objections": 441
 }
