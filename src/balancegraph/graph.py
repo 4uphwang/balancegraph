@@ -10,6 +10,7 @@
 - (ChangeSet)-[:HAS_CHANGE]->(Change)-[:ON]->(Entity), (Change)-[:INHERITED_FROM]->(Entity 부모)
 - (ChangeSet)-[:RELEASED_IN {backport}]->(Version)  0.I 브랜치에 실제로 들어간 PR만(release.py). 나머지는 ChangeSet.release='after_0.I'
 - (Version)-[:NEXT]->(Version), (Entity)-[:EXISTS_IN]->(Version)
+- (OutsideChange {path, pr, old, new, valid_from, source:'git-history'})-[:ON]->(Entity)  Balance PR 밖의 실제 값 변경(3장 보강)
 - (Change)-[:NEXT_VALUE]->(Change)  같은 (엔티티, 경로)의 다음 직접 변경. Change.valid_from~valid_to(없으면 지금까지)
 - (Entity)-[:COPY_FROM|MADE_OF|RESULT|USES|DROPS|CONTAINS {versions}]->(Entity)  게임 데이터 구조
 - (ChangeSet)-[:JUSTIFIED_BY]->(Rationale)-[:ABOUT]->(Entity), (ChangeSet)-[:RAISED]->(Objection)
@@ -262,6 +263,20 @@ def load(extract_run: Path = EXTRACT_RUN) -> dict:
         _run(s, """UNWIND $rows AS r MATCH (cs:ChangeSet {pr: r.pr}), (e:Entity {uid: r.uid})
                    MERGE (cs)-[m:MENTIONS]->(e) SET m.attributes = coalesce(m.attributes, []) + r.attribute,
                    m.source = r.source""", men)
+        # 3장 보강: master 전체 이력에서 찾은, Balance PR 밖의 값 변경. 기존 Change와 섞지 않으려고 따로 둔다
+        hp = prepare.OUT / "history_chains.json"
+        if hp.exists():
+            outside = []
+            for key, x in json.loads(hp.read_text()).items():
+                uid, path = key.split("|", 1)
+                for k, e in enumerate(x["events"]):
+                    if not e["in_set"] and not e["gone"]:
+                        outside.append({"uid": f"{key}|{k}", "entity": uid, "path": path, "pr": e["pr"], "sha": e["sha"],
+                                        "old": _j(e["old"]), "new": _j(e["new"]), "at": e["at"]})
+            _run(s, """UNWIND $rows AS r MATCH (e:Entity {uid: r.entity})
+                       CREATE (o:OutsideChange) SET o = r {.uid, .path, .pr, .sha, .old, .new}, o.valid_from = datetime(r.at),
+                              o.source = 'git-history'
+                       CREATE (o)-[:ON]->(e)""", outside)
         counts = {
             "nodes": {r["l"]: r["n"] for r in s.run("MATCH (n) RETURN labels(n)[0] AS l, count(*) AS n")},
             "rels": {r["t"]: r["n"] for r in s.run("MATCH ()-[x]->() RETURN type(x) AS t, count(*) AS n")},

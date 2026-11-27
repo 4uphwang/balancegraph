@@ -53,6 +53,8 @@
 ## v2 (2026-11-27, 3장)
 - `RELEASED_IN`을 실제 릴리스 소속으로 고쳤다(348 → 182). `ChangeSet.release` ∈ {0.I, 0.I_backport_likely, after_0.I}.
 - `Change.valid_to`, `NEXT_VALUE` 추가.
+- `(:OutsideChange {path, pr, sha, old, new, valid_from, source:'git-history'})-[:ON]->(Entity)`: master 전체 이력에서 찾은 Balance PR 밖의 값 변경(2,568).
+  Change와 섞지 않아 "밸런스 PR의 변경"과 "실제 값 이력"을 따로 물을 수 있다.
 
 ## 일부러 넣지 않은 것
 

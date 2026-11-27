@@ -111,3 +111,22 @@ audit PR이 건드린 사슬은 5,817개 가운데 148개뿐이었다. 같은 �
 끊김을 만드는 PR이 그 안에 넓게 퍼져 있어 라벨·제목으로 골라 넣는 방식으로는 메우기 어렵다.
 완전한 이력이 필요하면 라벨로 고르지 말고, 저장소의 data/json 이력 전체(모든 커밋)에서 diff를 뽑아야 한다. 이번에는 하지 않았다.
 `reports/timeline_extra.json`, `reports/timeline_check.json`의 `master_top_level`.
+
+### master 전체 이력으로 다시 만들기 (`history.py`, 무료)
+라벨로 고르지 않고 master의 data/json 이력 전체를 받았다.
+- 받은 범위: 2024-01-03 이후, data/json만. 처음에는 파일 내용 없이 받고(`--filter=blob:none --shallow-since --sparse`), 필요한 내용만 `git backfill --sparse`로 채웠다.
+- 크기: 커밋 21,244개, 111MB. 저장소 전체(12.5GB)를 받지 않아도 된다.
+- 방법: 정답 사슬의 (엔티티, 경로) 5,817개마다, 그 파일을 바꾼 master 첫 부모 커밋을 기간 안에서 시간순으로 열었다. 값이 바뀐 커밋만 남겼다.
+
+| 잰 것 | 결과 |
+|---|---|
+| 정답 변경(Balance PR의 diff)이 실제 이력에서도 그 값을 바꿨나 | **5,894 / 5,930 (99.4%)**. 1장 정답 데이터의 외부 검증 |
+| 그 사슬들의 실제 값 변경 | 8,763번. 그 가운데 Balance PR이 한 것 6,195 (**70.7%**) |
+| Balance PR만으로 완전한 사슬 | 4,139 / 5,817 (71.2%). 나머지 1,678개는 바깥 PR 480건이 건드렸다 |
+| as_of 정답 40개가 실제 master 값과 같나 | 40 / 40 |
+| history 정답 20개(바뀐 PR 목록)가 실제와 같나 | **7 / 20**. 13개는 바깥 PR이 빠진 불완전한 정답 |
+
+- Balance 라벨 PR은 이 사슬들에서 일어난 값 변경의 약 70%를 담는다. "언제, 누가 바꿨나"를 묻는 질문에는 30%가 빠진다.
+- 바깥 변경 2,568건을 그래프에 `(:OutsideChange {source:'git-history'})-[:ON]->(Entity)`로 넣었다. 기존 Change와는 섞지 않았다.
+  4장 graph2h가 이것을 쓴다.
+- `reports/history_full.json`, `runs/processed/history_chains.json`(원본 값이 들어 있어 커밋하지 않음).

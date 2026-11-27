@@ -1,0 +1,242 @@
+{
+ "all": {
+  "n": 20,
+  "acc": 0.4,
+  "abstain": 0,
+  "f1": 0.793
+ },
+ "by_type": {
+  "history": {
+   "n": 20,
+   "acc": 0.4,
+   "abstain": 0,
+   "f1": 0.793
+  }
+ },
+ "held_out": {
+  "note": "프롬프트를 고칠 때 본 dev 32문항(꼴마다 앞 4개)을 뺀 것",
+  "all": {
+   "n": 16,
+   "acc": 0.312,
+   "abstain": 0,
+   "f1": 0.754
+  },
+  "by_type": {
+   "history": {
+    "n": 16,
+    "acc": 0.312,
+    "abstain": 0,
+    "f1": 0.754
+   }
+  }
+ },
+ "history_vs_master": {
+  "n": 20,
+  "acc": 0.6,
+  "f1": 0.781
+ },
+ "cost": 0.0252,
+ "cypher_errors": 0,
+ "rows": [
+  {
+   "qid": "t080",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.001322,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.222
+  },
+  {
+   "qid": "t081",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011163,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t082",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011952,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t083",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0009232,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t084",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008323,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t085",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0019013,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t086",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0009487,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.667
+  },
+  {
+   "qid": "t087",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010742,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t088",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0013481,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t089",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0011522,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t090",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0013158,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.5
+  },
+  {
+   "qid": "t091",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.001047,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.667
+  },
+  {
+   "qid": "t092",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0014729,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.5
+  },
+  {
+   "qid": "t093",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0012562,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t094",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0013096000000000002,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.889
+  },
+  {
+   "qid": "t095",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0012059,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t096",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0009509,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t097",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0017675,
+   "cypher_error": null,
+   "ok_master": 1.0,
+   "f1_master": 1.0
+  },
+  {
+   "qid": "t098",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0019393000000000001,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.171
+  },
+  {
+   "qid": "t099",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.0,
+   "cost": 0.0011557,
+   "cypher_error": null,
+   "ok_master": 0.0,
+   "f1_master": 0.0
+  }
+ ]
+}

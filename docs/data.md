@@ -14,7 +14,9 @@
 | `changes.jsonl` | 11,617 (직접·cosmetic 아님 6,777) | pr, kind, entity, path, attr, op, old, new, old_std, new_std, dim, direction, cosmetic, inherited_from, file, merged_at | `Change` |
 
 3장에서 더 받은 원본(raw/, 커밋하지 않음): `raw/versions/master-2024-01-04`(0.H가 갈라진 master 커밋 f255964),
-`raw/versions/master-2026-06-06`(6840044), `raw/release/`(compare API 결과), `raw/gaps/`(표본 추적에 쓴 커밋 목록과 파일).
+`raw/versions/master-2026-06-06`(6840044), `raw/release/`(compare API 결과), `raw/gaps/`(표본 추적에 쓴 커밋 목록과 파일),
+`raw/prs_extra/`(audit PR 77), `raw/history/`(master 2024-01-03 이후 data/json 이력, 111MB).
+가공: `runs/processed/changes_extra.jsonl`, `runs/processed/history_chains.json`.
 
 ## 정리 규칙
 - 본문: 템플릿 주석(`<!-- -->`)을 지우고 `####` 절로 나눈다. Summary의 따옴표 안을 한 줄 요약으로 쓴다.

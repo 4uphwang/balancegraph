@@ -72,11 +72,25 @@ def gold(q: dict, ch: dict | None = None, rel: dict | None = None):
     return [c["pr"] for c in cs]
 
 
+def attr_phrase(path: str) -> str:
+    """v2(4장 보강): 중첩 경로도 무엇을 묻는지 드러나게. 'armor[0].encumbrance' -> 'encumbrance (in armor #1)'.
+    v1은 첫 속성 이름만 써서('armor') 정답이 그 안의 값 하나인데 질문이 모호했다."""
+    parts = []
+    for key, idx in timeline._TOKEN.findall(path):
+        if key:
+            parts.append(key.replace("_", " "))
+        elif parts:
+            parts[-1] += f" #{int(idx) + 1}"
+    if len(parts) <= 1:
+        return parts[0] if parts else path
+    return f"{parts[-1]} (in {' > '.join(parts[:-1])})"
+
+
 def text(q: dict, names: dict[str, str]) -> str:
     if q["qtype"] == "in_release":
         return f"Did the changes from PR #{q['pr']} ship in the 0.I release?"
     name = names.get(q["entity"], q["entity"].split(":", 1)[1])
-    attr = q["path"].split("[")[0].replace(".", " ").replace("_", " ")
+    attr = attr_phrase(q["path"])
     if q["qtype"] == "before_pr":
         return f"What was the {attr} of {name} just before PR #{q['pr']}?"
     if q["qtype"] == "as_of":

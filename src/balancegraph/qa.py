@@ -85,7 +85,7 @@ def text(q: dict, nm: dict[str, str]) -> str:
     if q["qtype"] == "inherit":
         return (f"When PR #{q['pr']} changed {name}, which items that inherit from it via copy-from "
                 f"were also affected?")
-    attr = q["path"].split("[")[0].replace(".", " ").replace("_", " ")
+    attr = time_qa.attr_phrase(q["path"])
     return f"Why was the {attr} of {name} changed? Cite the PR number."
 
 
@@ -231,7 +231,11 @@ def _short(v, n: int = 160) -> str:
     return v if len(v) <= n else v[:n] + "…"
 
 
-def facts(session, uids: list[str], max_paths: int = 20) -> str:
+FACTS_OUTSIDE = """MATCH (o:OutsideChange)-[:ON]->(e:Entity) WHERE e.uid IN $uids
+RETURN e.uid AS uid, o.path AS path, o.old AS old, o.new AS new, o.pr AS pr, toString(date(o.valid_from)) AS at"""
+
+
+def facts(session, uids: list[str], max_paths: int = 20, outside: bool = False) -> str:
     """엔티티마다 바뀐 경로별 값 이력: 첫 변경 전 값, 각 PR 뒤 값과 그 값이 유효했던 기간."""
     if not uids:
         return ""
@@ -241,6 +245,14 @@ def facts(session, uids: list[str], max_paths: int = 20) -> str:
         by: dict[str, list[dict]] = defaultdict(list)
         for c in r["ch"]:
             by[c["path"]].append(c)
+        if outside:  # graph2h: master 전체 이력의 바깥 변경도 시간순으로 끼운다
+            for o in session.run(FACTS_OUTSIDE, uids=[r["uid"]]):
+                by[o["path"]].append({"path": o["path"], "old": o["old"], "new": o["new"], "pr": o["pr"],
+                                      "at": o["at"], "until": None, "release": "not a balance PR"})
+            for path, cs in by.items():
+                cs.sort(key=lambda c: c["at"])
+                for a, b in zip(cs, cs[1:]):
+                    a["until"] = b["at"]
         if not by:
             lines.append("  no direct balance changes recorded")
         for path, cs in list(by.items())[:max_paths]:
@@ -258,7 +270,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
     texts = [text(q, nm) for q in qs]
     k = 10 if system_name == "vector" else 5
     hits = index.search(texts, k)
-    resolve = Resolver() if system_name == "graph2" else None
+    resolve = Resolver() if system_name in ("graph2", "graph2h") else None
     recs = []
     with driver() as d, d.session(default_access_mode="READ") as s:
         for q, t, h in zip(qs, texts, hits):
@@ -268,7 +280,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                 continue
             rec = {"qid": q["qid"], "question": t, "retrieved_prs": [ch["pr"] for _, ch in h], "cost": 0.0}
             ctx = _ctx_chunks(h)
-            if system_name in ("graph", "graph2"):
+            if system_name in ("graph", "graph2", "graph2h"):
                 hint, ef = "", ""
                 if resolve:
                     found = resolve(t)
@@ -277,7 +289,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                     if found:
                         hint = "\n\nEntities found in the question (match by uid): " + "; ".join(
                             f"'{ph}' -> {', '.join(us)}" for ph, us in found)
-                    ef = facts(s, uids)
+                    ef = facts(s, uids, outside=system_name == "graph2h")
                 cy_out, r = _ask(CYPHER_SYSTEM, t + hint, CypherOut, budget, 2000)
                 rec["cost"] += r.cost
                 cy = cy_out.cypher if cy_out else ""
@@ -366,6 +378,18 @@ def score(run_dir: Path) -> dict:
     agg = lambda rs: {"n": len(rs), "acc": round(sum(r["ok"] for r in rs) / len(rs), 3),
                       "abstain": sum(bool(r.get("abstain")) for r in rs),
                       **({"f1": round(sum(r.get("f1", 0) for r in rs) / len(rs), 3)} if any("f1" in r for r in rs) else {})}
+    # 3장 보강의 전체 이력으로 history 질문을 실제 master 기준으로도 채점한다(Balance PR만 본 정답은 13/20이 불완전)
+    hp = prepare.OUT / "history_chains.json"
+    if hp.exists():
+        full = json.loads(hp.read_text())
+        for r in rows:
+            if r["qtype"] != "history":
+                continue
+            q = qs[r["qid"]]
+            true = {e["pr"] for e in full.get(f"{q['entity']}|{q['path']}", {"events": []})["events"] if not e["gone"]}
+            a = (json.loads((run_dir / f"{q['qid']}.json").read_text()).get("answer") or {})
+            r["ok_master"] = float(set(a.get("prs") or []) == true)
+            r["f1_master"] = round(_f1(set(a.get("prs") or []), true), 3)
     dev = dev_qids()
     held = [r for r in rows if r["qid"] not in dev]
     held_by = defaultdict(list)
@@ -374,5 +398,8 @@ def score(run_dir: Path) -> dict:
     return {"all": agg(rows), "by_type": {k: agg(v) for k, v in sorted(by.items())},
             "held_out": {"note": "프롬프트를 고칠 때 본 dev 32문항(꼴마다 앞 4개)을 뺀 것", "all": agg(held),
                          "by_type": {k: agg(v) for k, v in sorted(held_by.items())}},
+            "history_vs_master": {"n": sum("ok_master" in r for r in rows),
+                                  "acc": round(sum(r.get("ok_master", 0) for r in rows) / max(1, sum("ok_master" in r for r in rows)), 3),
+                                  "f1": round(sum(r.get("f1_master", 0) for r in rows) / max(1, sum("ok_master" in r for r in rows)), 3)},
             "cost": round(sum(r["cost"] for r in rows), 4),
             "cypher_errors": sum(bool(r.get("cypher_error")) for r in rows), "rows": rows}

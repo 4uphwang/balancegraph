@@ -21,12 +21,13 @@ def main() -> None:
     v.add_argument("action", choices=["build", "import", "score", "check-build", "check-import", "check-score"])
     v.add_argument("file", nargs="?", help="import할 내보내기 JSON")
     t = sub.add_parser("timeline", help="3장 시간축: 값 사슬 확인, 릴리스 소속, 어긋남 표본 추적, 시간 질문")
-    t.add_argument("action", choices=["check", "release", "gaps", "questions", "graph-check"])
+    t.add_argument("action", choices=["check", "release", "gaps", "questions", "graph-check", "extra", "history"])
     t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
     a.add_argument("action", choices=["make", "run", "score"])
-    a.add_argument("--system", choices=["vector", "graph", "graph2"], default="vector")
+    a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h"], default="vector")
     a.add_argument("--per-type", type=int, default=0, help="꼴마다 앞에서 몇 문항(0이면 전부)")
+    a.add_argument("--only", default=None, help="이 꼴만(예: history)")
     a.add_argument("--cap", type=float, default=0.25, help="이 실행의 비용 상한($)")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
@@ -102,6 +103,14 @@ def main() -> None:
             res = {k: {a: b for a, b in v.items() if a != "rows"} for k, v in res.items()}
         elif args.action == "questions":
             res = {"questions": len(time_qa.make()), "file": str(time_qa.EVAL)}
+        elif args.action == "extra":
+            from . import extra
+            extra.fetch()
+            res = extra.check()
+        elif args.action == "history":  # raw/history가 있어야 한다(docs/chapters/03-time.md)
+            from . import history
+            history.build()
+            res = history.report()
         else:
             res = time_qa.check()
         print(json.dumps(res, ensure_ascii=False, indent=1))
@@ -115,6 +124,8 @@ def main() -> None:
             qs, seen = [], {}
             for q in qa.all_questions():
                 seen[q["qtype"]] = seen.get(q["qtype"], 0) + 1
+                if args.only and q["qtype"] != args.only:
+                    continue
                 if not args.per_type or seen[q["qtype"]] <= args.per_type:
                     qs.append(q)
             b = qa.Budget(args.cap)
