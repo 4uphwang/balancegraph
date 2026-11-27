@@ -1,5 +1,6 @@
 # balancegraph
 
+[![ci](https://github.com/4uphwang/balancegraph/actions/workflows/ci.yml/badge.svg)](https://github.com/4uphwang/balancegraph/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
 ![Neo4j](https://img.shields.io/badge/Neo4j-5.26-008CC1)
 ![License](https://img.shields.io/badge/code-MIT-green)
@@ -9,6 +10,8 @@
 
 오픈소스 게임 [Cataclysm: Dark Days Ahead](https://github.com/CleverRaven/Cataclysm-DDA)(CDDA)의 밸런스 PR 348건과 게임 데이터(JSON)를 사용했습니다.
 이 게임은 밸런스 토론(PR)과 수치 데이터(JSON)가 모두 공개되어 있어서, 추출 결과를 실제 diff로 채점할 수 있습니다.
+
+2026년 11월 27~28일 이틀 동안 집중해서 만든 실험입니다. 짧은 기간이라도 dev/test 분리, 사람 검증, 오답 분석, 재현 테스트까지 갖추는 것을 목표로 했습니다.
 
 ## 핵심
 
@@ -161,6 +164,16 @@ RETURN item.uid AS answer_uid, item.name AS name, prs, changes ORDER BY name LIM
 
 ## 빠른 시작
 
+**API 없이 결과표만 다시 내기.** 커밋된 답 기록(`results/qa/`)과 정답 표(`eval/gold_*.json`)로 채점합니다. Neo4j·API 키·데이터 수집이 필요 없습니다.
+
+```bash
+uv sync --extra dev
+uv run balancegraph qa score --system graph3 --offline   # 전체 0.952
+uv run pytest                                            # 결과표 숫자 재현 테스트 포함
+```
+
+**처음부터 전부 다시 만들기.**
+
 ```bash
 cp .env.example .env          # GITHUB_TOKEN(읽기), OPENROUTER_API_KEY, NEO4J_PASSWORD를 채운다
 docker compose up -d          # Neo4j, 127.0.0.1에서만 연다
@@ -184,6 +197,7 @@ uv run pytest
 | `src/balancegraph/` | `diff`(정답 변경), `prepare`(가공), `graph`(적재), `extract`·`link`·`score`(2장), `timeline`·`release`·`gaps`·`history`(3장), `rag`·`qa`·`time_qa`(0·4장) |
 | `eval/` | 평가셋. PR 번호, 엔티티 id, 경로, 사람 라벨만 둡니다 |
 | `reports/` | 모든 숫자의 출처인 JSON |
+| `results/qa/` | 4장 답 기록(채점에 필요한 값·id·PR 번호만) |
 | `docs/chapters/` | 장별 기록 |
 | `ontology/` | 스키마 설명과 예시 Cypher |
 | `tests/` | `uv run pytest` |
