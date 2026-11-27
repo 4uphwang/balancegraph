@@ -17,6 +17,9 @@ def main() -> None:
     r = sub.add_parser("rag", help="0장 기준선: PR 글 벡터 색인(로컬 bge-m3)과 검색 채점")
     r.add_argument("action", choices=["build", "questions", "eval"])
     r.add_argument("--split", choices=["dev", "test"], default="dev")
+    q = sub.add_parser("search", help="검색 올리기: 틀·영어·한국어 질문으로 방법별 hit@k를 잰다(로컬 모델만, Ollama 필요)")
+    q.add_argument("--split", choices=["dev", "test"], default="dev")
+    q.add_argument("--method", action="append", help="잴 방법(여러 번 가능). 없으면 search.METHODS")
     v = sub.add_parser("review", help="이유·반대 사람 검수: 50건 화면 만들기, 라벨 가져오기, 채점")
     v.add_argument("action", choices=["build", "import", "score", "check-build", "check-import", "check-score"])
     v.add_argument("file", nargs="?", help="import할 내보내기 JSON")
@@ -71,6 +74,12 @@ def main() -> None:
                 json.dumps({**res, "index": "bge-m3", "split": args.split}, ensure_ascii=False, indent=1))
             Path(f"runs/retrieval_rows_{args.split}.jsonl").write_text("\n".join(json.dumps(x) for x in rows))
             print(json.dumps(res, ensure_ascii=False, indent=1))
+    elif args.cmd == "search":
+        from . import search
+
+        res = search.evaluate(args.split, args.method)["results"]
+        for m in next(iter(res.values())):
+            print(m, {k: v[m]["hit@1"] for k, v in res.items()})
     elif args.cmd == "review":
         from . import review
 

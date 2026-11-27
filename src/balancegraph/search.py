@@ -493,8 +493,9 @@ def metrics(qs: list[dict], ranked: list[list[int]]) -> dict:
             "mrr": round(sum(1 / r for r in ranks if r) / n, 3)}
 
 
-METHODS = ["bge", "bm25", "bge+bm25", "qwen", "bge+qwen+bm25", "bge+qwen+bm25|rerank50", "bge+qwen+bm25|lexb|rerank50",
-           "bge|graph", "bge+qwen+bm25|rerank50|graph"]
+# test에 한 번 잰 판: 기준선, 글만 쓰는 길의 단계, 그래프 길의 단계(맨 끝이 dev에서 고른 최종)
+METHODS = ["bge", "bge+bm25", "qwen+bm25", "qwen+bm25|rerank50",
+           "bge|graph", "bge|graphx3", "bge|graphs5", "bge|graphs5|card5", "bge|graphauto5|card5"]
 
 
 def evaluate(split: str = "dev", methods: list[str] | None = None, searcher: Searcher | None = None) -> dict:

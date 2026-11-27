@@ -1,6 +1,7 @@
 """README 표의 숫자가 커밋된 답 기록(results/)과 정답 표(eval/gold_*.json)만으로 다시 나오는지. API·가공 데이터 불필요."""
 
 import importlib
+import json
 from pathlib import Path
 
 import pytest
@@ -28,3 +29,14 @@ def test_readme_numbers(version, system, acc, monkeypatch):
 
 def test_history_vs_master(monkeypatch):
     assert _score("v2", "graph3", monkeypatch)["history_vs_master"]["acc"] == 0.6
+
+
+@pytest.mark.parametrize("method,hit1", [
+    ("bge", [0.575, 0.545, 0.397]),
+    ("qwen+bm25|rerank50", [0.691, 0.619, 0.524]),
+    ("bge|graphauto5|card5", [0.937, 0.884, 0.796]),
+])
+def test_search_report(method, hit1):
+    """README 검색 표의 test hit@1이 커밋된 reports/search_test.json과 같은지."""
+    res = json.loads(Path("reports/search_test.json").read_text())["results"]
+    assert [res[s][method]["hit@1"] for s in ("template", "natural_en", "natural_ko")] == hit1

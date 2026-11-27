@@ -123,6 +123,7 @@ RETURN item.uid AS answer_uid, item.name AS name, prs, changes ORDER BY name LIM
 |---|---|---|
 | 토론 글만으로 "무엇이 바뀌었나"를 뽑을 수 있나 | **거의 못 합니다.** 엔티티 재현율 0.12입니다. 정답 엔티티의 이름이 글에 나오는 비율(12.6%)이 천장입니다 | [2장](docs/chapters/02-extraction.md) |
 | "왜 바꿨나"는 뽑을 수 있나 | **근거는 맞습니다.** 뽑은 이유가 글에 있다는 데 사람과 13~15/15 일치합니다. 7가지로 나눈 분류는 3~5/15라 성능으로 쓰지 않습니다 | [검수](docs/labeling.md) |
+| 질문으로 그 변경을 한 PR을 1위로 찾나 | **그래프를 쓰면 대부분 찾습니다.** 틀·영어·한국어 질문 평균 hit@1이 벡터만 0.506, 글만 다듬어 0.611, 그래프로 0.872입니다(test 1,293문항). 한국어 질문은 0.397 → 0.796입니다 | [0장 이어서](docs/chapters/00b-search.md) |
 | 머지된 변경은 모두 릴리스에 실렸나 | **아닙니다.** 위 그림과 같습니다. 그래프의 `RELEASED_IN`을 348건에서 실제 182건으로 고쳤습니다 | [3장](docs/chapters/03-time.md) |
 | Balance 라벨 PR만 모으면 값 이력이 완전한가 | **아닙니다.** master 전체 git 이력과 맞추면 실제 값 변경의 74%만 담습니다. 모은 변경 자체는 이력과 99.3% 맞습니다 | [3장](docs/chapters/03-time.md) |
 
@@ -132,6 +133,7 @@ RETURN item.uid AS answer_uid, item.name AS name, prs, changes ORDER BY name LIM
 | 장 | 한 일 | 찾은 것 |
 |---|---|---|
 | [0장 기준선](docs/chapters/00-baseline.md) | PR 글 2,148조각을 벡터로 색인하고, 질문으로 PR을 찾는 힘을 쟀습니다 | 찾기는 됩니다(hit@5 0.814) |
+| [0장 이어서: 검색 올리기](docs/chapters/00b-search.md) | 로컬 모델만으로 PR 찾기 hit@1을 올렸습니다. 사람 말투 영어·한국어 질문도 따로 쟀습니다 | 평균 hit@1 0.506 → 글만 0.611, 그래프 0.872 |
 | [1장 정답 변경](docs/chapters/01-diff-gold.md) | PR 머지 전·후 JSON을 객체 단위로 비교해 정답 변경을 만들었습니다 | 직접 변경 6,775행, 상속으로 번진 변경 4,176행 |
 | [1장 그래프](docs/chapters/01b-graph.md) | 온톨로지에 맞춰 Neo4j에 실었습니다 | 버전마다 아이템 종류 이름이 달라 같은 아이템이 갈렸습니다. 키를 묶어 고쳤습니다 |
 | [2장 추출](docs/chapters/02-extraction.md) | diff를 숨기고 토론만으로 변경·이유·반대를 뽑아 diff로 채점했습니다 | 정보가 글에 없습니다. 작은 dev 셋의 모델 순위는 test에서 사라졌습니다 |
@@ -194,7 +196,7 @@ uv run pytest
 ## 폴더 구조
 | 폴더 | 내용 |
 |---|---|
-| `src/balancegraph/` | `diff`(정답 변경), `prepare`(가공), `graph`(적재), `extract`·`link`·`score`(2장), `timeline`·`release`·`gaps`·`history`(3장), `rag`·`qa`·`time_qa`(0·4장) |
+| `src/balancegraph/` | `diff`(정답 변경), `prepare`(가공), `graph`(적재), `extract`·`link`·`score`(2장), `timeline`·`release`·`gaps`·`history`(3장), `rag`·`search`·`qa`·`time_qa`(0·4장) |
 | `eval/` | 평가셋. PR 번호, 엔티티 id, 경로, 사람 라벨만 둡니다 |
 | `reports/` | 모든 숫자의 출처인 JSON |
 | `results/qa/` | 4장 답 기록(채점에 필요한 값·id·PR 번호만) |
