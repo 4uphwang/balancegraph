@@ -17,6 +17,9 @@ def main() -> None:
     r = sub.add_parser("rag", help="0장 기준선: PR 글 벡터 색인(로컬 bge-m3)과 검색 채점")
     r.add_argument("action", choices=["build", "questions", "eval"])
     r.add_argument("--split", choices=["dev", "test"], default="dev")
+    v = sub.add_parser("review", help="이유·반대 사람 검수: 50건 화면 만들기, 라벨 가져오기, 채점")
+    v.add_argument("action", choices=["build", "import", "score"])
+    v.add_argument("file", nargs="?", help="import할 내보내기 JSON")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
     e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
@@ -57,6 +60,17 @@ def main() -> None:
             Path(f"reports/retrieval_v0-bge-m3_{args.split}.json").write_text(
                 json.dumps({**res, "index": "bge-m3", "split": args.split}, ensure_ascii=False, indent=1))
             Path(f"runs/retrieval_rows_{args.split}.jsonl").write_text("\n".join(json.dumps(x) for x in rows))
+            print(json.dumps(res, ensure_ascii=False, indent=1))
+    elif args.cmd == "review":
+        from . import review
+
+        if args.action == "build":
+            print(f"검수 화면: {review.build_page()}")
+        elif args.action == "import":
+            print(review.import_labels(Path(args.file)))
+        else:
+            res = review.score()
+            Path("reports/rationale_review.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
             print(json.dumps(res, ensure_ascii=False, indent=1))
     elif args.cmd == "extract":
         from .extract import run
