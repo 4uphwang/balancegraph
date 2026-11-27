@@ -11,6 +11,7 @@ dev에서 고르고 test는 마지막에 한 번만 잰다.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import math
 import re
@@ -312,6 +313,106 @@ class Searcher:
                 self._ct[pq] = float(s)
         return [self._ct[pq] for pq in pairs]
 
+    PARSE_PROMPT = """You parse a search question about the game Cataclysm: Dark Days Ahead (it may be Korean or English).
+Return JSON only: {"entity": "<the game thing asked about, as its English in-game name or id; translate Korean names>",
+"attribute": "<the property asked about in English, e.g. weight, volume, recipe, special attacks; empty if the whole thing was added/removed>",
+"en": "<the whole question in natural English>"}"""
+
+    def parse(self, q: str) -> dict:
+        """질문 해석(로컬 qwen3.5:9b, 캐시): 엔티티 이름·속성을 영어로 뽑고 질문을 영어로 옮긴다."""
+        import httpx
+
+        f = self.CACHE / "parse.json"
+        if not hasattr(self, "_parse"):
+            self._parse = json.loads(f.read_text()) if f.exists() else {}
+        if q not in self._parse:
+            out = {"entity": "", "attribute": "", "en": q}
+            for seed in range(3):
+                r = httpx.post("http://localhost:11434/api/chat", timeout=300, json={
+                    "model": "qwen3.5:9b", "stream": False, "think": False, "format": "json",
+                    "options": {"temperature": 0, "seed": seed},
+                    "messages": [{"role": "system", "content": self.PARSE_PROMPT}, {"role": "user", "content": q}]})
+                try:
+                    j = json.loads(r.json()["message"]["content"])
+                    out = {"entity": str(j.get("entity") or ""), "attribute": str(j.get("attribute") or ""), "en": str(j.get("en") or q)}
+                    break
+                except (ValueError, KeyError):
+                    continue
+            self._parse[q] = out
+            self.CACHE.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(self._parse, ensure_ascii=False))
+        return self._parse[q]
+
+    def link_parsed(self, q: str, k: int = 5) -> list[tuple[str, float]]:
+        """해석한 엔티티 이름으로 잇기: 글자 일치 → 이름 임베딩. 질문 전체로 이은 결과와 합친다."""
+        self._ent_index()
+        pq = self.parse(q)
+        name = pq["entity"].strip()
+        found: dict[str, float] = {}
+        if name:
+            for _, us in self.resolve(name, k=2):
+                for u in us:
+                    found[u] = 1.0
+            v = self._m3.encode([name], normalize_embeddings=True)[0]
+            sims = self._ent_v @ v
+            for i in np.argsort(-sims)[:50]:
+                u = self._ent_rows[i][0]
+                found[u] = max(found.get(u, -1.0), float(sims[i]))
+        for u, s in self.link(pq["en"], k):
+            found[u] = max(found.get(u, -1.0), s - 0.05)  # 질문 전체로 이은 것은 조금 낮게
+        return sorted(found.items(), key=lambda x: -x[1])[:k]
+
+    def graphp_order(self, q: str, prs: list[int], k: int = 5, wa: float = 0.5, wt: float = 0.3) -> list[int]:
+        """graphs_order와 같지만 엔티티는 해석한 이름으로, 속성 유사도는 해석한 속성(없으면 영어 질문)으로."""
+        ents = self.link_parsed(q, k)
+        if not ents:
+            return prs
+        pq = self.parse(q)
+        av = self._m3.encode([pq["attribute"] or pq["en"]], normalize_embeddings=True)[0]
+        pos = {p: i for i, p in enumerate(prs)}
+        best: dict[int, float] = {}
+        for u, es in ents:
+            items = [(path, ps) for (uu, path), ps in self.changed_path.items() if uu == u]
+            if not items:
+                continue
+            asim = self._path_vec([path for path, _ in items]) @ av
+            for (_, ps), a in zip(items, asim, strict=True):
+                for p in ps:
+                    s = es + wa * float(a) + wt / (1 + pos.get(p, 200) / 10)
+                    best[p] = max(best.get(p, -9.0), s)
+        cand = sorted(best, key=lambda p: -best[p])
+        return cand + [p for p in prs if p not in best]
+
+    LIST_PROMPT = """You pick which merged pull request (PR) of the game Cataclysm: Dark Days Ahead a user's question is about.
+Each candidate shows the PR title and the game things and attributes it changed. The question may be Korean or English,
+casual, and may name things loosely. Return JSON only: {"pick": <candidate number>}"""
+
+    def llm_pick(self, q: str, prs: list[int], n: int = 5) -> list[int]:
+        """목록형 재정렬(로컬 qwen3.5:9b, 캐시): 후보 n개의 PR 카드를 나란히 보여 주고 하나를 고르게 해 1위로 올린다."""
+        import httpx
+
+        top = prs[:n]
+        if len(top) < 2:
+            return prs
+        f = self.CACHE / "pick.json"
+        if not hasattr(self, "_pick"):
+            self._pick = json.loads(f.read_text()) if f.exists() else {}
+        key = f"{q}\t{','.join(map(str, top))}"
+        if key not in self._pick:
+            cards = "\n\n".join(f"[{i + 1}] {self.card(p)[:700]}" for i, p in enumerate(top))
+            pick = 1
+            r = httpx.post("http://localhost:11434/api/chat", timeout=300, json={
+                "model": "qwen3.5:9b", "stream": False, "think": False, "format": "json", "options": {"temperature": 0},
+                "messages": [{"role": "system", "content": self.LIST_PROMPT},
+                             {"role": "user", "content": f"Question: {q}\n\nCandidates:\n{cards}"}]})
+            with contextlib.suppress(ValueError, KeyError, TypeError):
+                pick = int(json.loads(r.json()["message"]["content"])["pick"])
+            self._pick[key] = pick if 1 <= pick <= len(top) else 1
+            self.CACHE.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(self._pick, ensure_ascii=False))
+        i = self._pick[key] - 1
+        return [top[i]] + [p for p in prs if p != top[i]]
+
     def graph_prs(self, q: str) -> set[int]:
         """질문 속 엔티티(이름·id)를 이어 그 엔티티를 바꾼 PR."""
         prs: set[int] = set()
@@ -346,9 +447,25 @@ class Searcher:
             gs = next((o for o in opts if o.startswith("graphs")), None)
             if gs:
                 prs = self.graphs_order(q, prs, int(gs[6:] or 5))
+            hangul = bool(re.search(r"[가-힣]", q))
+            ga = next((o for o in opts if o.startswith("graphauto")), None)
+            if ga:  # 한국어 질문만 해석(graphp), 영어는 원문(graphs)
+                k = int(ga[9:] or 5)
+                prs = self.graphp_order(q, prs, k) if hangul else self.graphs_order(q, prs, k)
+            gp = next((o for o in opts if o.startswith("graphp")), None)
+            if gp:
+                prs = self.graphp_order(q, prs, int(gp[6:] or 5))
             cr = next((o for o in opts if o.startswith("card")), None)
             if cr:
-                prs = self.card_rerank(q, prs, int(cr[4:] or 10))
+                cq = self.parse(q)["en"] if (gp or (ga and hangul)) else q  # 해석을 쓰면 영어로 옮긴 질문으로 재정렬
+                fuse = cr.startswith("cardf")
+                n = int(cr[5 if fuse else 4:] or 10)
+                re_ = self.card_rerank(cq, prs, n)
+                # cardf: 그래프 순서와 카드 재정렬 순서를 RRF로 합친다(재정렬만 믿지 않음)
+                prs = rrf(prs[:n], re_[:n], k=5) + prs[n:] if fuse else re_
+            lp = next((o for o in opts if o.startswith("llm")), None)
+            if lp:
+                prs = self.llm_pick(q, prs, int(lp[3:] or 5))
             gx = next((o for o in opts if o.startswith("graphx")), None)
             if gx:
                 prs = self.graphx_order(q, prs, int(gx[6:] or 3))
