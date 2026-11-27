@@ -351,13 +351,13 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                           facts(s, uids, outside=system_name == "graph2h"))
                 csys = CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
                 run = (lambda cy: run_cypher3(s, cy)) if g3 else (lambda cy: (*run_cypher(s, cy), None))
-                cy_out, r = _ask(csys, t + hint, CypherOut, budget, 2000)
+                cy_out, r = _ask(csys, t + hint, CypherOut, budget, 3000 if g3 else 2000)
                 rec["cost"] += r.cost
                 cy = cy_out.cypher if cy_out else ""
                 res, err, code_uids = run(cy) if cy else ("", "no query", None)
                 if err:  # 한 번 고쳐 쓰게 한다
                     cy_out, r = _ask(csys, f"{t}{hint}\n\nYour previous query failed:\n{cy}\nError: {err}\nWrite a corrected query.",
-                                     CypherOut, budget, 2000)
+                                     CypherOut, budget, 3000 if g3 else 2000)
                     rec["cost"] += r.cost
                     cy = cy_out.cypher if cy_out else ""
                     res, err, code_uids = run(cy) if cy else ("", "no query", None)
