@@ -1,4 +1,5 @@
-from balancegraph.score import attr_match, gold_direction, number, tokens, value_eq
+from balancegraph.score import attr_match, gold_direction, tokens, value_eq
+from balancegraph.units import number
 
 
 def test_number_units():

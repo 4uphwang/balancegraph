@@ -14,7 +14,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from . import llm
+from . import llm, prepare
 from .fetch import RAW
 
 
@@ -115,7 +115,8 @@ Quote evidence briefly. Output JSON only."""
 _TEMPLATE = re.compile(r"<!--.*?-->", re.S)
 
 
-def discussion(pr: dict, limit: int = 40000) -> str:
+def discussion_raw(pr: dict, limit: int = 40000) -> str:
+    """v1·v2 추출이 받은 입력(raw에서 바로 만든 글, 봇 댓글 포함). 재현용으로 남긴다. v3부터는 prepare.discussion."""
     body = _TEMPLATE.sub("", pr["body"]).strip()
     parts = [f"# PR #{pr['number']}: {pr['title']}", "## Description", body]
     if pr["comments"]:
@@ -132,16 +133,20 @@ def run(model: str, prs: list[int], out_dir: Path, workers: int = 6) -> list[dic
     """PR마다 결과를 out_dir/<번호>.json에 둔다. 이미 있으면 건너뛴다."""
     out_dir.mkdir(parents=True, exist_ok=True)
     schema = strict_schema(Extraction)
+    prs = {p["pr"]: p for p in prepare.read("prs.jsonl")}
+    comments: dict[int, list[dict]] = {}
+    for c in prepare.read("comments.jsonl"):
+        comments.setdefault(c["pr"], []).append(c)
 
     def one(n: int) -> dict:
         path = out_dir / f"{n}.json"
         if path.exists():
             return json.loads(path.read_text())
-        pr = json.loads((RAW / "prs" / f"{n}.json").read_text())
-        rec: dict = {"pr": n, "model": model}
+        pr, cs = prs[n], comments.get(n, [])
+        rec: dict = {"pr": n, "model": model, "prompt": PROMPT_VERSION, "input": "processed"}
         try:
             for attempt in range(3):  # v2: 빈 답(deepseek에서 40건 중 2건)이면 다시 묻는다
-                rep = llm.chat(model, SYSTEM, discussion(pr), schema=schema)
+                rep = llm.chat(model, SYSTEM, prepare.discussion(pr, cs), schema=schema)
                 if rep.text.strip():
                     break
             rec.update(prompt_tokens=rep.prompt_tokens, output_tokens=rep.output_tokens, cost=rep.cost,

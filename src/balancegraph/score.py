@@ -19,39 +19,11 @@ from collections import defaultdict
 from pathlib import Path
 
 from .link import link
+from .units import number
 
 GENERIC = {"max", "min", "base", "per", "to", "of", "the", "value", "amount", "s", "id", "type", "and", "item"}
-UNITS = {
-    "mg": 0.001, "g": 1, "kg": 1000,
-    "ml": 1, "l": 1000,
-    "mm": 1, "cm": 10, "m": 1000, "km": 1e6,
-    "s": 1, "sec": 1, "seconds": 1, "min": 60, "minutes": 60, "h": 3600, "hours": 3600, "d": 86400, "days": 86400,
-    "w": 1, "kw": 1000, "j": 1, "kj": 1000,
-    "%": 1, "": 1,
-}
-_NUM = re.compile(r"(-?\d+(?:\.\d+)?)\s*([a-zA-Z%]*)")
-
-
 def tokens(s: str) -> set[str]:
     return {t for t in re.split(r"[^a-z0-9]+", s.lower()) if t and not t.isdigit() and t not in GENERIC}
-
-
-def number(v) -> float | None:
-    """'2 kg' → 2000, '250 ml' → 250, 12 → 12. 단위가 '1 L 250 ml'처럼 둘이면 합친다."""
-    if isinstance(v, bool) or v is None:
-        return None
-    if isinstance(v, (int, float)):
-        return float(v)
-    if not isinstance(v, str):
-        return None
-    total, found = 0.0, False
-    for num, unit in _NUM.findall(v):
-        u = unit.lower()
-        if u not in UNITS:
-            return None if not found else total
-        total += float(num) * UNITS[u]
-        found = True
-    return total if found else None
 
 
 def concrete(v: str | None) -> bool:
@@ -68,19 +40,21 @@ def _flat(x) -> set[str]:
     return {str(x).lower()} if not isinstance(x, dict) else set()
 
 
-def value_eq(extracted: str | None, gold, old=None) -> bool:
+def value_eq(extracted: str | None, gold, old=None, path: str = "") -> bool:
     if extracted is None:
         return False
     if isinstance(gold, list):  # flags처럼 목록이면, 새로 들어간 원소를 맞혔는가
         e = extracted.strip().strip("\"'`").lower()
         return e in _flat(gold) and e not in _flat(old)
-    a, b = number(extracted), number(gold)
+    a, b = number(extracted, path), number(gold, path)
     if a is not None and b is not None:
         return abs(a - b) <= 1e-6 * max(1, abs(b))
     return str(extracted).strip().lower().strip("\"'") == json.dumps(gold).strip('"').lower()
 
 
 def gold_direction(g: dict) -> str:
+    if "direction" in g:  # prepare가 경로를 보고 단위를 맞춰 정해 둔 값
+        return g["direction"]
     if g["path"] == "" or g["op"] != "modified":
         return g["op"]
     a, b = number(g["old"]), number(g["new"])
@@ -116,7 +90,7 @@ def score_pr(gold: list[dict], ex: list[dict]) -> dict:
         pair_hit_gold |= {(g["entity"], g["path"]) for g in ms}
         if concrete(e["new_value"]) and any(g["path"] for g in ms):
             val_n += 1
-            val_ok += any(value_eq(e["new_value"], g["new"], g["old"]) for g in ms)
+            val_ok += any(value_eq(e["new_value"], g["new"], g["old"], g["path"]) for g in ms)
         gd = {gold_direction(g) for g in ms} - {"changed"}
         if gd and e["direction"] not in ("unknown", "changed"):  # changed는 방향을 말하지 않은 것(기권)으로 본다
             dir_n += 1

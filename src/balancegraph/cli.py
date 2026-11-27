@@ -11,7 +11,7 @@ def main() -> None:
     f = sub.add_parser("fetch", help="PR 토론과 버전별 게임 JSON을 raw/에 받는다")
     f.add_argument("--limit", type=int, default=None)
     f.add_argument("--only", choices=["prs", "versions", "files"], default=None)
-    sub.add_parser("gold", help="PR diff에서 정답 변경 목록을 runs/gold_changes.jsonl로 만든다")
+    sub.add_parser("prepare", help="raw/를 표준 표(PR, 댓글, 엔티티, 상속, 스냅샷, 정답 변경)로 가공해 runs/processed/에 둔다")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
     e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
@@ -31,8 +31,8 @@ def main() -> None:
             fetch.fetch_prs(args.limit)
         if args.only in (None, "files"):
             snapshots.fetch_all()
-    elif args.cmd == "gold":
-        from .diff import build
+    elif args.cmd == "prepare":
+        from .prepare import build
 
         print(json.dumps(build(), ensure_ascii=False, indent=1))
     elif args.cmd == "extract":

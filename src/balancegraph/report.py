@@ -7,9 +7,11 @@ from collections import defaultdict
 from pathlib import Path
 
 from .diff import load_gold
-from .extract import discussion
-from .fetch import RAW
+from . import prepare
 from .link import LINK_VERSION, mentioned
+
+# 정답 판. g1: diff.build(raw에서 바로), g2: prepare 표(경로 보고 단위 해석, 봇 댓글 뺀 상한)
+GOLD_VERSION = "g2"
 from .score import aggregate, load_extractions, score_pr
 
 
@@ -23,10 +25,14 @@ def gold_by_pr(inherited: bool = False) -> dict[int, list[dict]]:
 
 
 def ceiling(prs: list[int], gold: dict[int, list[dict]]) -> dict:
-    """정답 엔티티 가운데 토론 글에 id나 이름이 그대로 나오는 비율. 텍스트만 보는 추출의 재현율 상한을 가늠한다."""
+    """정답 엔티티 가운데 토론 글(봇 댓글 제외)에 id나 이름이 그대로 나오는 비율. 텍스트만 보는 추출의 재현율 상한을 가늠한다."""
+    rows = {r["pr"]: r for r in prepare.read("prs.jsonl")}
+    comments: dict[int, list[dict]] = defaultdict(list)
+    for c in prepare.read("comments.jsonl"):
+        comments[c["pr"]].append(c)
     n = hit = 0
     for p in prs:
-        text = discussion(json.loads((RAW / "prs" / f"{p}.json").read_text()))
+        text = prepare.discussion(rows[p], comments[p])
         ents = {g["entity"] for g in gold.get(p, [])}
         n += len(ents)
         hit += sum(mentioned(text, e) for e in ents)
@@ -49,7 +55,7 @@ def score_run(run_dir: Path, prs: list[int]) -> dict:
         per_pr.append({"pr": p, **r})
     models = {r.get("model") for r in ex.values()} - {None}
     res = {
-        "run": run_dir.name, "linker": LINK_VERSION, "model": sorted(models), "prs": len(prs), "errors": errors,
+        "run": run_dir.name, "linker": LINK_VERSION, "gold": GOLD_VERSION, "model": sorted(models), "prs": len(prs), "errors": errors,
         "cost_usd": round(cost, 4), "prompt_tokens": ptok, "output_tokens": otok,
         "scores": aggregate(rows),
         "rationales": sum(len((ex.get(p, {}).get("extraction") or {}).get("rationales", [])) for p in prs),
@@ -57,7 +63,7 @@ def score_run(run_dir: Path, prs: list[int]) -> dict:
     }
     out = Path("reports")
     out.mkdir(exist_ok=True)
-    (out / f"extract_{run_dir.name}_link{LINK_VERSION}_{len(prs)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (out / f"extract_{run_dir.name}_link{LINK_VERSION}_{GOLD_VERSION}_{len(prs)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     Path("runs").joinpath(f"per_pr_{run_dir.name}_{len(prs)}.jsonl").write_text(
         "\n".join(json.dumps(r) for r in per_pr))
     return res

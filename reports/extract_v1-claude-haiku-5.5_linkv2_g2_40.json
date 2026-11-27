@@ -1,0 +1,41 @@
+{
+ "run": "v1-claude-haiku-5.5",
+ "linker": "v2",
+ "gold": "g2",
+ "model": [
+  "openrouter:anthropic/claude-haiku-5.5"
+ ],
+ "prs": 40,
+ "errors": 0,
+ "cost_usd": 0.0268,
+ "prompt_tokens": 113746,
+ "output_tokens": 30809,
+ "scores": {
+  "prs": 40,
+  "gold_changes": 649,
+  "gold_entities": 325,
+  "extracted_rows": 180,
+  "entity": {
+   "precision": 0.461,
+   "recall": 0.126,
+   "f1": 0.198,
+   "macro_f1": 0.403
+  },
+  "entity_attr": {
+   "precision": 0.222,
+   "recall": 0.065,
+   "f1": 0.1,
+   "macro_f1": 0.219
+  },
+  "value_acc": {
+   "n": 19,
+   "acc": 0.842
+  },
+  "direction_acc": {
+   "n": 25,
+   "acc": 0.84
+  }
+ },
+ "rationales": 109,
+ "objections": 66
+}

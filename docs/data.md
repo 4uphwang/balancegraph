@@ -1,0 +1,23 @@
+# 가공 데이터 (runs/processed/)
+
+`balancegraph fetch`(원본 받기) → `balancegraph prepare`(가공). 추출, 채점, RAG, Neo4j 적재는 이 표만 읽는다.
+원본 내용이 들어 있어 커밋하지 않는다. 표는 JSONL(한 줄에 한 행)이다.
+
+| 표 | 행 수(2026-11-27) | 열 | 온톨로지 |
+|---|---|---|---|
+| `prs.jsonl` | 348 | pr, title, merged_at, labels, summary(Summary 한 줄), sections{summary, purpose, solution, alternatives, testing, additional}, body, files | `ChangeSet` |
+| `comments.jsonl` | 1,383 (봇 168) | pr, seq, kind(comment/review), at, is_bot, path, has_suggestion, body | `Rationale`·`Objection`의 출처 |
+| `entities.jsonl` | 49,901 | id, type, names, versions, files{버전: 경로}, copy_from{버전: 부모}, abstract | `Entity` |
+| `inherits.jsonl` | 14,767 | version, child, child_type, parent | `COPY_FROM` |
+| `snapshots/<버전>.jsonl` | 0.H 34,797 / 0.I 38,885 | id, type, obj(원본 객체) | `Version` 스냅샷 |
+| `changes.jsonl` | 11,569 (직접·cosmetic 아님 6,803) | pr, kind, entity, path, attr, op, old, new, old_std, new_std, dim, direction, cosmetic, inherited_from, file, merged_at | `Change` |
+
+## 정리 규칙
+- 본문: 템플릿 주석(`<!-- -->`)을 지우고 `####` 절로 나눈다. Summary의 따옴표 안을 한 줄 요약으로 쓴다.
+- 댓글: `[bot]` 계정은 `is_bot`. 모델 입력과 상한 계산에서 뺀다. github-actions의 형식 제안에는 바뀐 JSON 코드가 들어 있어,
+  넣으면 "diff를 보지 않는다"는 조건이 깨진다. `>`로 시작하는 인용 줄은 앞 댓글의 반복이라 지운다.
+- 사람 이름은 남기지 않는다(ontology/schema.md "일부러 넣지 않은 것").
+- 값: `units.py`가 표준 단위로 바꾼다(질량 g, 부피 ml, 길이 mm, 시간 s, 에너지 J, 전력 W, 돈 cent).
+  CDDA의 `m`은 시간 값에서는 분, 길이 값에서는 미터라 속성 경로와 같은 문자열의 다른 단위로 가린다.
+  표준 단위 값이 있는 변경 행 2,888개.
+- 방향: 같은 차원의 수일 때만 increase/decrease. 목록·문자열은 changed. 엔티티·속성 추가와 삭제는 added/removed.

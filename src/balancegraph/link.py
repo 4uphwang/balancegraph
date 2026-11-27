@@ -13,8 +13,6 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 
-from .diff import obj_key
-from .fetch import RAW
 
 INDEX = Path("runs/name_index.json")
 LINK_VERSION = "v2"  # 채점 결과 파일 이름에 남긴다. v1: 정규화+유사도만, v2: 괄호·종류 설명 제거
@@ -29,37 +27,15 @@ def norm(s: str) -> str:
     return s[:-1] if s.endswith("s") and not s.endswith("ss") else s
 
 
-def _names(o: dict) -> list[str]:
-    n = o.get("name")
-    if isinstance(n, str):
-        return [n]
-    if isinstance(n, dict):
-        return [v for k, v in n.items() if k in ("str", "str_sp", "str_pl") and isinstance(v, str)]
-    return []
-
-
 def build_index() -> dict[str, list[str]]:
-    """정규화한 이름·id → id 목록."""
+    """정규화한 이름·id → id 목록. prepare가 만든 entities 표에서 만든다."""
+    from .prepare import read
+
     idx: dict[str, set[str]] = defaultdict(set)
-    for ver in ("0.H", "0.I"):
-        root = RAW / "versions" / ver / "data" / "json"
-        for p in root.rglob("*.json"):
-            if any(s in p.as_posix() for s in ("/mapgen", "/overmap")):
-                continue
-            try:
-                data = json.loads(p.read_text())
-            except json.JSONDecodeError:
-                continue
-            for o in data if isinstance(data, list) else [data]:
-                if not isinstance(o, dict):
-                    continue
-                k = obj_key(o)
-                if not k:
-                    continue
-                eid = k[1]
-                idx[norm(eid)].add(eid)
-                for n in _names(o):
-                    idx[norm(n)].add(eid)
+    for e in read("entities.jsonl"):
+        idx[norm(e["id"])].add(e["id"])
+        for n in e["names"]:
+            idx[norm(n)].add(e["id"])
     out = {k: sorted(v) for k, v in idx.items() if k}
     INDEX.parent.mkdir(exist_ok=True)
     INDEX.write_text(json.dumps(out))

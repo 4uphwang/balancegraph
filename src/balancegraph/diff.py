@@ -10,15 +10,13 @@
 - 딕셔너리는 끝 값까지 내려간다. 같은 길이의 객체 목록(armor 부위 등)은 순번으로 내려가고,
   길이가 다르거나 값 목록이면 목록 전체를 한 변경으로 본다.
 - copy-from: 부모 객체의 값이 바뀌면 그 값을 덮어쓰지 않은 자식도 사실상 바뀐다.
-  0.I 스냅샷의 상속 관계로 이런 자식을 찾아 inherited로 따로 낸다(채점 기본 집합에는 넣지 않는다).
+  0.I 스냅샷의 상속 관계(prepare의 inherits 표)로 이런 자식을 찾아 inherited로 따로 낸다(채점 기본 집합에는 넣지 않는다).
 """
 
 from __future__ import annotations
 
 import json
-from collections import defaultdict
-from dataclasses import asdict, dataclass, field
-from pathlib import Path
+from dataclasses import dataclass
 
 from . import snapshots
 
@@ -151,29 +149,7 @@ def pr_changes(pr: dict) -> list[Change]:
     return out
 
 
-# ---- copy-from 상속 ----
-
-def inheritance(version: str = "0.I") -> dict[str, list[str]]:
-    """부모 id → 직접 자식 id 목록. 자식 객체도 함께 돌려준다."""
-    root = snapshots.RAW / "versions" / version / "data" / "json"
-    children: dict[str, list[str]] = defaultdict(list)
-    objs: dict[str, dict] = {}
-    for p in root.rglob("*.json"):
-        if any(s in p.as_posix() for s in ("/mapgen", "/overmap")):
-            continue
-        try:
-            data = json.loads(p.read_text())
-        except json.JSONDecodeError:
-            continue
-        for o in data if isinstance(data, list) else [data]:
-            if isinstance(o, dict) and "copy-from" in o:
-                k = obj_key(o)
-                if k:
-                    children[o["copy-from"]].append(k[1])
-                    objs[k[1]] = o
-    inheritance.objs = objs  # type: ignore[attr-defined]
-    return children
-
+# ---- copy-from 상속 (관계 표는 prepare.entities가 만든다) ----
 
 def inherited(changes: list[Change], children: dict[str, list[str]], objs: dict[str, dict]) -> list[Change]:
     """부모의 직접 변경을 덮어쓰지 않은 자손에게 전파한다(손자까지 따라간다)."""
@@ -199,29 +175,8 @@ def inherited(changes: list[Change], children: dict[str, list[str]], objs: dict[
     return out
 
 
-def build(out_path: Path = Path("runs/gold_changes.jsonl")) -> dict:
-    children = inheritance()
-    objs = inheritance.objs  # type: ignore[attr-defined]
-    stats = defaultdict(int)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w") as w:
-        for p in sorted((snapshots.RAW / "prs").glob("*.json")):
-            pr = json.loads(p.read_text())
-            ch = pr_changes(pr)
-            inh = inherited(ch, children, objs)
-            stats["prs"] += 1
-            stats["prs_with_balance_change"] += any(not c.cosmetic for c in ch)
-            stats["direct"] += len(ch)
-            stats["direct_noncosmetic"] += sum(not c.cosmetic for c in ch)
-            stats["entity_added"] += sum(c.op == "added" and c.path == "" for c in ch)
-            stats["entity_removed"] += sum(c.op == "removed" and c.path == "" for c in ch)
-            stats["inherited"] += len(inh)
-            for c in ch + inh:
-                d = asdict(c)
-                d["attr"] = c.attr
-                w.write(json.dumps(d, ensure_ascii=False) + "\n")
-    return dict(stats)
+def load_gold() -> list[dict]:
+    """정답 변경 목록. prepare가 만든 runs/processed/changes.jsonl(표준 단위 값·방향 포함)."""
+    from .prepare import read
 
-
-def load_gold(path: Path = Path("runs/gold_changes.jsonl")) -> list[dict]:
-    return [json.loads(line) for line in path.open()]
+    return read("changes.jsonl")
