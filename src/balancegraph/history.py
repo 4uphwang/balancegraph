@@ -95,12 +95,12 @@ def build() -> dict:
             full[f"{k[0]}|{k[1]}"] = {"start": None, "events": events.get(k, [])}
         if n % 100 == 0:
             print(f"  파일 {n}/{len(by_file)}")
-    (prepare.OUT / "history_chains.json").write_text(json.dumps(full, ensure_ascii=False))
+    (prepare.OUT / timeline.HISTORY).write_text(json.dumps(full, ensure_ascii=False))
     return full
 
 
 def report() -> dict:
-    full = json.loads((prepare.OUT / "history_chains.json").read_text())
+    full = json.loads((prepare.OUT / timeline.HISTORY).read_text())
     ch = {k: v for k, v in timeline.chains().items() if k[1] != ""}
     ev_all = [e for x in full.values() for e in x["events"]]
     real = [e for e in ev_all if not e["gone"]]
@@ -156,5 +156,5 @@ def report() -> dict:
         "history_gold_equals_master": f"{hist_same}/{len(hist_q)}",
         "top_outside_prs": sorted(missed_prs.items(), key=lambda x: -x[1])[:15],
     }
-    Path("reports/history_full.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    Path("reports/history_full.json" if timeline.V2 else "reports/history_full_v1.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res

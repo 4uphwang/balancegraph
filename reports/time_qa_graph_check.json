@@ -1,8 +1,8 @@
 {
- "questions": 140,
+ "questions": 127,
  "graph_matches_gold": {
   "before_pr": "40/40",
-  "as_of": "40/40",
+  "as_of": "27/27",
   "history": "20/20",
   "in_release": "40/40"
  },

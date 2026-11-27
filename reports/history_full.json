@@ -1,18 +1,18 @@
 {
- "chains": 5817,
- "real_value_changes_in_window": 8763,
- "by_balance_prs": 6195,
- "share_by_balance_prs": 0.707,
- "chains_fully_covered_by_balance_prs": "4139/5817",
- "chains_with_outside_change": 1678,
- "outside_prs": 480,
- "gold_changes_confirmed_in_history": "5894/5930",
- "as_of_gold_equals_master": "40/40",
- "history_gold_equals_master": "7/20",
+ "chains": 6529,
+ "real_value_changes_in_window": 9278,
+ "by_balance_prs": 6889,
+ "share_by_balance_prs": 0.743,
+ "chains_fully_covered_by_balance_prs": "4874/6529",
+ "chains_with_outside_change": 1655,
+ "outside_prs": 454,
+ "gold_changes_confirmed_in_history": "6593/6641",
+ "as_of_gold_equals_master": "27/27",
+ "history_gold_equals_master": "13/20",
  "top_outside_prs": [
   [
    69581,
-   189
+   179
   ],
   [
    73195,
@@ -20,7 +20,7 @@
   ],
   [
    86787,
-   74
+   66
   ],
   [
    71137,
@@ -35,7 +35,11 @@
    48
   ],
   [
-   84455,
+   73037,
+   44
+  ],
+  [
+   87323,
    40
   ],
   [
@@ -43,16 +47,20 @@
    39
   ],
   [
-   73253,
-   38
-  ],
-  [
-   71170,
+   84455,
    38
   ],
   [
    86115,
    36
+  ],
+  [
+   73277,
+   34
+  ],
+  [
+   71170,
+   34
   ],
   [
    85947,
@@ -61,14 +69,6 @@
   [
    71631,
    33
-  ],
-  [
-   73277,
-   31
-  ],
-  [
-   72534,
-   30
   ]
  ]
 }

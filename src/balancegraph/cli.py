@@ -25,7 +25,7 @@ def main() -> None:
     t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
     a.add_argument("action", choices=["make", "run", "score"])
-    a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h"], default="vector")
+    a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h", "graph3"], default="vector")
     a.add_argument("--per-type", type=int, default=0, help="꼴마다 앞에서 몇 문항(0이면 전부)")
     a.add_argument("--only", default=None, help="이 꼴만(예: history)")
     a.add_argument("--cap", type=float, default=0.25, help="이 실행의 비용 상한($)")
@@ -115,9 +115,9 @@ def main() -> None:
             res = time_qa.check()
         print(json.dumps(res, ensure_ascii=False, indent=1))
     elif args.cmd == "qa":
-        from . import qa, rag
+        from . import qa, rag, timeline
 
-        out = Path(f"runs/qa/{args.system}-haiku-5.5")
+        out = Path(f"runs/qa/{'v2/' if timeline.V2 else ''}{args.system}-haiku-5.5")
         if args.action == "make":
             print(f"여러 단계 {len(qa.make())}문항 → {qa.EVAL}")
         elif args.action == "run":
@@ -135,7 +135,7 @@ def main() -> None:
                 print(f"{args.system}: {len(qs)}문항, 이번 호출 {b.calls}회 ${b.spent:.4f} → {out}")
         else:
             res = qa.score(out)
-            Path(f"reports/qa_{args.system}-haiku-5.5.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+            Path(f"reports/qa_{'v2_' if timeline.V2 else ''}{args.system}-haiku-5.5.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
             res.pop("rows")
             print(json.dumps(res, ensure_ascii=False, indent=1))
     elif args.cmd == "extract":

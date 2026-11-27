@@ -19,10 +19,12 @@ from pathlib import Path
 from . import prepare, timeline
 from .graph import _j, driver
 
-EVAL = Path("eval/time_questions.json")
+# v2(목록 원소 내용 키 경로, 질문 글 수리, 새 seed)는 따로 둔다. v1 숫자는 BG_CHANGES=changes.jsonl로 다시 낸다
+EVAL = Path("eval/time_questions_v2.json" if timeline.V2 else "eval/time_questions.json")
 
 
-def make(seed: int = 20261127, n_each: int = 40) -> list[dict]:
+def make(seed: int | None = None, n_each: int = 40) -> list[dict]:
+    seed = seed or (20261201 if timeline.V2 else 20261127)
     rng = random.Random(seed)
     test = set(json.loads(Path("eval/split.json").read_text())["test"])
     ch = {k: v for k, v in timeline.chains().items() if k[1] != ""}
@@ -46,7 +48,9 @@ def make(seed: int = 20261127, n_each: int = 40) -> list[dict]:
         pick = {"before": da - timedelta(days=1), "between": da + (db - da) // 2, "after": dz + timedelta(days=1)}[when]
         t = f"{pick.isoformat()}T12:00:00Z"
         qs.append({"qtype": "as_of", "entity": uid, "path": path, "when": t, "where": when})
-    for (uid, path), cs in rng.sample(multi, min(n_each // 2, len(multi))):
+    # v2: history도 끝 값(수·문자열) 경로만. 'armor' 같은 목록 통째 경로는 하위 경로 변경까지 세야 하는지 모호했다
+    hist = multi_scalar if timeline.V2 else multi
+    for (uid, path), cs in rng.sample(hist, min(n_each // 2, len(hist))):
         qs.append({"qtype": "history", "entity": uid, "path": path})
     rel = {r["pr"]: r for r in prepare.read("releases.jsonl")}
     prs = sorted(p for p in rel if p in test)
@@ -76,8 +80,10 @@ def attr_phrase(path: str) -> str:
     """v2(4장 보강): 중첩 경로도 무엇을 묻는지 드러나게. 'armor[0].encumbrance' -> 'encumbrance (in armor #1)'.
     v1은 첫 속성 이름만 써서('armor') 정답이 그 안의 값 하나인데 질문이 모호했다."""
     parts = []
-    for key, idx in timeline._TOKEN.findall(path):
-        if key:
+    for key, idx, kv in timeline.tokens(path):
+        if kv and parts:  # v2: 내용 키 원소 'entries[item=cutlass]' -> 'entries [item=cutlass]'
+            parts[-1] += f" [{kv}]"
+        elif key:
             parts.append(key.replace("_", " "))
         elif parts:
             parts[-1] += f" #{int(idx) + 1}"

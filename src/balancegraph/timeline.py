@@ -18,18 +18,35 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from . import prepare
-from .diff import family, objects
+import os
 
+from . import prepare
+from .diff import _elem_key, family, objects
+
+# 3·4장이 읽는 변경 파일. v2는 목록 원소를 내용 키로 부른다(diff.KEYED). BG_CHANGES=changes.jsonl이면 v1.
+CHANGES = os.environ.get("BG_CHANGES", "changes_v2.jsonl")
+V2 = CHANGES != "changes.jsonl"
+HISTORY = "history_chains.json" if V2 else "history_chains_v1.json"  # history.py 결과(경로 규칙이 같아야 한다)
 MISSING = object()
-_TOKEN = re.compile(r"([^.\[\]]+)|\[(\d+)\]")
+_TOKEN = re.compile(r"([^.\[\]]+)|\[(\d+)\]|\[([^\]=]+=[^\]]*)\]")
+
+
+def tokens(path: str) -> list[tuple[str, str, str]]:
+    return _TOKEN.findall(path)
 
 
 def get(obj, path: str):
-    """'a.b[0].c' 경로의 값. 없으면 MISSING."""
+    """'a.b[0].c' 또는 'a[item=x].c' 경로의 값. 없으면 MISSING."""
     cur = obj
-    for key, idx in _TOKEN.findall(path):
-        if key:
+    for key, idx, kv in _TOKEN.findall(path):
+        if kv:
+            if not isinstance(cur, list):
+                return MISSING
+            hit = [x for x in cur if _elem_key(x) == kv]
+            if len(hit) != 1:
+                return MISSING
+            cur = hit[0]
+        elif key:
             if not isinstance(cur, dict) or key not in cur:
                 return MISSING
             cur = cur[key]
@@ -82,7 +99,7 @@ def _snap_has(snap: dict, uid: str, path: str, value) -> bool | None:
 
 def chains() -> dict[tuple[str, str], list[dict]]:
     out: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for c in prepare.read("changes.jsonl"):
+    for c in prepare.read(CHANGES):
         if c["cosmetic"] or c["inherited_from"]:
             continue
         out[(f"{family(c['kind'])}:{c['entity']}", c["path"])].append(c)
@@ -184,7 +201,7 @@ def top_chains() -> dict[tuple[str, str], list[dict]]:
         return cache[k].get(uid)
 
     seen: dict[tuple, dict] = {}
-    for c in prepare.read("changes.jsonl"):
+    for c in prepare.read(CHANGES):
         if c["cosmetic"] or c["inherited_from"] or c["path"] == "":
             continue
         uid, t = f"{family(c['kind'])}:{c['entity']}", top(c["path"])

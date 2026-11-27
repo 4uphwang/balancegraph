@@ -10,7 +10,7 @@
 | `Entity` | CDDA `id` | data/json | 아이템, 몬스터, 재료, 레시피, 효과 등. `kind`에 JSON `type`(GENERIC, GUN, ARMOR, MONSTER, material, recipe, effect_on_condition …) |
 | `Version` | 태그(0.H, 0.I) | git 태그 | 버전마다 `Entity`의 속성 스냅샷을 둔다 |
 | `ChangeSet` | PR 번호 | GitHub | 합쳐진 날짜, 변경 요약 한 줄(PR의 Summary) |
-| `Change` | PR 번호 + 엔티티 + 속성 경로 | PR diff + 토론 | 한 엔티티의 한 속성이 이전 값에서 새 값으로 바뀐 사실 |
+| `Change` | PR 번호 + 엔티티 + 속성 경로 | PR diff + 토론 | 한 엔티티의 한 속성이 이전 값에서 새 값으로 바뀐 사실. v2부터 객체 목록 원소는 내용 키로 부른다(`entries[item=cutlass].prob`) |
 | `Rationale` | PR 번호 + 순번 | PR 토론 | 왜 바꿨나. `kind` 분류: 너무 강함, 너무 약함, 현실성, 일관성, 플레이 감각, 버그 수정 |
 | `Objection` | PR 번호 + 순번 | 리뷰 댓글 | 리뷰에서 나온 반대나 대안, 그리고 반영 여부 |
 
@@ -53,7 +53,7 @@
 ## v2 (2026-11-27, 3장)
 - `RELEASED_IN`을 실제 릴리스 소속으로 고쳤다(348 → 182). `ChangeSet.release` ∈ {0.I, 0.I_backport_likely, after_0.I}.
 - `Change.valid_to`, `NEXT_VALUE` 추가.
-- `(:OutsideChange {path, pr, sha, old, new, valid_from, source:'git-history'})-[:ON]->(Entity)`: master 전체 이력에서 찾은 Balance PR 밖의 값 변경(2,568).
+- `(:OutsideChange {path, pr, sha, old, new, valid_from, source:'git-history'})-[:ON]->(Entity)`: master 전체 이력에서 찾은 Balance PR 밖의 값 변경(v1 경로 2,568, v2 경로 2,389).
   Change와 섞지 않아 "밸런스 PR의 변경"과 "실제 값 이력"을 따로 물을 수 있다.
 
 ## 일부러 넣지 않은 것

@@ -130,3 +130,27 @@ audit PR이 건드린 사슬은 5,817개 가운데 148개뿐이었다. 같은 �
 - 바깥 변경 2,568건을 그래프에 `(:OutsideChange {source:'git-history'})-[:ON]->(Entity)`로 넣었다. 기존 Change와는 섞지 않았다.
   4장 graph2h가 이것을 쓴다.
 - `reports/history_full.json`, `runs/processed/history_chains.json`(원본 값이 들어 있어 커밋하지 않음).
+
+### 목록 원소를 내용 키로 부르기 (v2, `diff.KEYED`, 무료)
+4장 오답 분석(`docs/notes/accuracy-plan.md`)에서 시간 질문 오답 15개 가운데 9개가 `entries #17`, `steps #8` 같은 위치 경로였다.
+원소가 하나 끼거나 빠지면 번호가 밀려 같은 원소의 이력이 다른 경로로 갈라진다. 위 "사슬 안 12건"과 같은 뿌리다.
+- 객체 목록의 원소마다 내용 키(`item`, `group`, `id`, `name`, `proficiency`, `skill` … 가운데 먼저 있는 것)를 찾는다.
+  모든 원소에 키가 있고 겹치지 않으면 키로 맞춘다. 경로는 `entries[item=cutlass].prob`.
+- 길이가 달라도 원소 단위로 내려가고, 원소의 추가·삭제는 `entries[item=x]` 한 줄이 된다. 키가 없으면(armor 부위 등) v1 규칙 그대로다.
+- `changes_v2.jsonl`(직접·비화장 7,486행, 그 가운데 내용 키 경로 1,688행). 1·2장은 v1(`changes.jsonl`)을 그대로 둔다.
+  3·4장 코드는 기본으로 v2를 읽고, `BG_CHANGES=changes.jsonl`이면 v1을 다시 낸다.
+
+| 확인(master 줄기, 속성) | v1 경로 | v2 경로 |
+|---|---|---|
+| 사슬 수 | 5,817 | 6,529 |
+| 시작 | 0.748 | **0.786** |
+| 사슬 안 연결 | 0.788 (89/113) | 0.812 (91/112) |
+| 끝 | 0.889 | **0.900** |
+| 사슬 전체 | 0.666 | **0.705** |
+
+전체 이력 확인(`reports/history_full.json`, v1은 `history_full_v1.json`)
+- 정답 변경이 실제 이력에서도 그 값을 바꾼 비율은 6,593/6,641 (99.3%)이다.
+- Balance PR이 담은 실제 값 변경은 70.7%에서 **74.3%**로 올랐다(6,889/9,278).
+- Balance PR만으로 완전한 사슬은 4,874/6,529 (74.7%)다. 바깥 변경 2,389건을 OutsideChange로 다시 실었다.
+- v2 시간 질문(`eval/time_questions_v2.json`, seed 20261201)의 history 정답이 실제와 같은 것은 13/20이다.
+  v1은 7/20이었다. history를 끝 값 경로로만 뽑아서다(아래 4장 v2).

@@ -9,6 +9,9 @@
 - 이름·설명·색·기호처럼 수치가 아닌 속성은 cosmetic으로 표시해 두고 채점의 기본 집합에서 뺀다.
 - 딕셔너리는 끝 값까지 내려간다. 같은 길이의 객체 목록(armor 부위 등)은 순번으로 내려가고,
   길이가 다르거나 값 목록이면 목록 전체를 한 변경으로 본다.
+- v2(KEYED=True, 3·4장 보강): 객체 목록의 원소마다 내용 키(item, group, id …)가 있고 겹치지 않으면
+  순번 대신 키로 맞춘다. 경로는 `entries[item=cutlass].prob`. 원소가 끼거나 빠져도 다른 원소의 경로가 밀리지 않고,
+  길이가 달라도 원소 단위로 내려간다. 키가 없으면 v1 규칙을 그대로 쓴다. 1·2장은 v1(changes.jsonl)을 그대로 둔다.
 - copy-from: 부모 객체의 값이 바뀌면 그 값을 덮어쓰지 않은 자식도 사실상 바뀐다.
   0.I 스냅샷의 상속 관계(prepare의 inherits 표)로 이런 자식을 찾아 inherited로 따로 낸다(채점 기본 집합에는 넣지 않는다).
 """
@@ -16,6 +19,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 
 from . import snapshots
@@ -50,8 +54,16 @@ class Change:
     @property
     def attr(self) -> str:
         """경로의 마지막 이름(순번 제외). 채점에서 속성 이름 맞추기에 쓴다."""
-        parts = [p for p in self.path.replace("]", "").replace("[", ".").split(".") if p and not p.isdigit()]
+        parts = [p for p in plain(self.path).split(".") if p]
         return parts[-1] if parts else ""
+
+
+_BRACKET = re.compile(r"\[[^\]]*\]")
+
+
+def plain(path: str) -> str:
+    """순번·키 꺾쇠를 뺀 경로. 'entries[item=a.b].prob' -> 'entries.prob'."""
+    return _BRACKET.sub("", path)
 
 
 # 0.I에서 아이템 종류(GENERIC, ARMOR, GUN …)가 ITEM 하나로 합쳐졌다. 버전과 PR을 건너 같은 아이템으로 보려고 키에서는 ITEM으로 묶는다
@@ -102,15 +114,53 @@ def objects(data, path: str) -> dict[tuple[str, str], tuple[dict, str]]:
 
 
 def _is_cosmetic(path: str) -> bool:
-    top = path.split(".")[0].split("[")[0]
-    last = path.rsplit(".", 1)[-1].split("[")[0]
+    path = plain(path)
+    top = path.split(".")[0]
+    last = path.rsplit(".", 1)[-1]
     return top in COSMETIC or last in COSMETIC or top.startswith("//") or last.startswith("//")
+
+
+KEYED = False
+KEY_FIELDS = ("id", "item", "group", "name", "proficiency", "skill", "monster", "part", "body_part", "effect",
+              "ammo_type", "ammo", "result", "flag", "type")
+
+
+def _elem_key(x) -> str | None:
+    if not isinstance(x, dict):
+        return None
+    for f in KEY_FIELDS:
+        v = x.get(f)
+        if isinstance(v, (str, int)) and not isinstance(v, bool) and "]" not in str(v):
+            return f"{f}={v}"
+    return None
+
+
+def list_keys(xs: list) -> list[str] | None:
+    """객체 목록 원소의 내용 키. 모든 원소에 키가 있고 겹치지 않을 때만."""
+    ks = [_elem_key(x) for x in xs]
+    if not xs or None in ks or len(set(ks)) != len(ks):
+        return None
+    return ks
 
 
 def leaf_diff(a, b, path: str = ""):
     """(경로, 이전, 새) 목록. 없던 키는 이전 None, 사라진 키는 새 None."""
     if a == b:
         return []
+    if KEYED and isinstance(a, list) and isinstance(b, list):
+        ka, kb = list_keys(a), list_keys(b)
+        if ka and kb:
+            da, db = dict(zip(ka, a)), dict(zip(kb, b))
+            out = []
+            for k in ka + [k for k in kb if k not in da]:
+                sub = f"{path}[{k}]"
+                if k not in db:
+                    out.append((sub, da[k], None))
+                elif k not in da:
+                    out.append((sub, None, db[k]))
+                else:
+                    out += leaf_diff(da[k], db[k], sub)
+            return out
     if isinstance(a, dict) and isinstance(b, dict):
         out = []
         for k in list(a) + [k for k in b if k not in a]:

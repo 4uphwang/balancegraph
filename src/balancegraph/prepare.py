@@ -165,6 +165,20 @@ def changes(inherits: list[dict], snaps: dict[str, list[dict]]) -> list[dict]:
     return rows
 
 
+def build_v2() -> dict:
+    """3·4장 보강: 목록 원소를 내용 키로 부르는 변경 표(changes_v2.jsonl). 1·2장의 changes.jsonl은 그대로 둔다."""
+    _, inherits, snaps = entities()
+    diff.KEYED = True
+    try:
+        ch = changes(inherits, snaps)
+    finally:
+        diff.KEYED = False
+    n = _write("changes_v2.jsonl", ch)
+    keyed = sum("=" in c["path"] for c in ch if not c["cosmetic"] and not c["inherited_from"])
+    return {"changes_v2": n, "direct_noncosmetic": sum(not c["cosmetic"] and not c["inherited_from"] for c in ch),
+            "keyed_paths": keyed}
+
+
 def build() -> dict:
     prs, comments = prs_and_comments()
     ents, inherits, snaps = entities()

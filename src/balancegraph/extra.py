@@ -46,6 +46,7 @@ def fetch() -> int:
 
 def changes() -> list[dict]:
     rows = []
+    diff.KEYED = timeline.CHANGES != "changes.jsonl"  # 본 정답 사슬과 같은 경로 규칙
     for p in sorted(OUT.glob("*.json")):
         pr = json.loads(p.read_text())
         pr["files"] = [f for f in pr["files"] if snapshots.wanted(f["filename"])]

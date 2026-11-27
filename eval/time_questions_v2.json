@@ -1,0 +1,822 @@
+{
+"seed": 20261201,
+"note": "id·경로·PR·시각만. 질문 글은 time_qa.text(), 정답은 time_qa.gold().",
+"questions": [
+{
+"qtype": "before_pr",
+"entity": "ITEM:gadget_pouch",
+"path": "price_postapoc",
+"pr": 73257,
+"qid": "t000"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:lsurvivor_pants",
+"path": "pocket_data[4].max_contains_weight",
+"pr": 83618,
+"qid": "t001"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:glock17_22",
+"path": "weight",
+"pr": 71540,
+"qid": "t002"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:legguard_scrap",
+"path": "volume",
+"pr": 82946,
+"qid": "t003"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:helmet_scrap",
+"path": "armor[0].material[type=budget_steel].thickness",
+"pr": 82946,
+"qid": "t004"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:gun_base_shotgun_manual",
+"path": "to_hit.length",
+"pr": 81254,
+"qid": "t005"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:btmp9mag_9x19mm_30",
+"path": "weight",
+"pr": 71540,
+"qid": "t006"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:char_kiln",
+"path": "volume",
+"pr": 77139,
+"qid": "t007"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:leg_sheath6",
+"path": "pocket_data[3].max_item_length",
+"pr": 77850,
+"qid": "t008"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:g3bigmag",
+"path": "weight",
+"pr": 71540,
+"qid": "t009"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:reading_light",
+"path": "volume",
+"pr": 76029,
+"qid": "t010"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:bag_zipper",
+"path": "pocket_data[0].max_contains_volume",
+"pr": 80955,
+"qid": "t011"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:wsurvivor_jumpsuit",
+"path": "warmth",
+"pr": 85635,
+"qid": "t012"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:hd_steel_drum",
+"path": "price",
+"pr": 85283,
+"qid": "t013"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:ch_aztec_spear",
+"path": "steps[name=Normalizing steel to prepare for hardening].time",
+"pr": 86849,
+"qid": "t014"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_broadsword",
+"path": "steps[name=Drawing out steel, forging the blade blank, and drawing out the hidden threaded tang.  Using remaining steel to forge pommel].time",
+"pr": 86972,
+"qid": "t015"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:combat_exoskeleton_armor_torso_heavy",
+"path": "price",
+"pr": 73384,
+"qid": "t016"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:portable_game",
+"path": "price_postapoc",
+"pr": 76029,
+"qid": "t017"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:gun_base_shotgun_manual",
+"path": "to_hit.balance",
+"pr": 81254,
+"qid": "t018"
+},
+{
+"qtype": "before_pr",
+"entity": "material:acidchitin",
+"path": "resist.bash",
+"pr": 71100,
+"qid": "t019"
+},
+{
+"qtype": "before_pr",
+"entity": "profession:true_foodperson",
+"path": "items.both.entries[9].item",
+"pr": 75865,
+"qid": "t020"
+},
+{
+"qtype": "before_pr",
+"entity": "movement_mode:run",
+"path": "change_good_animal",
+"pr": 85021,
+"qid": "t021"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:lc_aztec_sword",
+"path": "steps[name=Hotcutting steel inserts].activity_level",
+"pr": 86821,
+"qid": "t022"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:robofac_rubber_greaves",
+"path": "material[type=qt_steel].portion",
+"pr": 72679,
+"qid": "t023"
+},
+{
+"qtype": "before_pr",
+"entity": "profession:mil_marksman",
+"path": "requirement",
+"pr": 85485,
+"qid": "t024"
+},
+{
+"qtype": "before_pr",
+"entity": "mission_definition:MISSION_OLD_GUARD_REP_1",
+"path": "start.update_mapgen.set[1].id",
+"pr": 76768,
+"qid": "t025"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:m9mag",
+"path": "volume",
+"pr": 71540,
+"qid": "t026"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:survival_match",
+"path": "use_action.moves_slow",
+"pr": 81665,
+"qid": "t027"
+},
+{
+"qtype": "before_pr",
+"entity": "SPELL:AEA_SHADOWS",
+"path": "max_damage",
+"pr": 83560,
+"qid": "t028"
+},
+{
+"qtype": "before_pr",
+"entity": "proficiency:prof_wp_cyborg",
+"path": "time_to_learn",
+"pr": 75340,
+"qid": "t029"
+},
+{
+"qtype": "before_pr",
+"entity": "npc_class:NC_godco_olwen",
+"path": "skills[skill=computer].bonus",
+"pr": 80691,
+"qid": "t030"
+},
+{
+"qtype": "before_pr",
+"entity": "npc_class:NC_godco_zachary_montes",
+"path": "skills[skill=fabrication].bonus",
+"pr": 80691,
+"qid": "t031"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:cuirass_scrap",
+"path": "weight",
+"pr": 82946,
+"qid": "t032"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:guns_shotgun_improvised",
+"path": "items[item=pipe_double_shotgun].prob",
+"pr": 75155,
+"qid": "t033"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:sourdough_young_uncovered",
+"path": "volume",
+"pr": 81326,
+"qid": "t034"
+},
+{
+"qtype": "before_pr",
+"entity": "mission_definition:MISSION_GODCO_GET_GUITAR_STRING",
+"path": "dialogue.advice",
+"pr": 76204,
+"qid": "t035"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:warhammer",
+"path": "melee_damage.bash",
+"pr": 86894,
+"qid": "t036"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_lc_lightplate",
+"path": "armor[4].material[type=lc_steel].thickness",
+"pr": 87252,
+"qid": "t037"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:melatonin_tablet",
+"path": "use_action.effects[id=melatonin].duration",
+"pr": 85154,
+"qid": "t038"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:px4mag",
+"path": "volume",
+"pr": 71540,
+"qid": "t039"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:diving_flashlight_small",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-08-29T12:00:00Z",
+"where": "between",
+"qid": "t040"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:jacket_jean",
+"path": "warmth",
+"when": "2024-10-08T12:00:00Z",
+"where": "before",
+"qid": "t041"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_heavy_leg_guard",
+"path": "armor[0].coverage",
+"when": "2026-05-24T12:00:00Z",
+"where": "before",
+"qid": "t042"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight_on",
+"path": "power_draw",
+"when": "2024-10-06T12:00:00Z",
+"where": "between",
+"qid": "t043"
+},
+{
+"qtype": "as_of",
+"entity": "MONSTER:mon_zombie_brute",
+"path": "melee_damage[0].amount",
+"when": "2025-07-07T12:00:00Z",
+"where": "before",
+"qid": "t044"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight",
+"path": "volume",
+"when": "2024-11-12T12:00:00Z",
+"where": "after",
+"qid": "t045"
+},
+{
+"qtype": "as_of",
+"entity": "weather_type:mist",
+"path": "priority",
+"when": "2025-12-19T12:00:00Z",
+"where": "before",
+"qid": "t046"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight",
+"path": "price_postapoc",
+"when": "2024-11-12T12:00:00Z",
+"where": "after",
+"qid": "t047"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:thermal_gloves",
+"path": "pocket_data[0].default_magazine",
+"when": "2025-01-06T12:00:00Z",
+"where": "after",
+"qid": "t048"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:char_kiln",
+"path": "volume",
+"when": "2025-01-07T12:00:00Z",
+"where": "after",
+"qid": "t049"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:char_kiln",
+"path": "weight",
+"when": "2025-01-07T12:00:00Z",
+"where": "after",
+"qid": "t050"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:lucern_hammer",
+"path": "steps[name=Final grind and polish].time",
+"when": "2026-05-06T12:00:00Z",
+"where": "between",
+"qid": "t051"
+},
+{
+"qtype": "as_of",
+"entity": "profession:urbex",
+"path": "items.both.entries[14].item",
+"when": "2024-09-02T12:00:00Z",
+"where": "after",
+"qid": "t052"
+},
+{
+"qtype": "as_of",
+"entity": "item_group:gobag_contents",
+"path": "items[16].item",
+"when": "2024-08-25T12:00:00Z",
+"where": "before",
+"qid": "t053"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:robofac_armor_anchor",
+"path": "pocket_data[7].default_magazine",
+"when": "2024-08-29T12:00:00Z",
+"where": "between",
+"qid": "t054"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:wearable_light",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-08-25T12:00:00Z",
+"where": "before",
+"qid": "t055"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:flashlight",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-08-29T12:00:00Z",
+"where": "between",
+"qid": "t056"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_heavyarmguard",
+"path": "armor[0].encumbrance",
+"when": "2026-05-28T12:00:00Z",
+"where": "after",
+"qid": "t057"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:thermal_suit",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-10-31T12:00:00Z",
+"where": "between",
+"qid": "t058"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:ch_warhammer",
+"path": "steps[name=Rough grinding and shaping the spike and face].time",
+"when": "2026-05-13T12:00:00Z",
+"where": "after",
+"qid": "t059"
+},
+{
+"qtype": "as_of",
+"entity": "weather_type:fog",
+"path": "priority",
+"when": "2025-12-19T12:00:00Z",
+"where": "before",
+"qid": "t060"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight",
+"path": "longest_side",
+"when": "2024-10-06T12:00:00Z",
+"where": "between",
+"qid": "t061"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight",
+"path": "price",
+"when": "2024-08-31T12:00:00Z",
+"where": "before",
+"qid": "t062"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:thermal_mask",
+"path": "pocket_data[0].default_magazine",
+"when": "2024-10-31T12:00:00Z",
+"where": "between",
+"qid": "t063"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:armor_lc_armguard",
+"path": "armor[0].encumbrance",
+"when": "2026-05-28T12:00:00Z",
+"where": "after",
+"qid": "t064"
+},
+{
+"qtype": "as_of",
+"entity": "ITEM:heavy_flashlight",
+"path": "weight",
+"when": "2024-11-12T12:00:00Z",
+"where": "after",
+"qid": "t065"
+},
+{
+"qtype": "as_of",
+"entity": "recipe:qt_warhammer",
+"path": "steps[name=Rough grinding and shaping the spike and face].time",
+"when": "2026-05-09T12:00:00Z",
+"where": "between",
+"qid": "t066"
+},
+{
+"qtype": "history",
+"entity": "ITEM:flashlight",
+"path": "pocket_data[0].default_magazine",
+"qid": "t067"
+},
+{
+"qtype": "history",
+"entity": "recipe:ch_warhammer",
+"path": "steps[name=Rough grinding and shaping the spike and face].time",
+"qid": "t068"
+},
+{
+"qtype": "history",
+"entity": "weather_type:fog",
+"path": "priority",
+"qid": "t069"
+},
+{
+"qtype": "history",
+"entity": "ITEM:robofac_armor_anchor",
+"path": "pocket_data[7].default_magazine",
+"qid": "t070"
+},
+{
+"qtype": "history",
+"entity": "ITEM:heavy_flashlight",
+"path": "longest_side",
+"qid": "t071"
+},
+{
+"qtype": "history",
+"entity": "ITEM:heavy_flashlight",
+"path": "price",
+"qid": "t072"
+},
+{
+"qtype": "history",
+"entity": "ITEM:char_kiln",
+"path": "volume",
+"qid": "t073"
+},
+{
+"qtype": "history",
+"entity": "ITEM:diving_flashlight_small",
+"path": "pocket_data[0].default_magazine",
+"qid": "t074"
+},
+{
+"qtype": "history",
+"entity": "weather_type:mist",
+"path": "priority",
+"qid": "t075"
+},
+{
+"qtype": "history",
+"entity": "item_group:gobag_contents",
+"path": "items[16].item",
+"qid": "t076"
+},
+{
+"qtype": "history",
+"entity": "ITEM:thermal_gloves",
+"path": "pocket_data[0].default_magazine",
+"qid": "t077"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_armguard",
+"path": "armor[0].encumbrance",
+"qid": "t078"
+},
+{
+"qtype": "history",
+"entity": "ITEM:heavy_flashlight",
+"path": "volume",
+"qid": "t079"
+},
+{
+"qtype": "history",
+"entity": "ITEM:thermal_suit",
+"path": "pocket_data[0].default_magazine",
+"qid": "t080"
+},
+{
+"qtype": "history",
+"entity": "ITEM:wearable_light",
+"path": "pocket_data[0].default_magazine",
+"qid": "t081"
+},
+{
+"qtype": "history",
+"entity": "ITEM:heavy_flashlight",
+"path": "weight",
+"qid": "t082"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_heavy_leg_guard",
+"path": "armor[0].coverage",
+"qid": "t083"
+},
+{
+"qtype": "history",
+"entity": "ITEM:heavy_flashlight",
+"path": "price_postapoc",
+"qid": "t084"
+},
+{
+"qtype": "history",
+"entity": "recipe:lucern_hammer",
+"path": "steps[name=Final grind and polish].time",
+"qid": "t085"
+},
+{
+"qtype": "history",
+"entity": "MONSTER:mon_zombie_brute",
+"path": "melee_damage[0].amount",
+"qid": "t086"
+},
+{
+"qtype": "in_release",
+"pr": 82902,
+"qid": "t087"
+},
+{
+"qtype": "in_release",
+"pr": 85485,
+"qid": "t088"
+},
+{
+"qtype": "in_release",
+"pr": 86911,
+"qid": "t089"
+},
+{
+"qtype": "in_release",
+"pr": 85563,
+"qid": "t090"
+},
+{
+"qtype": "in_release",
+"pr": 75358,
+"qid": "t091"
+},
+{
+"qtype": "in_release",
+"pr": 87361,
+"qid": "t092"
+},
+{
+"qtype": "in_release",
+"pr": 77337,
+"qid": "t093"
+},
+{
+"qtype": "in_release",
+"pr": 80238,
+"qid": "t094"
+},
+{
+"qtype": "in_release",
+"pr": 74189,
+"qid": "t095"
+},
+{
+"qtype": "in_release",
+"pr": 74101,
+"qid": "t096"
+},
+{
+"qtype": "in_release",
+"pr": 81343,
+"qid": "t097"
+},
+{
+"qtype": "in_release",
+"pr": 73439,
+"qid": "t098"
+},
+{
+"qtype": "in_release",
+"pr": 86407,
+"qid": "t099"
+},
+{
+"qtype": "in_release",
+"pr": 85701,
+"qid": "t100"
+},
+{
+"qtype": "in_release",
+"pr": 81620,
+"qid": "t101"
+},
+{
+"qtype": "in_release",
+"pr": 72815,
+"qid": "t102"
+},
+{
+"qtype": "in_release",
+"pr": 85051,
+"qid": "t103"
+},
+{
+"qtype": "in_release",
+"pr": 86423,
+"qid": "t104"
+},
+{
+"qtype": "in_release",
+"pr": 84956,
+"qid": "t105"
+},
+{
+"qtype": "in_release",
+"pr": 86312,
+"qid": "t106"
+},
+{
+"qtype": "in_release",
+"pr": 85561,
+"qid": "t107"
+},
+{
+"qtype": "in_release",
+"pr": 72813,
+"qid": "t108"
+},
+{
+"qtype": "in_release",
+"pr": 84856,
+"qid": "t109"
+},
+{
+"qtype": "in_release",
+"pr": 77461,
+"qid": "t110"
+},
+{
+"qtype": "in_release",
+"pr": 84863,
+"qid": "t111"
+},
+{
+"qtype": "in_release",
+"pr": 80504,
+"qid": "t112"
+},
+{
+"qtype": "in_release",
+"pr": 84396,
+"qid": "t113"
+},
+{
+"qtype": "in_release",
+"pr": 84006,
+"qid": "t114"
+},
+{
+"qtype": "in_release",
+"pr": 80639,
+"qid": "t115"
+},
+{
+"qtype": "in_release",
+"pr": 85894,
+"qid": "t116"
+},
+{
+"qtype": "in_release",
+"pr": 82508,
+"qid": "t117"
+},
+{
+"qtype": "in_release",
+"pr": 75154,
+"qid": "t118"
+},
+{
+"qtype": "in_release",
+"pr": 83570,
+"qid": "t119"
+},
+{
+"qtype": "in_release",
+"pr": 81437,
+"qid": "t120"
+},
+{
+"qtype": "in_release",
+"pr": 73734,
+"qid": "t121"
+},
+{
+"qtype": "in_release",
+"pr": 78834,
+"qid": "t122"
+},
+{
+"qtype": "in_release",
+"pr": 83948,
+"qid": "t123"
+},
+{
+"qtype": "in_release",
+"pr": 72637,
+"qid": "t124"
+},
+{
+"qtype": "in_release",
+"pr": 80955,
+"qid": "t125"
+},
+{
+"qtype": "in_release",
+"pr": 71922,
+"qid": "t126"
+}
+]
+}

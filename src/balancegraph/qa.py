@@ -28,7 +28,7 @@ from .extract import strict_schema
 from .graph import _j, driver
 from .score import value_eq
 
-EVAL = Path("eval/multihop_questions.json")
+EVAL = Path("eval/multihop_questions_v2.json" if timeline.V2 else "eval/multihop_questions.json")
 MODEL = "openrouter:anthropic/claude-haiku-5.5"
 
 
@@ -47,7 +47,8 @@ MAKE = {
 }
 
 
-def make(seed: int = 20261128, n_each: int = 15) -> list[dict]:
+def make(seed: int | None = None, n_each: int = 15) -> list[dict]:
+    seed = seed or (20261202 if timeline.V2 else 20261128)
     rng = random.Random(seed)
     qs = []
     with driver() as d, d.session() as s:
@@ -71,13 +72,29 @@ def make(seed: int = 20261128, n_each: int = 15) -> list[dict]:
 
 
 def names() -> dict[str, str]:
-    return {f"{e['type']}:{e['id']}": e["names"][0] for e in prepare.read("entities.jsonl") if e["names"]}
+    nm = {f"{e['type']}:{e['id']}": e["names"][0] for e in prepare.read("entities.jsonl") if e["names"]}
+    if timeline.V2:  # 이름이 여러 엔티티에 겹치면 질문이 모호하다(v1 t015 "Summon Raptor"). id를 붙인다
+        cnt: dict[str, int] = defaultdict(int)
+        for n in nm.values():
+            cnt[n.lower()] += 1
+        nm = {u: (f"{n} (id {u.split(':', 1)[1]})" if cnt[n.lower()] > 1 else n) for u, n in nm.items()}
+    return nm
 
 
 def text(q: dict, nm: dict[str, str]) -> str:
     if q["qtype"] in time_qa.CYPHER:
         return time_qa.text(q, nm)
     name = nm.get(q["entity"], q["entity"].split(":", 1)[1])
+    if timeline.V2:  # 평가셋 수리: 정답에 몬스터·레시피도 있는데 "items"라고 물었고, 드롭 깊이를 말하지 않았다
+        if q["qtype"] == "material":
+            return (f"Which game entities (items, monsters, etc.) made of {name} were changed in balance PRs, "
+                    f"and in which PRs?")
+        if q["qtype"] == "drop":
+            return (f"Which items that the monster {name} can drop were changed in balance PRs? Count items listed in "
+                    f"its drop item groups and in groups nested inside them, up to two nesting levels.")
+        if q["qtype"] == "inherit":
+            return (f"When PR #{q['pr']} changed {name}, which game entities (items, recipes, etc.) that inherit from "
+                    f"it via copy-from were also affected?")
     if q["qtype"] == "material":
         return f"Which items made of {name} were changed in balance PRs, and in which PRs?"
     if q["qtype"] == "drop":
@@ -137,6 +154,16 @@ CYPHER_SYSTEM = SCHEMA_TEXT + """
 Write ONE read-only Cypher query (MATCH/OPTIONAL MATCH/WITH/RETURN/ORDER BY/LIMIT only) that retrieves the facts needed to
 answer the user's question. Return compact columns (ids, pr numbers, old/new values, dates). Add LIMIT 50."""
 
+# graph3(정확도 보강 1·2): 엔티티마다 한 행으로 묶고, 집합 답은 answer_uid 열에서 코드로 뽑는다
+CYPHER_SYSTEM3 = SCHEMA_TEXT + """
+Write ONE read-only Cypher query (MATCH/OPTIONAL MATCH/WITH/RETURN/ORDER BY/LIMIT only) that retrieves the facts needed to
+answer the user's question.
+- Return ONE ROW PER ANSWER (per answer entity, or per value). Aggregate details per row with collect(...),
+  e.g. collect(DISTINCT cs.pr) AS prs, collect({path:c.path, old:c.old, new:c.new})[..5] AS changes.
+- If the question asks WHICH entities/items, put the answer entity's uid in a column named answer_uid, and return only
+  entities that satisfy every condition in the question. Otherwise do not return an answer_uid column.
+- Add LIMIT 200."""
+
 _WRITE = re.compile(r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b", re.I)
 
 
@@ -175,6 +202,26 @@ def run_cypher(session, cy: str) -> tuple[str, str | None]:
     return out[:6000], None
 
 
+def run_cypher3(session, cy: str) -> tuple[str, str | None, list[str] | None]:
+    """graph3: 행을 200개, 12,000자까지 보이고 잘렸으면 표시한다. answer_uid 열이 있으면 그 고유값(전체 행)을 돌려준다."""
+    if _WRITE.search(cy):
+        return "", "write clause refused", None
+    try:
+        rows = [dict(r) for r in session.run(cy, timeout=20)]
+    except Exception as e:  # noqa: BLE001
+        return "", str(e)[:300], None
+    uids = None
+    if rows and "answer_uid" in rows[0]:
+        uids = list(dict.fromkeys(str(r["answer_uid"]) for r in rows if r.get("answer_uid")))
+    shown, out = rows, json.dumps(rows, ensure_ascii=False, default=str)
+    while len(out) > 12000 and len(shown) > 1:
+        shown = shown[: max(1, len(shown) * 3 // 4)]
+        out = json.dumps(shown, ensure_ascii=False, default=str)
+    if len(shown) < len(rows):
+        out = f"(truncated: showing {len(shown)} of {len(rows)} rows)\n" + out
+    return out[:12500], None, uids
+
+
 # ---- graph2: 질문 속 엔티티를 먼저 잇고, 그 엔티티의 값 이력(유효 기간)을 표로 준다 ----
 _STOP = {"the", "of", "a", "an", "in", "and", "was", "were", "what", "which", "items", "item", "changed", "change", "pr",
          "prs", "number", "balance", "made", "monster", "drop", "can", "that", "why", "cite", "just", "before", "on",
@@ -192,7 +239,7 @@ class Resolver:
             for n in e["names"]:
                 self.by[n.lower()].add(uid)
         from .diff import family
-        for c in prepare.read("changes.jsonl"):  # 두 스냅샷에 없는 유령 엔티티도 id로 찾는다
+        for c in prepare.read(timeline.CHANGES):  # 두 스냅샷에 없는 유령 엔티티도 id로 찾는다
             self.by[c["entity"].lower()].add(f"{family(c['kind'])}:{c['entity']}")
 
     def __call__(self, question: str, k: int = 3) -> list[tuple[str, list[str]]]:
@@ -235,7 +282,14 @@ FACTS_OUTSIDE = """MATCH (o:OutsideChange)-[:ON]->(e:Entity) WHERE e.uid IN $uid
 RETURN e.uid AS uid, o.path AS path, o.old AS old, o.new AS new, o.pr AS pr, toString(date(o.valid_from)) AS at"""
 
 
-def facts(session, uids: list[str], max_paths: int = 20, outside: bool = False) -> str:
+def _focus_rank(path: str, question: str) -> int:
+    """질문 글과 겹치는 경로 낱말 수(많을수록 앞에 보인다)."""
+    q = question.lower().replace("_", " ")
+    words = {w for w in re.split(r"[^a-z0-9]+", path.lower().replace("_", " ")) if len(w) > 1}
+    return -sum(w in q for w in words)
+
+
+def facts(session, uids: list[str], max_paths: int = 20, outside: bool = False, focus: str = "") -> str:
     """엔티티마다 바뀐 경로별 값 이력: 첫 변경 전 값, 각 PR 뒤 값과 그 값이 유효했던 기간."""
     if not uids:
         return ""
@@ -255,13 +309,16 @@ def facts(session, uids: list[str], max_paths: int = 20, outside: bool = False) 
                     a["until"] = b["at"]
         if not by:
             lines.append("  no direct balance changes recorded")
-        for path, cs in list(by.items())[:max_paths]:
+        items = list(by.items())
+        if focus:  # graph3: 질문에 나온 경로부터 보여 준다(v1은 경로 20개에서 잘려 묻는 원소가 빠지기도 했다)
+            items.sort(key=lambda kv: _focus_rank(kv[0], focus))
+        for path, cs in items[:max_paths]:
             p = path or "(entity added/removed)"
             seq = [f"before PR #{cs[0]['pr']} ({cs[0]['at']}): {_short(cs[0]['old'])}"]
             for c in cs:
                 seq.append(f"PR #{c['pr']} ({c['at']} → {c['until'] or 'end of data'}, release {c['release']}): {_short(c['new'])}")
             lines.append(f"  {p}: " + " | ".join(seq))
-    return "\n".join(lines)[:6000]
+    return "\n".join(lines)[: 9000 if focus else 6000]
 
 
 def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -> list[dict]:
@@ -270,7 +327,8 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
     texts = [text(q, nm) for q in qs]
     k = 10 if system_name == "vector" else 5
     hits = index.search(texts, k)
-    resolve = Resolver() if system_name in ("graph2", "graph2h") else None
+    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3") else None
+    g3 = system_name == "graph3"
     recs = []
     with driver() as d, d.session(default_access_mode="READ") as s:
         for q, t, h in zip(qs, texts, hits):
@@ -280,7 +338,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                 continue
             rec = {"qid": q["qid"], "question": t, "retrieved_prs": [ch["pr"] for _, ch in h], "cost": 0.0}
             ctx = _ctx_chunks(h)
-            if system_name in ("graph", "graph2", "graph2h"):
+            if system_name in ("graph", "graph2", "graph2h", "graph3"):
                 hint, ef = "", ""
                 if resolve:
                     found = resolve(t)
@@ -289,17 +347,21 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                     if found:
                         hint = "\n\nEntities found in the question (match by uid): " + "; ".join(
                             f"'{ph}' -> {', '.join(us)}" for ph, us in found)
-                    ef = facts(s, uids, outside=system_name == "graph2h")
-                cy_out, r = _ask(CYPHER_SYSTEM, t + hint, CypherOut, budget, 2000)
+                    ef = (facts(s, uids, max_paths=30, focus=t) if g3 else
+                          facts(s, uids, outside=system_name == "graph2h"))
+                csys = CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
+                run = (lambda cy: run_cypher3(s, cy)) if g3 else (lambda cy: (*run_cypher(s, cy), None))
+                cy_out, r = _ask(csys, t + hint, CypherOut, budget, 2000)
                 rec["cost"] += r.cost
                 cy = cy_out.cypher if cy_out else ""
-                res, err = run_cypher(s, cy) if cy else ("", "no query")
+                res, err, code_uids = run(cy) if cy else ("", "no query", None)
                 if err:  # 한 번 고쳐 쓰게 한다
-                    cy_out, r = _ask(CYPHER_SYSTEM, f"{t}{hint}\n\nYour previous query failed:\n{cy}\nError: {err}\nWrite a corrected query.",
+                    cy_out, r = _ask(csys, f"{t}{hint}\n\nYour previous query failed:\n{cy}\nError: {err}\nWrite a corrected query.",
                                      CypherOut, budget, 2000)
                     rec["cost"] += r.cost
                     cy = cy_out.cypher if cy_out else ""
-                    res, err = run_cypher(s, cy) if cy else ("", "no query")
+                    res, err, code_uids = run(cy) if cy else ("", "no query", None)
+                rec["code_entities"] = code_uids
                 rec.update({"cypher": cy, "cypher_error": err, "graph_rows_chars": len(res)})
                 ctx = f"<graph_query>\n{cy}\n</graph_query>\n<graph_result>\n{res or '(no rows)'}\n</graph_result>\n\n{ctx}"
                 if ef:
@@ -307,6 +369,10 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
             ans, r = _ask(ANSWER_SYSTEM, f"Question: {t}\n\nContext:\n{ctx}", Answer, budget)
             rec["cost"] += r.cost
             rec["answer"] = ans.model_dump() if ans else None
+            if g3 and rec["answer"] is not None and rec.get("code_entities"):
+                # 집합 답은 모델이 옮겨 적지 않고 쿼리 결과의 answer_uid 열로 정한다(모델 답은 따로 남긴다)
+                rec["model_entities"] = rec["answer"]["entities"]
+                rec["answer"]["entities"] = rec["code_entities"]
             f.write_text(json.dumps(rec, ensure_ascii=False))
             recs.append(rec)
     return recs
@@ -328,7 +394,13 @@ def grade(q: dict, a: dict | None, ch: dict, rel: dict, nm_rev: dict) -> dict:
         return {"ok": 0.0, "abstain": True}
     if t in ("before_pr", "as_of"):
         g = timeline._norm(time_qa.gold(q, ch, rel))
-        return {"ok": float(value_eq(a.get("value") or "", g, path=q["path"]))}
+        v = a.get("value") or ""
+        ok = value_eq(v, g, path=q["path"])
+        if not ok and LENIENT_UNITS:  # 평가 수리: 정답이 단위 없는 수(150)인데 "150 moves"처럼 단위를 붙인 답
+            m = re.fullmatch(r"\s*(-?\d+(?:\.\d+)?)\s*[A-Za-z][A-Za-z ]*", str(v))
+            if m and isinstance(g, (int, float)) and not isinstance(g, bool):
+                ok = abs(float(m.group(1)) - g) <= 1e-6 * max(1, abs(g))
+        return {"ok": float(ok)}
     if t == "in_release":
         return {"ok": float(a.get("yes_no") is not None and a["yes_no"] == time_qa.gold(q, ch, rel))}
     if t == "history":
@@ -348,7 +420,12 @@ def grade(q: dict, a: dict | None, ch: dict, rel: dict, nm_rev: dict) -> dict:
     return {"ok": float(len(hit) == len(g) and len(preds) == len(g)), "f1": round(f, 3)}
 
 
+LENIENT_UNITS = True
+
+
 def dev_qids(per_type: int = 4) -> set[str]:
+    if timeline.V2:  # v2 문항은 graph3를 설계할 때 보지 않았다. 전부 시험 문항이다
+        return set()
     seen: dict[str, int] = defaultdict(int)
     out = set()
     for q in all_questions():
@@ -379,7 +456,7 @@ def score(run_dir: Path) -> dict:
                       "abstain": sum(bool(r.get("abstain")) for r in rs),
                       **({"f1": round(sum(r.get("f1", 0) for r in rs) / len(rs), 3)} if any("f1" in r for r in rs) else {})}
     # 3장 보강의 전체 이력으로 history 질문을 실제 master 기준으로도 채점한다(Balance PR만 본 정답은 13/20이 불완전)
-    hp = prepare.OUT / "history_chains.json"
+    hp = prepare.OUT / timeline.HISTORY
     if hp.exists():
         full = json.loads(hp.read_text())
         for r in rows:

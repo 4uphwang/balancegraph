@@ -26,7 +26,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from . import prepare
+from . import prepare, timeline
 from .diff import family
 from .link import link
 
@@ -153,7 +153,7 @@ def _run(session, cypher: str, rows: list[dict]) -> None:
 def load(extract_run: Path = EXTRACT_RUN) -> dict:
     ents = prepare.read("entities.jsonl")
     prs = prepare.read("prs.jsonl")
-    changes = prepare.read("changes.jsonl")
+    changes = prepare.read(timeline.CHANGES)
     by_id: dict[str, list[str]] = defaultdict(list)
     for e in ents:
         by_id[e["id"]].append(f"{e['type']}:{e['id']}")
@@ -264,7 +264,7 @@ def load(extract_run: Path = EXTRACT_RUN) -> dict:
                    MERGE (cs)-[m:MENTIONS]->(e) SET m.attributes = coalesce(m.attributes, []) + r.attribute,
                    m.source = r.source""", men)
         # 3장 보강: master 전체 이력에서 찾은, Balance PR 밖의 값 변경. 기존 Change와 섞지 않으려고 따로 둔다
-        hp = prepare.OUT / "history_chains.json"
+        hp = prepare.OUT / timeline.HISTORY
         if hp.exists():
             outside = []
             for key, x in json.loads(hp.read_text()).items():
