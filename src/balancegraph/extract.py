@@ -90,13 +90,19 @@ def strict_schema(model: type[BaseModel]) -> dict:
     return fix(s)
 
 
+PROMPT_VERSION = "v2"
 SYSTEM = """You extract balance changes from the discussion of a Cataclysm: Dark Days Ahead pull request.
 You see only the PR title, description and comments, not the code diff.
 
 Return JSON with:
 - changes: every concrete change to a game entity's property that the discussion states or clearly implies.
-  One row per (entity, attribute). Use the entity's id if it is written (e.g. `acidchitin`), otherwise its
-  in-game name. Use CDDA JSON key names for attribute when you can (weight, volume, price, encumbrance,
+  One row per (entity, attribute).
+  entity must be exactly ONE entity, written as its id if the text gives it (e.g. `acidchitin`), otherwise its
+  bare in-game name as written ("plow", "kukri", "zombie brute"). No descriptions, categories or parentheses
+  ("plow vehicle part" -> "plow"). If a sentence covers several named entities, write one row for each.
+  If the text only names a group without members ("all chitin armor"), write the group once as it is written.
+  An entity mentioned only as a comparison ("now weaker than the kukri") is not a change.
+  Use CDDA JSON key names for attribute when you can (weight, volume, price, encumbrance,
   coverage, material_thickness, damage, dispersion, range, hp, speed, armor, melee_dmg, time, components,
   qualities, flags, ...). old_value/new_value only if the text gives them, else null.
   Do not invent changes the text does not support. Skip pure text/description/name edits.
@@ -134,7 +140,10 @@ def run(model: str, prs: list[int], out_dir: Path, workers: int = 6) -> list[dic
         pr = json.loads((RAW / "prs" / f"{n}.json").read_text())
         rec: dict = {"pr": n, "model": model}
         try:
-            rep = llm.chat(model, SYSTEM, discussion(pr), schema=schema)
+            for attempt in range(3):  # v2: 빈 답(deepseek에서 40건 중 2건)이면 다시 묻는다
+                rep = llm.chat(model, SYSTEM, discussion(pr), schema=schema)
+                if rep.text.strip():
+                    break
             rec.update(prompt_tokens=rep.prompt_tokens, output_tokens=rep.output_tokens, cost=rep.cost,
                        seconds=round(rep.seconds, 2))
             rec["extraction"] = Extraction.model_validate(llm.parse_json(rep.text)).model_dump(mode="json")

@@ -1,6 +1,7 @@
 """오픈라우터(OpenAI 호환) 호출. 키는 .env의 OPENROUTER_API_KEY에서 읽고 출력하지 않는다.
 
-모델 이름 형식은 proviso와 같다: 'openrouter:<모델 id>'.
+모델 이름 형식은 proviso와 같다: 'openrouter:<모델 id>[@추론 단계]'. @none이면 추론을 끈다.
+v1에서 deepseek-v4-flash가 추론에 출력 한도(4,000)를 다 써서 빈 답을 낸 일이 있어 단계를 고를 수 있게 했다.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ class Reply:
 def chat(model: str, system: str, user: str, schema: dict | None = None, max_tokens: int = 4000,
          temperature: float = 0.0) -> Reply:
     mid = model.split(":", 1)[1] if model.startswith("openrouter:") else model
+    mid, _, effort = mid.partition("@")
     body: dict = {
         "model": mid,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -36,6 +38,8 @@ def chat(model: str, system: str, user: str, schema: dict | None = None, max_tok
         "temperature": temperature,
         "usage": {"include": True},
     }
+    if effort:
+        body["reasoning"] = {"enabled": False} if effort == "none" else {"effort": effort}
     if schema:
         body["response_format"] = {"type": "json_schema",
                                    "json_schema": {"name": "extraction", "strict": True, "schema": schema}}

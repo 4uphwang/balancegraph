@@ -17,6 +17,7 @@ from .diff import obj_key
 from .fetch import RAW
 
 INDEX = Path("runs/name_index.json")
+LINK_VERSION = "v2"  # 채점 결과 파일 이름에 남긴다. v1: 정규화+유사도만, v2: 괄호·종류 설명 제거
 _DROP = re.compile(r"^(a |an |the |pairs? of |set of )")
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -75,12 +76,27 @@ def index() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     return idx, by_word
 
 
+_PAREN = re.compile(r"\([^)]*\)")
+# v2: 모델이 엔티티 뒤에 붙이는 종류 설명. v1에서 "plow vehicle part"가 이어지지 않았다
+_SUFFIX = re.compile(r"\s+(vehicle parts?|parts?|recipes?|items?|mutations?|monsters?|traits?|bionics?|"
+                     r"materials?|ammo|crafting recipes?|item group|itemgroup|cbm)$", re.I)
+
+
+def clean(mention: str) -> str:
+    m = _PAREN.sub(" ", mention).strip(" `'\"")
+    prev = None
+    while prev != m:
+        prev, m = m, _SUFFIX.sub("", m).strip()
+    return m
+
+
 def link(mention: str) -> list[str]:
+    """v2: 괄호와 종류 설명을 떼고, 이름이 정확히 맞지 않을 때만 유사도(0.88)를 쓴다."""
     idx, by_word = index()
-    raw = mention.strip(" `'\"")
+    raw = clean(mention)
     if raw in idx.get(norm(raw), []):  # id를 그대로 쓴 경우
         return [raw]
-    m = norm(mention)
+    m = norm(raw)
     if not m:
         return []
     if m in idx:

@@ -5,7 +5,9 @@
 - 엔티티: 추출 행의 엔티티가 link.py로 이은 id 가운데 하나가 정답 엔티티면 맞음.
 - 엔티티+속성: 거기에 더해 속성 이름의 단어가 정답 경로의 단어와 겹치면 맞음(material_thickness ↔ thickness).
   엔티티 추가·삭제(경로 "")는 추출 방향이 added/removed면 맞음.
-- 값: 엔티티+속성이 맞은 쌍 가운데 추출이 새 값을 적은 경우, 단위를 맞춘 수가 같으면 맞음.
+- 값: 엔티티+속성이 맞은 쌍 가운데 추출이 구체적인 새 값(수나 식별자)을 적은 경우, 단위를 맞춘 수가 같으면 맞음.
+  정답이 목록(flags 등)이면 추출한 값이 새로 들어간 원소인지 본다.
+- 방향: 맞은 쌍 가운데 추출이 increase/decrease/added/removed로 방향을 정한 경우만 센다(changed·unknown은 기권).
 마이크로(모든 행을 합쳐서)와 매크로(PR별 F1 평균)를 함께 낸다.
 """
 
@@ -24,6 +26,7 @@ UNITS = {
     "ml": 1, "l": 1000,
     "mm": 1, "cm": 10, "m": 1000, "km": 1e6,
     "s": 1, "sec": 1, "seconds": 1, "min": 60, "minutes": 60, "h": 3600, "hours": 3600, "d": 86400, "days": 86400,
+    "w": 1, "kw": 1000, "j": 1, "kj": 1000,
     "%": 1, "": 1,
 }
 _NUM = re.compile(r"(-?\d+(?:\.\d+)?)\s*([a-zA-Z%]*)")
@@ -51,9 +54,26 @@ def number(v) -> float | None:
     return total if found else None
 
 
-def value_eq(extracted: str | None, gold) -> bool:
+def concrete(v: str | None) -> bool:
+    """채점할 수 있는 값인가: 수(단위 포함)나 공백 없는 식별자. "much more" 같은 말은 빼고 센다."""
+    if v is None:
+        return False
+    v = v.strip().strip("\"'`")
+    return number(v) is not None or (bool(v) and " " not in v)
+
+
+def _flat(x) -> set[str]:
+    if isinstance(x, list):
+        return set().union(*(_flat(y) for y in x)) if x else set()
+    return {str(x).lower()} if not isinstance(x, dict) else set()
+
+
+def value_eq(extracted: str | None, gold, old=None) -> bool:
     if extracted is None:
         return False
+    if isinstance(gold, list):  # flags처럼 목록이면, 새로 들어간 원소를 맞혔는가
+        e = extracted.strip().strip("\"'`").lower()
+        return e in _flat(gold) and e not in _flat(old)
     a, b = number(extracted), number(gold)
     if a is not None and b is not None:
         return abs(a - b) <= 1e-6 * max(1, abs(b))
@@ -94,11 +114,11 @@ def score_pr(gold: list[dict], ex: list[dict]) -> dict:
             continue
         pair_hit_ex += 1
         pair_hit_gold |= {(g["entity"], g["path"]) for g in ms}
-        if e["new_value"] is not None and any(g["path"] for g in ms):
+        if concrete(e["new_value"]) and any(g["path"] for g in ms):
             val_n += 1
-            val_ok += any(value_eq(e["new_value"], g["new"]) for g in ms)
+            val_ok += any(value_eq(e["new_value"], g["new"], g["old"]) for g in ms)
         gd = {gold_direction(g) for g in ms} - {"changed"}
-        if gd and e["direction"] != "unknown":
+        if gd and e["direction"] not in ("unknown", "changed"):  # changed는 방향을 말하지 않은 것(기권)으로 본다
             dir_n += 1
             dir_ok += e["direction"] in gd
     return {

@@ -15,6 +15,7 @@ def main() -> None:
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
     e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
+    e.add_argument("--tag", default="v2", help="실행 폴더 앞에 붙일 판 이름")
     e.add_argument("--out", default=None)
     s = sub.add_parser("score", help="추출 결과를 diff 정답과 맞춰 채점한다")
     s.add_argument("run_dir")
@@ -38,7 +39,7 @@ def main() -> None:
         from .extract import run
 
         prs = _split(args.split)
-        out = Path(args.out or f"runs/extract/{args.model.split('/')[-1]}")
+        out = Path(args.out or f"runs/extract/{args.tag}-{args.model.split('/')[-1]}")
         recs = run(args.model, prs, out)
         cost = sum(r.get("cost", 0) for r in recs)
         errs = sum("error" in r for r in recs)

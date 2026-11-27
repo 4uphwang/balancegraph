@@ -26,3 +26,11 @@ def test_attr_match_tokens():
 def test_gold_direction():
     assert gold_direction({"path": "weight", "op": "modified", "old": "1 kg", "new": "800 g"}) == "decrease"
     assert gold_direction({"path": "", "op": "added", "old": None, "new": None}) == "added"
+
+
+def test_value_list_and_concrete():
+    from balancegraph.score import concrete
+    assert value_eq("BIPOD", ["BIPOD", "SLOW_WIELD"], ["SLOW_WIELD"])
+    assert not value_eq("SLOW_WIELD", ["BIPOD", "SLOW_WIELD"], ["SLOW_WIELD"])
+    assert concrete("6000 W") or concrete("12")
+    assert not concrete("much more")

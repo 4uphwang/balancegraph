@@ -9,7 +9,7 @@ from pathlib import Path
 from .diff import load_gold
 from .extract import discussion
 from .fetch import RAW
-from .link import mentioned
+from .link import LINK_VERSION, mentioned
 from .score import aggregate, load_extractions, score_pr
 
 
@@ -49,7 +49,7 @@ def score_run(run_dir: Path, prs: list[int]) -> dict:
         per_pr.append({"pr": p, **r})
     models = {r.get("model") for r in ex.values()} - {None}
     res = {
-        "run": run_dir.name, "model": sorted(models), "prs": len(prs), "errors": errors,
+        "run": run_dir.name, "linker": LINK_VERSION, "model": sorted(models), "prs": len(prs), "errors": errors,
         "cost_usd": round(cost, 4), "prompt_tokens": ptok, "output_tokens": otok,
         "scores": aggregate(rows),
         "rationales": sum(len((ex.get(p, {}).get("extraction") or {}).get("rationales", [])) for p in prs),
@@ -57,7 +57,7 @@ def score_run(run_dir: Path, prs: list[int]) -> dict:
     }
     out = Path("reports")
     out.mkdir(exist_ok=True)
-    (out / f"extract_{run_dir.name}_{len(prs)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (out / f"extract_{run_dir.name}_link{LINK_VERSION}_{len(prs)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     Path("runs").joinpath(f"per_pr_{run_dir.name}_{len(prs)}.jsonl").write_text(
         "\n".join(json.dumps(r) for r in per_pr))
     return res
