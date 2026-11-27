@@ -1,5 +1,10 @@
 # balancegraph
 
+![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)
+![Neo4j](https://img.shields.io/badge/Neo4j-5.26-008CC1)
+![License](https://img.shields.io/badge/code-MIT-green)
+![Data](https://img.shields.io/badge/data-CC%20BY--SA%203.0-lightgrey)
+
 게임 밸런스 변경 토론(비정형 글)에서 **무엇을, 왜, 언제** 바꿨는지 뽑아 시간이 있는 지식 그래프로 만들고,
 추출 품질과 질문 답변 품질을 숫자로 잰 실험이다.
 
@@ -7,6 +12,18 @@
 - 도구: Python, Neo4j 5.26, 로컬 임베딩(bge-m3), LLM(Claude Haiku 5.5 등, OpenRouter)
 - 채점은 가능한 한 코드로 했다. 사람 검수는 판정자를 믿을 수 있는지 재는 데만 썼다.
 - LLM 비용은 모두 합쳐 약 $2.5다. 장별 문서에 실행마다 적었다.
+
+## 목차
+- [한눈에](#한눈에)
+- [예시: 같은 질문, 두 방식](#예시-같은-질문-두-방식)
+- [요구 사항](#요구-사항)
+- [빠른 시작](#빠른-시작)
+- [이야기 순서](#이야기-순서)
+- [온톨로지](#온톨로지)
+- [그래프+벡터 답하기 (graph3)](#그래프벡터-답하기-graph3)
+- [폴더 구조](#폴더-구조)
+- [한계](#한계)
+- [라이선스](#라이선스)
 
 ## 한눈에
 
@@ -43,6 +60,66 @@
   - 오른 몫의 대부분은 목록 경로 수리와 평가셋 수리다. 같은 새 문항에서 graph2도 0.898이다.
   - graph3가 더한 몫은 여러 단계 질문이다(평균 0.644 → 0.867).
 - **실제 이력 기준으로는 아직 모자라다.** "바뀐 횟수·PR"을 master 전체 git 이력으로 채점하면 0.60이다. 수집 범위(Balance PR)의 한계를 그래프가 그대로 물려받는다.
+
+## 예시: 같은 질문, 두 방식
+4장 v2에서 실제로 나온 기록이다(`runs/qa/v2/`, 커밋하지 않음). 답 글은 줄였다.
+
+**시간 질문.** *What was the default magazine (in pocket data #1) of mini diving flashlight (off) on 2024-08-29?*
+
+| | 답 | 채점 |
+|---|---|---|
+| 벡터만 | "그날 값은 글에 없다. #76029에 medium_battery_cell이 나오지만 이 손전등 것인지 모르겠다"(unknown) | 오답 |
+| graph3 | `light_battery_cell`. 2024-09-01 #76029에서 medium_battery_cell로 바뀌었다 | 정답 |
+
+벡터 쪽은 바꾼 PR까지는 찾았다. 하지만 그 날짜의 값, 곧 바뀌기 전 값은 토론 글에 없다.
+graph3는 값 이력의 유효 기간(`valid_from`)으로 그날 값을 고른다.
+
+**여러 단계 질문.** *Which items that the monster mon_feral_labsecurity_flashlight can drop were changed in balance PRs? (up to two nesting levels)*
+
+graph3가 쓴 Cypher(엔티티 잇기가 몬스터 uid를 먼저 찾아 준다):
+
+```cypher
+MATCH (m:Entity {uid:'MONSTER:mon_feral_labsecurity_flashlight'})-[:DROPS]->(g:Entity {type:'item_group'})
+MATCH (g)-[:CONTAINS*1..2]->(item:Entity {type:'ITEM'})
+WITH DISTINCT item
+MATCH (cs:ChangeSet)-[:HAS_CHANGE]->(c:Change {cosmetic:false, inherited:false})-[:ON]->(item)
+WITH item, collect(DISTINCT cs.pr) AS prs, collect({path:c.path, old:c.old, new:c.new})[..5] AS changes
+RETURN item.uid AS answer_uid, item.name AS name, prs, changes ORDER BY name LIMIT 200
+```
+
+| | 답 | 채점 |
+|---|---|---|
+| 벡터만 | "드롭 그룹 정보가 글에 없다"(unknown, 기권) | 오답 |
+| graph3 | `answer_uid` 열에서 코드가 정한 4개: heavy_flashlight, glasses_bifocal, glasses_reading, technician_pants_gray | 정답(정답 집합과 같음) |
+
+## 요구 사항
+- Python 3.12~3.13, [uv](https://docs.astral.sh/uv/)
+- Docker(Neo4j 5.26 Community)
+- [Ollama](https://ollama.com/)와 `bge-m3` 모델(0장 벡터 색인, 로컬이라 무료)
+- GitHub 토큰(PR·파일 받기, 읽기 권한)
+- OpenRouter API 키. 추출(2장)과 답하기(4장)에만 쓰고 돈이 든다. 실행마다 `--cap`으로 상한을 건다.
+- (선택) 전체 git 이력 대조(3장)에는 git 2.50 이상(`git backfill`)과 디스크 약 111MB가 더 든다.
+
+## 빠른 시작
+
+```bash
+cp .env.example .env          # GITHUB_TOKEN(읽기), OPENROUTER_API_KEY, NEO4J_PASSWORD를 채운다
+docker compose up -d          # Neo4j, 127.0.0.1에서만 연다
+uv sync --extra dev
+uv run balancegraph fetch     # PR 토론과 게임 JSON을 raw/에 받는다(커밋하지 않음)
+uv run balancegraph prepare   # 가공 표 runs/processed/
+uv run balancegraph graph     # Neo4j 적재
+uv run balancegraph rag build # 로컬 Ollama bge-m3 필요
+uv run balancegraph timeline questions && uv run balancegraph qa make   # 문항(무료)
+uv run balancegraph timeline check
+uv run balancegraph qa run --system graph3 --cap 0.30   # 유료(Haiku). --cap이 비용 상한
+uv run balancegraph qa score --system graph3
+uv run pytest
+```
+
+- 3·4장 코드는 v2 경로(`changes_v2.jsonl`)를 읽는다. `BG_CHANGES=changes.jsonl`이면 v1 숫자를 다시 낸다.
+- `prepare.build_v2()`가 v2 변경 표를 만든다.
+- 전체 git 이력 대조(`timeline history`)는 `raw/history`에 sparse·blobless로 받은 master 이력(111MB)이 필요하다. 받는 방법은 3장에 있다.
 
 ## 이야기 순서
 
@@ -90,33 +167,15 @@ graph LR
 
 쓰기 구문은 막고 READ 세션으로 돌린다. 관련 연구(Text2Cypher, CypherBench, CHESS, StructGPT, Zep/Graphiti 등)와의 비교는 [분석 문서](docs/notes/accuracy-plan.md)에 있다.
 
-## 재현
-
-```bash
-cp .env.example .env          # GITHUB_TOKEN(읽기), OPENROUTER_API_KEY, NEO4J_PASSWORD를 채운다
-docker compose up -d          # Neo4j, 127.0.0.1에서만 연다
-uv sync --extra dev
-uv run balancegraph fetch     # PR 토론과 게임 JSON을 raw/에 받는다(커밋하지 않음)
-uv run balancegraph prepare   # 가공 표 runs/processed/
-uv run balancegraph graph     # Neo4j 적재
-uv run balancegraph rag build # 로컬 Ollama bge-m3 필요
-uv run balancegraph timeline questions && uv run balancegraph qa make   # 문항(무료)
-uv run balancegraph timeline check
-uv run balancegraph qa run --system graph3 --cap 0.30   # 유료(Haiku). --cap이 비용 상한
-uv run balancegraph qa score --system graph3
-uv run pytest
-```
-
-- 3·4장 코드는 v2 경로(`changes_v2.jsonl`)를 읽는다. `BG_CHANGES=changes.jsonl`이면 v1 숫자를 다시 낸다.
-- `prepare.build_v2()`가 v2 변경 표를 만든다.
-- 전체 git 이력 대조(`timeline history`)는 `raw/history`에 sparse·blobless로 받은 master 이력(111MB)이 필요하다. 받는 방법은 3장에 있다.
-
+## 폴더 구조
 | 폴더 | 무엇 |
 |---|---|
 | `src/balancegraph/` | `diff`(정답 변경), `prepare`(가공), `graph`(적재), `extract`·`link`·`score`(2장), `timeline`·`release`·`gaps`·`history`(3장), `rag`·`qa`·`time_qa`(0·4장) |
 | `eval/` | 평가셋. PR 번호, 엔티티 id, 경로, 사람 라벨만 둔다 |
 | `reports/` | 장마다 숫자의 출처인 JSON |
 | `docs/chapters/` | 장별 기록(무엇을 했고, 무엇이 틀렸고, 어떻게 고쳤나) |
+| `ontology/` | 스키마 설명과 예시 Cypher |
+| `tests/` | `uv run pytest` |
 
 ## 한계
 - 질문과 다단계 정답을 그래프에서 만들었다. 그래프가 틀리면 정답도 같이 틀린다.
