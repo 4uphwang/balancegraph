@@ -64,9 +64,13 @@ def _digest(rec: dict) -> str:
     return hashlib.sha1(s.encode()).hexdigest()[:10]
 
 
+PRE_FILE = OUT / "prelabel_gpt-oss-120b@low.json"
+
+
 def build_page() -> Path:
     sel = select()
     prs, cm = _data()
+    pre = json.loads(PRE_FILE.read_text()) if PRE_FILE.exists() else {}
     items = []
     for it in sel["items"]:
         p = it["pr"]
@@ -74,12 +78,13 @@ def build_page() -> Path:
         ex = rec["extraction"]
         items.append({"pr": p, "stratum": it["stratum"], "digest": _digest(rec),
                       "title": prs[p]["title"], "text": prepare.discussion(prs[p], cm[p], limit=10**9),
-                      "rationales": ex["rationales"], "objections": ex["objections"]})
+                      "rationales": ex["rationales"], "objections": ex["objections"],
+                      "pre": (pre.get(str(p)) or {}).get("judgement")})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "selection.json").write_text(json.dumps(sel, indent=1))
     page = OUT / "review.html"
     page.write_text(_PAGE.replace("__DATA__", json.dumps(
-        {"run": RUN.name, "kinds": KINDS, "outcomes": OUTCOMES, "items": items}, ensure_ascii=False)
+        {"run": RUN.name, "pre_model": "gpt-oss-120b" if pre else None, "kinds": KINDS, "outcomes": OUTCOMES, "items": items}, ensure_ascii=False)
         .replace("</", "<\\/")))
     return page
 
@@ -156,6 +161,8 @@ pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,
 .k{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}
 button,select{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
 button.on{border-color:var(--acc);color:var(--acc);font-weight:600}.v-sup.on{color:var(--ok);border-color:var(--ok)}.v-uns.on{color:var(--bad);border-color:var(--bad)}
+.pre{font-size:13px;margin-top:4px;color:var(--mut)}.pre.diff{color:#b26b00;font-weight:600}
+@media (prefers-color-scheme:dark){.pre.diff{color:#f0b35a}}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}.mut{color:var(--mut);font-size:13px}
 textarea{width:100%;height:120px;font:12px ui-monospace,monospace}
 h2{font-size:16px;margin:0 0 6px}h3{font-size:14px;margin:12px 0 4px;color:var(--mut)}
@@ -183,23 +190,33 @@ function draw(){
   panel.replaceChildren();
   panel.append(el("h2",{},"추출된 이유"));
   if(!it.rationales.length)panel.append(el("div",{class:"mut"},"없음"));
+  const P=it.pre, pr=k=>P&&P.rationales.find(x=>x.index===k), po=k=>P&&P.objections.find(x=>x.index===k);
+  const preR=(r,k)=>{const x=pr(k);if(!x)return "";const d=!x.supported||x.kind!==r.kind;
+    return el("div",{class:"pre"+(d?" diff":"")},`${D.pre_model}: `+(x.supported?(x.kind===r.kind?"같은 의견":"분류 "+x.kind):"글에 근거 없음"))};
+  const preO=(o,k)=>{const x=po(k);if(!x)return "";const d=!x.supported||x.outcome!==o.outcome;
+    return el("div",{class:"pre"+(d?" diff":"")},`${D.pre_model}: `+(x.supported?(x.outcome===o.outcome?"같은 의견":"결과 "+x.outcome):"글에 근거 없음"))};
+  if(P){const nd=it.rationales.filter((r,k)=>{const x=pr(k);return x&&(!x.supported||x.kind!==r.kind)}).length+
+    it.objections.filter((o,k)=>{const x=po(k);return x&&(!x.supported||x.outcome!==o.outcome)}).length;
+    meta.textContent+=`  ·  ${D.pre_model}와 의견 다른 항목 ${nd}개`}
   it.rationales.forEach((r,k)=>{const j=L.rationales[k];
     panel.append(el("div",{class:"item"},el("span",{class:"k"},r.kind)," ",r.summary,
-      el("div",{class:"mut"},"가리키는 것: "+(r.about.join(", ")||"-")),
+      el("div",{class:"mut"},"가리키는 것: "+(r.about.join(", ")||"-")),preR(r,k),
       el("div",{class:"row"},btn("근거 있음",j.verdict==="supported",()=>{j.verdict="supported"},"v-sup"),
         btn("글에 근거 없음",j.verdict==="unsupported",()=>{j.verdict="unsupported";j.kind=null},"v-uns"),
         el("span",{class:"mut"},"분류 고치기"),(()=>{const s=el("select",{onchange:e=>{j.kind=e.target.value||null;if(j.kind)j.verdict="supported";save();draw()}},
           el("option",{value:""},"(그대로)"),...D.kinds.map(x=>{const o=el("option",{value:x},x);if(j.kind===x)o.selected=true;return o}));return s})())))});
   panel.append(el("h3",{},"놓친 이유 분류(글에는 있는데 위에 없는 것)"));
+  if(P&&P.missed_kinds.length)panel.append(el("div",{class:"pre diff"},`${D.pre_model} 제안: `+P.missed_kinds.join(", ")));
   panel.append(el("div",{class:"row"},...D.kinds.map(x=>btn(x,L.missed_kinds.includes(x),()=>{L.missed_kinds=L.missed_kinds.includes(x)?L.missed_kinds.filter(y=>y!==x):[...L.missed_kinds,x]}))));
   panel.append(el("h2",{style:"margin-top:16px"},"추출된 반대·요청"));
   if(!it.objections.length)panel.append(el("div",{class:"mut"},"없음"));
   it.objections.forEach((o,k)=>{const j=L.objections[k];
-    panel.append(el("div",{class:"item"},el("span",{class:"k"},o.outcome)," ",o.summary,
+    panel.append(el("div",{class:"item"},el("span",{class:"k"},o.outcome)," ",o.summary,preO(o,k),
       el("div",{class:"row"},btn("근거 있음",j.verdict==="supported",()=>{j.verdict="supported"},"v-sup"),
         btn("글에 근거 없음",j.verdict==="unsupported",()=>{j.verdict="unsupported";j.outcome=null},"v-uns"),
         el("span",{class:"mut"},"결과 고치기"),...D.outcomes.map(x=>btn(x,j.outcome===x,()=>{j.outcome=j.outcome===x?null:x;j.verdict="supported"})))))});
   panel.append(el("h3",{},"놓친 반대·요청 수"));
+  if(P&&P.missed_objections)panel.append(el("div",{class:"pre diff"},`${D.pre_model} 제안: ${P.missed_objections}개`));
   panel.append(el("div",{class:"row"},...[0,1,2,3].map(n=>btn(n===3?"3+":String(n),L.missed_objections===n,()=>{L.missed_objections=n}))));
 }
 prev.onclick=()=>{i=Math.max(0,i-1);draw();scrollTo(0,0)};next.onclick=()=>{i=Math.min(D.items.length-1,i+1);draw();scrollTo(0,0)};
@@ -209,3 +226,111 @@ document.getElementById("export").onclick=()=>{const data={run:D.run,labels:D.it
   out.hidden=false;out.value=s;try{const a=el("a",{href:URL.createObjectURL(new Blob([s],{type:"application/json"})),download:"rationale_labels_export.json"});a.click()}catch(e){}};
 draw();
 </script></body></html>"""
+
+
+# ---- 다른 모델의 사전 판정(사람 검수를 돕고, 모델 간 일치도를 남긴다) ----
+
+PRE_SYSTEM = """You are checking another model's extraction from a Cataclysm: Dark Days Ahead pull request discussion.
+Judge ONLY from the discussion text. For each numbered rationale: is it supported by the text, and which kind fits best
+(too_strong, too_weak, realism, consistency, game_feel, bug_fix, other)?
+realism = compared with the real world; consistency = compared with other things in the game.
+For each numbered objection (reviewer concern, alternative or requested change): is it supported, and was it
+accepted / rejected / unclear according to the text?
+Also list rationale kinds clearly present in the text but missing from the list, and count missed objections.
+Output JSON only."""
+
+
+def _pre_schema() -> dict:
+    from pydantic import BaseModel
+
+    from .extract import strict_schema
+
+    class RJ(BaseModel):
+        index: int
+        supported: bool
+        kind: RationaleKind
+
+    class OJ(BaseModel):
+        index: int
+        supported: bool
+        outcome: ObjectionOutcome
+
+    class Judgement(BaseModel):
+        rationales: list[RJ]
+        objections: list[OJ]
+        missed_kinds: list[RationaleKind]
+        missed_objections: int
+
+    return strict_schema(Judgement)
+
+
+def prelabel(model: str = "openrouter:openai/gpt-oss-120b@low", budget_usd: float = 0.05) -> dict:
+    from . import llm
+
+    sel = json.loads((OUT / "selection.json").read_text())
+    prs, cm = _data()
+    out_path = OUT / f"prelabel_{model.split('/')[-1]}.json"
+    done = json.loads(out_path.read_text()) if out_path.exists() else {}
+    schema, spent, errors = _pre_schema(), sum(v.get("cost", 0) for v in done.values()), 0
+    for it in sel["items"]:
+        p = str(it["pr"])
+        if p in done and "judgement" in done[p]:
+            continue
+        if spent >= budget_usd:
+            print(f"비용 상한 ${budget_usd} 도달, 멈춤")
+            break
+        rec = json.loads((RUN / f"{p}.json").read_text())
+        ex = rec["extraction"]
+        listing = "\n".join([f"## Rationales"] + [f"{k}. [{r['kind']}] {r['summary']}" for k, r in enumerate(ex["rationales"])]
+                            + ["## Objections"] + [f"{k}. [{o['outcome']}] {o['summary']}" for k, o in enumerate(ex["objections"])])
+        user = prepare.discussion(prs[int(p)], cm[int(p)], limit=10**9) + "\n\n# Extraction to check\n" + listing
+        row: dict = {"digest": _digest(rec)}
+        try:
+            for _ in range(3):
+                rep = llm.chat(model, PRE_SYSTEM, user, schema=schema, max_tokens=3000)
+                spent += rep.cost
+                row["cost"] = row.get("cost", 0) + rep.cost
+                if rep.text.strip():
+                    break
+            row["judgement"] = llm.parse_json(rep.text)
+        except Exception as e:
+            row["error"] = f"{type(e).__name__}: {e}"[:300]
+            errors += 1
+        done[p] = row
+        out_path.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+    return {"model": model, "prs": len(done), "errors": errors, "cost_usd": round(spent, 4), "file": str(out_path)}
+
+
+def agreement() -> dict:
+    """haiku 추출과 gpt-oss 사전 판정의 일치(사람 정답이 아니다. 사람 검수 뒤 둘 다 사람과 맞춰 본다)."""
+    pre = json.loads(PRE_FILE.read_text())
+    n = uns = same = on = ouns = osame = 0
+    conf = Counter()
+    for p, v in pre.items():
+        if "judgement" not in v:
+            continue
+        ex = json.loads((RUN / f"{p}.json").read_text())["extraction"]
+        jr = {x["index"]: x for x in v["judgement"]["rationales"]}
+        jo = {x["index"]: x for x in v["judgement"]["objections"]}
+        for k, r in enumerate(ex["rationales"]):
+            n += 1
+            x = jr.get(k)
+            if not x or not x["supported"]:
+                uns += 1
+                continue
+            same += x["kind"] == r["kind"]
+            if x["kind"] != r["kind"]:
+                conf[f"{r['kind']}->{x['kind']}"] += 1
+        for k, o in enumerate(ex["objections"]):
+            on += 1
+            x = jo.get(k)
+            if not x or not x["supported"]:
+                ouns += 1
+                continue
+            osame += x["outcome"] == o["outcome"]
+    cost = sum(v.get("cost", 0) for v in pre.values())
+    return {"judge": "gpt-oss-120b@low", "extractor": RUN.name, "prs": len(pre), "cost_usd": round(cost, 4),
+            "rationales": {"n": n, "judged_unsupported": uns, "kind_agree": same, "kind_agree_rate": round(same / (n - uns), 3)},
+            "objections": {"n": on, "judged_unsupported": ouns, "outcome_agree": osame,
+                           "outcome_agree_rate": round(osame / (on - ouns), 3)},
+            "kind_disagreements": dict(conf.most_common())}

@@ -1,0 +1,24 @@
+{
+ "judge": "gpt-oss-120b@low",
+ "extractor": "v2-claude-haiku-5.5",
+ "prs": 50,
+ "cost_usd": 0.0098,
+ "rationales": {
+  "n": 132,
+  "judged_unsupported": 2,
+  "kind_agree": 122,
+  "kind_agree_rate": 0.938
+ },
+ "objections": {
+  "n": 64,
+  "judged_unsupported": 8,
+  "outcome_agree": 41,
+  "outcome_agree_rate": 0.732
+ },
+ "kind_disagreements": {
+  "realism->consistency": 4,
+  "too_weak->consistency": 2,
+  "consistency->realism": 1,
+  "realism->too_weak": 1
+ }
+}
