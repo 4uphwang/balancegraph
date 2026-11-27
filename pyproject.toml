@@ -1,0 +1,27 @@
+[project]
+name = "balancegraph"
+version = "0.1.0"
+description = "게임 밸런스 변경 토론에서 무엇을 왜 바꿨는지 뽑아 시간별 지식 그래프로 만들고 평가하는 실험"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+balancegraph = "balancegraph.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

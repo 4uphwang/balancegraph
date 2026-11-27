@@ -1,0 +1,10 @@
+# 원문(PR 토론, 게임 JSON 스냅샷)은 저장소에 올리지 않는다. fetch로 다시 받는다
+raw/
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+*.log
+*.egg-info/
