@@ -234,7 +234,7 @@ _STOP = {"the", "of", "a", "an", "in", "and", "was", "were", "what", "which", "i
 class Resolver:
     """질문 글에서 엔티티 이름·id를 가장 긴 것부터 찾는다(정확히 같은 글자만, 일반 낱말 하나짜리는 뺀다)."""
 
-    def __init__(self):
+    def __init__(self, include_changes: bool = True):
         self.by: dict[str, set[str]] = defaultdict(set)
         for e in prepare.read("entities.jsonl"):
             uid = f"{e['type']}:{e['id']}"
@@ -242,7 +242,7 @@ class Resolver:
             for n in e["names"]:
                 self.by[n.lower()].add(uid)
         from .diff import family
-        for c in prepare.read(timeline.CHANGES):  # 두 스냅샷에 없는 유령 엔티티도 id로 찾는다
+        for c in prepare.read(timeline.CHANGES) if include_changes else []:  # 두 스냅샷에 없는 유령 엔티티도 id로 찾는다
             self.by[c["entity"].lower()].add(f"{family(c['kind'])}:{c['entity']}")
 
     def __call__(self, question: str, k: int = 3) -> list[tuple[str, list[str]]]:

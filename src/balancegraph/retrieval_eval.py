@@ -98,3 +98,44 @@ def run(index, split: list[int], k: int = 50) -> dict:
         "not_mentioned": agg([r for r in rows if not r["mentioned"]]),
         "rows": rows,
     }
+
+
+# ---- 사람 말투 질문(로컬 LLM, 비용 없음) ----
+PARA = Path("eval/retrieval_paraphrases.json")
+PARA_PROMPT = """You rewrite search questions about the game Cataclysm: Dark Days Ahead so they sound like a real player or game designer.
+Rules: keep exactly the same meaning and the same game thing. You may use a shorter, casual or descriptive name for it,
+synonyms for the attribute, and natural wording. Do not add facts, numbers, PR numbers or new conditions.
+Return JSON only: {"en": "<natural English question>", "ko": "<natural Korean question; keep the game name in English>"}"""
+
+
+def make_paraphrases(model: str = "qwen3.5:9b") -> dict:
+    """틀 질문을 로컬 LLM(Ollama)으로 사람 말투 영어·한국어로 바꿔 쓴다. 시험셋으로 먼저 고정하고 그 뒤에는 고치지 않는다."""
+    import httpx
+
+    qs = json.loads(EVAL.read_text())["questions"]
+    names = {f"{e['type']}:{e['id']}": e["names"][0] for e in prepare.read("entities.jsonl") if e["names"]}
+    out = json.loads(PARA.read_text())["questions"] if PARA.exists() else {}
+    with httpx.Client(timeout=300) as c:
+        for n, q in enumerate(qs):
+            if q["qid"] in out:
+                continue
+            for _ in range(3):
+                r = c.post("http://localhost:11434/api/chat", json={
+                    "model": model, "stream": False, "think": False, "format": "json",
+                    "options": {"temperature": 0.4, "seed": n},
+                    "messages": [{"role": "system", "content": PARA_PROMPT},
+                                 {"role": "user", "content": text(q, names)}]})
+                try:
+                    j = json.loads(r.json()["message"]["content"])
+                    if j.get("en") and j.get("ko"):
+                        out[q["qid"]] = {"en": j["en"].strip(), "ko": j["ko"].strip()}
+                        break
+                except (ValueError, KeyError):
+                    continue
+            if n % 50 == 0:
+                print(f"  {n}/{len(qs)}", flush=True)
+                PARA.write_text(json.dumps({"model": model, "note": "틀 질문을 바꿔 쓴 시험셋. 만든 뒤 고치지 않음", "questions": out},
+                                           ensure_ascii=False, indent=0))
+    PARA.write_text(json.dumps({"model": model, "note": "틀 질문을 바꿔 쓴 시험셋. 만든 뒤 고치지 않음", "questions": out},
+                               ensure_ascii=False, indent=0))
+    return out
