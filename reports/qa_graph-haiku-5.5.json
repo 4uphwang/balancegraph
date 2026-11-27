@@ -1,0 +1,1537 @@
+{
+ "all": {
+  "n": 200,
+  "acc": 0.575,
+  "abstain": 16,
+  "f1": 0.259
+ },
+ "by_type": {
+  "as_of": {
+   "n": 40,
+   "acc": 0.175,
+   "abstain": 7
+  },
+  "before_pr": {
+   "n": 40,
+   "acc": 0.425,
+   "abstain": 5
+  },
+  "drop": {
+   "n": 15,
+   "acc": 0.333,
+   "abstain": 2,
+   "f1": 0.607
+  },
+  "history": {
+   "n": 20,
+   "acc": 0.55,
+   "abstain": 1,
+   "f1": 0.823
+  },
+  "in_release": {
+   "n": 40,
+   "acc": 1.0,
+   "abstain": 0
+  },
+  "inherit": {
+   "n": 15,
+   "acc": 0.733,
+   "abstain": 0,
+   "f1": 0.876
+  },
+  "material": {
+   "n": 15,
+   "acc": 0.733,
+   "abstain": 1,
+   "f1": 0.869
+  },
+  "why": {
+   "n": 15,
+   "acc": 0.867,
+   "abstain": 0
+  }
+ },
+ "cost": 0.1983,
+ "cypher_errors": 0,
+ "rows": [
+  {
+   "qid": "m000",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008626,
+   "cypher_error": null
+  },
+  {
+   "qid": "m001",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0006543,
+   "cypher_error": null
+  },
+  {
+   "qid": "m002",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0007967,
+   "cypher_error": null
+  },
+  {
+   "qid": "m003",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008533,
+   "cypher_error": null
+  },
+  {
+   "qid": "m004",
+   "qtype": "material",
+   "ok": 0.0,
+   "f1": 0.571,
+   "cost": 0.0009841,
+   "cypher_error": null
+  },
+  {
+   "qid": "m005",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008927,
+   "cypher_error": null
+  },
+  {
+   "qid": "m006",
+   "qtype": "material",
+   "ok": 0.0,
+   "f1": 0.6,
+   "cost": 0.0013403,
+   "cypher_error": null
+  },
+  {
+   "qid": "m007",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0006569,
+   "cypher_error": null
+  },
+  {
+   "qid": "m008",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010574,
+   "cypher_error": null
+  },
+  {
+   "qid": "m009",
+   "qtype": "material",
+   "ok": 0.0,
+   "f1": 0.857,
+   "cost": 0.0009245,
+   "cypher_error": null
+  },
+  {
+   "qid": "m010",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0009505,
+   "cypher_error": null
+  },
+  {
+   "qid": "m011",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011993,
+   "cypher_error": null
+  },
+  {
+   "qid": "m012",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0009197999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "m013",
+   "qtype": "material",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0006358,
+   "cypher_error": null
+  },
+  {
+   "qid": "m014",
+   "qtype": "material",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0007328,
+   "cypher_error": null
+  },
+  {
+   "qid": "m015",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.0,
+   "cost": 0.0014968,
+   "cypher_error": null
+  },
+  {
+   "qid": "m016",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.833,
+   "cost": 0.0012694,
+   "cypher_error": null
+  },
+  {
+   "qid": "m017",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.667,
+   "cost": 0.0013985,
+   "cypher_error": null
+  },
+  {
+   "qid": "m018",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.933,
+   "cost": 0.0012577999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "m019",
+   "qtype": "drop",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0016289999999999998,
+   "cypher_error": null
+  },
+  {
+   "qid": "m020",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.235,
+   "cost": 0.0012728000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "m021",
+   "qtype": "drop",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0009637000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "m022",
+   "qtype": "drop",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010006,
+   "cypher_error": null
+  },
+  {
+   "qid": "m023",
+   "qtype": "drop",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010284,
+   "cypher_error": null
+  },
+  {
+   "qid": "m024",
+   "qtype": "drop",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0013402000000000002,
+   "cypher_error": null
+  },
+  {
+   "qid": "m025",
+   "qtype": "drop",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008452,
+   "cypher_error": null
+  },
+  {
+   "qid": "m026",
+   "qtype": "drop",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0009307,
+   "cypher_error": null
+  },
+  {
+   "qid": "m027",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.182,
+   "cost": 0.0013158,
+   "cypher_error": null
+  },
+  {
+   "qid": "m028",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.5,
+   "cost": 0.0012741,
+   "cypher_error": null
+  },
+  {
+   "qid": "m029",
+   "qtype": "drop",
+   "ok": 0.0,
+   "f1": 0.75,
+   "cost": 0.0014035,
+   "cypher_error": null
+  },
+  {
+   "qid": "m030",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0013400999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "m031",
+   "qtype": "inherit",
+   "ok": 0.0,
+   "f1": 0.667,
+   "cost": 0.0011708,
+   "cypher_error": null
+  },
+  {
+   "qid": "m032",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010923999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "m033",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011411,
+   "cypher_error": null
+  },
+  {
+   "qid": "m034",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008240999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "m035",
+   "qtype": "inherit",
+   "ok": 0.0,
+   "f1": 0.0,
+   "cost": 0.0012659,
+   "cypher_error": null
+  },
+  {
+   "qid": "m036",
+   "qtype": "inherit",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0008695,
+   "cypher_error": null
+  },
+  {
+   "qid": "m037",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010986,
+   "cypher_error": null
+  },
+  {
+   "qid": "m038",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008726000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "m039",
+   "qtype": "inherit",
+   "ok": 0.0,
+   "f1": 0.667,
+   "cost": 0.0012959999999999998,
+   "cypher_error": null
+  },
+  {
+   "qid": "m040",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008455,
+   "cypher_error": null
+  },
+  {
+   "qid": "m041",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008378000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "m042",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010626,
+   "cypher_error": null
+  },
+  {
+   "qid": "m043",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0007865,
+   "cypher_error": null
+  },
+  {
+   "qid": "m044",
+   "qtype": "inherit",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011925,
+   "cypher_error": null
+  },
+  {
+   "qid": "m045",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0009822,
+   "cypher_error": null
+  },
+  {
+   "qid": "m046",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0009062,
+   "cypher_error": null
+  },
+  {
+   "qid": "m047",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0011392,
+   "cypher_error": null
+  },
+  {
+   "qid": "m048",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0008862,
+   "cypher_error": null
+  },
+  {
+   "qid": "m049",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0008776999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "m050",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0010141,
+   "cypher_error": null
+  },
+  {
+   "qid": "m051",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0011174,
+   "cypher_error": null
+  },
+  {
+   "qid": "m052",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0011273,
+   "cypher_error": null
+  },
+  {
+   "qid": "m053",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0006313,
+   "cypher_error": null
+  },
+  {
+   "qid": "m054",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0005775000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "m055",
+   "qtype": "why",
+   "ok": 0.0,
+   "cost": 0.0011975,
+   "cypher_error": null
+  },
+  {
+   "qid": "m056",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0008332000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "m057",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.000811,
+   "cypher_error": null
+  },
+  {
+   "qid": "m058",
+   "qtype": "why",
+   "ok": 1.0,
+   "cost": 0.0007975,
+   "cypher_error": null
+  },
+  {
+   "qid": "m059",
+   "qtype": "why",
+   "ok": 0.0,
+   "cost": 0.0012208,
+   "cypher_error": null
+  },
+  {
+   "qid": "t000",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0009899000000000002,
+   "cypher_error": null
+  },
+  {
+   "qid": "t001",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0012612,
+   "cypher_error": null
+  },
+  {
+   "qid": "t002",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0008901,
+   "cypher_error": null
+  },
+  {
+   "qid": "t003",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0008887999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t004",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0009418,
+   "cypher_error": null
+  },
+  {
+   "qid": "t005",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0007073,
+   "cypher_error": null
+  },
+  {
+   "qid": "t006",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0012566,
+   "cypher_error": null
+  },
+  {
+   "qid": "t007",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0011891,
+   "cypher_error": null
+  },
+  {
+   "qid": "t008",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0013042000000000002,
+   "cypher_error": null
+  },
+  {
+   "qid": "t009",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0010821,
+   "cypher_error": null
+  },
+  {
+   "qid": "t010",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0010053,
+   "cypher_error": null
+  },
+  {
+   "qid": "t011",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0005332,
+   "cypher_error": null
+  },
+  {
+   "qid": "t012",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0010578,
+   "cypher_error": null
+  },
+  {
+   "qid": "t013",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0010621,
+   "cypher_error": null
+  },
+  {
+   "qid": "t014",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0016726,
+   "cypher_error": null
+  },
+  {
+   "qid": "t015",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0010299999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t016",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0007837,
+   "cypher_error": null
+  },
+  {
+   "qid": "t017",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0009645999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t018",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0009036999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t019",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0011248999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t020",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0007286,
+   "cypher_error": null
+  },
+  {
+   "qid": "t021",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0008083,
+   "cypher_error": null
+  },
+  {
+   "qid": "t022",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0007596,
+   "cypher_error": null
+  },
+  {
+   "qid": "t023",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0012330000000000002,
+   "cypher_error": null
+  },
+  {
+   "qid": "t024",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0009059000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t025",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0007741,
+   "cypher_error": null
+  },
+  {
+   "qid": "t026",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0010525,
+   "cypher_error": null
+  },
+  {
+   "qid": "t027",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0011087,
+   "cypher_error": null
+  },
+  {
+   "qid": "t028",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0009253,
+   "cypher_error": null
+  },
+  {
+   "qid": "t029",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0015837,
+   "cypher_error": null
+  },
+  {
+   "qid": "t030",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0009461,
+   "cypher_error": null
+  },
+  {
+   "qid": "t031",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0008634000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t032",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0007358999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t033",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0009907,
+   "cypher_error": null
+  },
+  {
+   "qid": "t034",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0010136,
+   "cypher_error": null
+  },
+  {
+   "qid": "t035",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0012291,
+   "cypher_error": null
+  },
+  {
+   "qid": "t036",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0007856,
+   "cypher_error": null
+  },
+  {
+   "qid": "t037",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "cost": 0.0009995,
+   "cypher_error": null
+  },
+  {
+   "qid": "t038",
+   "qtype": "before_pr",
+   "ok": 0.0,
+   "abstain": false,
+   "invalid": true,
+   "cost": 0.0019643,
+   "cypher_error": null
+  },
+  {
+   "qid": "t039",
+   "qtype": "before_pr",
+   "ok": 1.0,
+   "cost": 0.0014024,
+   "cypher_error": null
+  },
+  {
+   "qid": "t040",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0011317,
+   "cypher_error": null
+  },
+  {
+   "qid": "t041",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.001568,
+   "cypher_error": null
+  },
+  {
+   "qid": "t042",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0010919,
+   "cypher_error": null
+  },
+  {
+   "qid": "t043",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.0012975,
+   "cypher_error": null
+  },
+  {
+   "qid": "t044",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0009911,
+   "cypher_error": null
+  },
+  {
+   "qid": "t045",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0010953,
+   "cypher_error": null
+  },
+  {
+   "qid": "t046",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.0013904999999999998,
+   "cypher_error": null
+  },
+  {
+   "qid": "t047",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.0009527,
+   "cypher_error": null
+  },
+  {
+   "qid": "t048",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0012102,
+   "cypher_error": null
+  },
+  {
+   "qid": "t049",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0024475,
+   "cypher_error": null
+  },
+  {
+   "qid": "t050",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.0011763,
+   "cypher_error": null
+  },
+  {
+   "qid": "t051",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0011579,
+   "cypher_error": null
+  },
+  {
+   "qid": "t052",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0012964,
+   "cypher_error": null
+  },
+  {
+   "qid": "t053",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0012585,
+   "cypher_error": null
+  },
+  {
+   "qid": "t054",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0015571,
+   "cypher_error": null
+  },
+  {
+   "qid": "t055",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.0011771,
+   "cypher_error": null
+  },
+  {
+   "qid": "t056",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0011163,
+   "cypher_error": null
+  },
+  {
+   "qid": "t057",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0012453,
+   "cypher_error": null
+  },
+  {
+   "qid": "t058",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0008731,
+   "cypher_error": null
+  },
+  {
+   "qid": "t059",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0009599,
+   "cypher_error": null
+  },
+  {
+   "qid": "t060",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.0011361,
+   "cypher_error": null
+  },
+  {
+   "qid": "t061",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0009503,
+   "cypher_error": null
+  },
+  {
+   "qid": "t062",
+   "qtype": "as_of",
+   "ok": 1.0,
+   "cost": 0.001354,
+   "cypher_error": null
+  },
+  {
+   "qid": "t063",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0015203999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t064",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0008975000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t065",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0018306,
+   "cypher_error": null
+  },
+  {
+   "qid": "t066",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0011187,
+   "cypher_error": null
+  },
+  {
+   "qid": "t067",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0015712999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t068",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0009118,
+   "cypher_error": null
+  },
+  {
+   "qid": "t069",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0016757,
+   "cypher_error": null
+  },
+  {
+   "qid": "t070",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.000865,
+   "cypher_error": null
+  },
+  {
+   "qid": "t071",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0013066,
+   "cypher_error": null
+  },
+  {
+   "qid": "t072",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.001142,
+   "cypher_error": null
+  },
+  {
+   "qid": "t073",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0010609999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t074",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0012185,
+   "cypher_error": null
+  },
+  {
+   "qid": "t075",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0009042,
+   "cypher_error": null
+  },
+  {
+   "qid": "t076",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0015264,
+   "cypher_error": null
+  },
+  {
+   "qid": "t077",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.00147,
+   "cypher_error": null
+  },
+  {
+   "qid": "t078",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "cost": 0.0014851,
+   "cypher_error": null
+  },
+  {
+   "qid": "t079",
+   "qtype": "as_of",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0009702999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t080",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010084,
+   "cypher_error": null
+  },
+  {
+   "qid": "t081",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0012135,
+   "cypher_error": null
+  },
+  {
+   "qid": "t082",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010024,
+   "cypher_error": null
+  },
+  {
+   "qid": "t083",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.000895,
+   "cypher_error": null
+  },
+  {
+   "qid": "t084",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008833999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t085",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0015775,
+   "cypher_error": null
+  },
+  {
+   "qid": "t086",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0012525000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t087",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0010432,
+   "cypher_error": null
+  },
+  {
+   "qid": "t088",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011662,
+   "cypher_error": null
+  },
+  {
+   "qid": "t089",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0009899000000000002,
+   "cypher_error": null
+  },
+  {
+   "qid": "t090",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.0,
+   "cost": 0.0010032,
+   "cypher_error": null
+  },
+  {
+   "qid": "t091",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0008711,
+   "cypher_error": null
+  },
+  {
+   "qid": "t092",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.6666666666666666,
+   "cost": 0.0010571,
+   "cypher_error": null
+  },
+  {
+   "qid": "t093",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0010406,
+   "cypher_error": null
+  },
+  {
+   "qid": "t094",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0011139000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t095",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0009506,
+   "cypher_error": null
+  },
+  {
+   "qid": "t096",
+   "qtype": "history",
+   "ok": 1.0,
+   "f1": 1.0,
+   "cost": 0.0007968000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t097",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0012745,
+   "cypher_error": null
+  },
+  {
+   "qid": "t098",
+   "qtype": "history",
+   "ok": 0.0,
+   "f1": 0.8,
+   "cost": 0.0012766000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t099",
+   "qtype": "history",
+   "ok": 0.0,
+   "abstain": true,
+   "cost": 0.0010414999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t100",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005928,
+   "cypher_error": null
+  },
+  {
+   "qid": "t101",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0007895,
+   "cypher_error": null
+  },
+  {
+   "qid": "t102",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.00044510000000000003,
+   "cypher_error": null
+  },
+  {
+   "qid": "t103",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004854,
+   "cypher_error": null
+  },
+  {
+   "qid": "t104",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004426,
+   "cypher_error": null
+  },
+  {
+   "qid": "t105",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005568999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t106",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005559,
+   "cypher_error": null
+  },
+  {
+   "qid": "t107",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006294,
+   "cypher_error": null
+  },
+  {
+   "qid": "t108",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005807,
+   "cypher_error": null
+  },
+  {
+   "qid": "t109",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006489,
+   "cypher_error": null
+  },
+  {
+   "qid": "t110",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004057,
+   "cypher_error": null
+  },
+  {
+   "qid": "t111",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.00044510000000000003,
+   "cypher_error": null
+  },
+  {
+   "qid": "t112",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005114,
+   "cypher_error": null
+  },
+  {
+   "qid": "t113",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004305,
+   "cypher_error": null
+  },
+  {
+   "qid": "t114",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006689,
+   "cypher_error": null
+  },
+  {
+   "qid": "t115",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.00048019999999999996,
+   "cypher_error": null
+  },
+  {
+   "qid": "t116",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005893,
+   "cypher_error": null
+  },
+  {
+   "qid": "t117",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005522000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t118",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.000833,
+   "cypher_error": null
+  },
+  {
+   "qid": "t119",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0009501,
+   "cypher_error": null
+  },
+  {
+   "qid": "t120",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0009622,
+   "cypher_error": null
+  },
+  {
+   "qid": "t121",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.001055,
+   "cypher_error": null
+  },
+  {
+   "qid": "t122",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004163,
+   "cypher_error": null
+  },
+  {
+   "qid": "t123",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004289,
+   "cypher_error": null
+  },
+  {
+   "qid": "t124",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0007708000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t125",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004121,
+   "cypher_error": null
+  },
+  {
+   "qid": "t126",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004793,
+   "cypher_error": null
+  },
+  {
+   "qid": "t127",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0007758,
+   "cypher_error": null
+  },
+  {
+   "qid": "t128",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004178,
+   "cypher_error": null
+  },
+  {
+   "qid": "t129",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006307,
+   "cypher_error": null
+  },
+  {
+   "qid": "t130",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005882,
+   "cypher_error": null
+  },
+  {
+   "qid": "t131",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006409,
+   "cypher_error": null
+  },
+  {
+   "qid": "t132",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004123,
+   "cypher_error": null
+  },
+  {
+   "qid": "t133",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006150999999999999,
+   "cypher_error": null
+  },
+  {
+   "qid": "t134",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.00042560000000000005,
+   "cypher_error": null
+  },
+  {
+   "qid": "t135",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0007011000000000001,
+   "cypher_error": null
+  },
+  {
+   "qid": "t136",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0005023,
+   "cypher_error": null
+  },
+  {
+   "qid": "t137",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0006964,
+   "cypher_error": null
+  },
+  {
+   "qid": "t138",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0007869,
+   "cypher_error": null
+  },
+  {
+   "qid": "t139",
+   "qtype": "in_release",
+   "ok": 1.0,
+   "cost": 0.0004463,
+   "cypher_error": null
+  }
+ ]
+}

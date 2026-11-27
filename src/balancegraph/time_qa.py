@@ -3,6 +3,7 @@
 질문 꼴(정답은 정답 변경과 release.py 판정에서 만든다. 평가 파일에는 PR 번호·엔티티 id·경로·시각만 둔다)
 - before_pr:  "PR #N 직전에 {이름}의 {속성}은 얼마였나?"         정답: 그 변경의 old
 - as_of:      "{날짜} 기준 {이름}의 {속성}은 얼마였나?"            정답: 그 시각에 유효하던 값(2번 이상 바뀐 사슬)
+(before_pr·as_of는 값이 수·문자열인 사슬만. 목록 값은 자동 채점이 어려워 4장에서 뺐다)
 - history:    "{이름}의 {속성}은 기간 중 몇 번, 어느 PR에서 바뀌었나?" 정답: 사슬의 PR 목록
 - in_release: "PR #N의 변경은 0.I 릴리스에 들어갔나?"              정답: release.py 판정
 그래프 답이 정답과 같은지는 적재가 맞는지 보는 자기 확인이다(그래프는 같은 자료로 만들었으므로 성능 주장이 아니다).
@@ -26,11 +27,14 @@ def make(seed: int = 20261127, n_each: int = 40) -> list[dict]:
     test = set(json.loads(Path("eval/split.json").read_text())["test"])
     ch = {k: v for k, v in timeline.chains().items() if k[1] != ""}
     qs: list[dict] = []
-    single = [(k, v) for k, v in sorted(ch.items()) if v[0]["pr"] in test and v[0]["op"] == "modified"]
+    scalar = lambda x: isinstance(x, (str, int, float)) and not isinstance(x, bool)  # 자동 채점할 수 있는 값만
+    single = [(k, v) for k, v in sorted(ch.items()) if v[0]["pr"] in test and v[0]["op"] == "modified"
+              and scalar(v[0]["old"])]
     for (uid, path), cs in rng.sample(single, n_each):
         qs.append({"qtype": "before_pr", "entity": uid, "path": path, "pr": cs[0]["pr"]})
     multi = [(k, v) for k, v in sorted(ch.items()) if len(v) >= 2]
-    for (uid, path), cs in rng.sample(multi, min(n_each, len(multi))):
+    multi_scalar = [(k, v) for k, v in multi if all(scalar(c["old"]) and scalar(c["new"]) for c in v)]
+    for (uid, path), cs in rng.sample(multi_scalar, min(n_each, len(multi_scalar))):
         a, b = cs[0]["merged_at"], cs[1]["merged_at"]
         when = rng.choice(["before", "between", "after"])
         t = {"before": a[:10] + "T00:00:00Z", "between": a, "after": cs[-1]["merged_at"]}[when]

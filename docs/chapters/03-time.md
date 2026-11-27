@@ -64,7 +64,7 @@ PR 브랜치 안의 커밋은 그 커밋을 머지한 PR로 바꿨고, 우리 PR
 ## 시간 질문과 그래프 답
 | 꼴 | 수 | 예 |
 |---|---|---|
-| before_pr | 40 | "What was the weight of X just before PR #N?" |
+| before_pr | 40 | "What was the weight of X just before PR #N?" (4장에서 값이 수·문자열인 것만으로 다시 뽑음) |
 | as_of | 40 | "What was the weight of X on 2025-06-01?" (두 번 이상 바뀐 사슬, 첫 변경 전·사이·뒤) |
 | history | 20 | "How many times, and in which PRs, was the weight of X changed?" |
 | in_release | 40 | "Did the changes from PR #N ship in the 0.I release?" |

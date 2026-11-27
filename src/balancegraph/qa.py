@@ -1,0 +1,272 @@
+"""4장: 질문에 답하기. "벡터만"과 "그래프+벡터"를 같은 답 모델(Haiku)로 비교한다.
+
+질문 = 3장 시간 질문 140 + 여기서 만드는 여러 단계 질문 60(평가 파일에는 id·PR 번호만).
+- material: "Which items made of {재료} were changed, and in which PRs?"        정답: 바뀐 아이템 집합
+- drop:     "Which items that {몬스터} can drop (through its item groups) were changed?" 정답: 아이템 집합
+- inherit:  "When PR #N changed {부모}, which items inheriting from it via copy-from were also affected?" 정답: 자식 집합
+- why:      "Why was the {속성} of {이름} changed? Cite the PR."                  정답: 그 변경을 한 PR
+여러 단계 질문의 정답은 그래프에서 뽑았다. 그래서 판이 그래프에 유리하게 기울어 있다(질문 꼴마다 따로 보고한다).
+
+방식
+- vector: 질문으로 PR 글 조각 10개를 찾아(bge-m3) 답 모델에 준다.
+- graph: 답 모델이 스키마를 보고 Cypher를 쓴다(읽기 전용, 한 번 고쳐 쓸 기회) → 결과 + 글 조각 5개로 답한다.
+답은 JSON(answer, value, yes_no, entities, prs, unknown). 채점은 코드로 한다(LLM 판정 없음).
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from collections import defaultdict
+from pathlib import Path
+
+from pydantic import BaseModel
+
+from . import llm, prepare, time_qa, timeline
+from .extract import strict_schema
+from .graph import _j, driver
+from .score import value_eq
+
+EVAL = Path("eval/multihop_questions.json")
+MODEL = "openrouter:anthropic/claude-haiku-5.5"
+
+
+# ---------------- 여러 단계 질문 ----------------
+MAKE = {
+    "material": """MATCH (m:Entity {type:'material'})<-[:MADE_OF]-(e:Entity)<-[:ON]-(c:Change {cosmetic:false, inherited:false})
+                   WITH m, collect(DISTINCT e.uid) AS items WHERE 2 <= size(items) <= 8
+                   RETURN m.uid AS key, items AS gold""",
+    "drop": """MATCH (mon:Entity {type:'MONSTER'})-[:DROPS]->(:Entity)-[:CONTAINS*0..2]->(e:Entity {type:'ITEM'})
+               <-[:ON]-(c:Change {cosmetic:false, inherited:false})
+               WITH mon, collect(DISTINCT e.uid) AS items WHERE 1 <= size(items) <= 8
+               RETURN mon.uid AS key, items AS gold""",
+    "inherit": """MATCH (cs:ChangeSet)-[:HAS_CHANGE]->(c:Change {inherited:true})-[:INHERITED_FROM]->(p:Entity), (c)-[:ON]->(e)
+                  WITH cs, p, collect(DISTINCT e.uid) AS kids WHERE 2 <= size(kids) <= 8
+                  RETURN cs.pr AS pr, p.uid AS key, kids AS gold""",
+}
+
+
+def make(seed: int = 20261128, n_each: int = 15) -> list[dict]:
+    rng = random.Random(seed)
+    qs = []
+    with driver() as d, d.session() as s:
+        for kind, cy in MAKE.items():
+            rows = sorted((dict(r) for r in s.run(cy)), key=lambda r: (r.get("pr") or 0, r["key"]))
+            for r in rng.sample(rows, min(n_each, len(rows))):
+                q = {"qtype": kind, "entity": r["key"], "gold": sorted(r["gold"])}
+                if "pr" in r:
+                    q["pr"] = r["pr"]
+                qs.append(q)
+    rq = json.loads(Path("eval/retrieval_questions.json").read_text())["questions"]
+    test = set(json.loads(Path("eval/split.json").read_text())["test"])
+    attr = [q for q in rq if q["path"] and q["source_pr"] in test]
+    for q in rng.sample(attr, n_each):
+        qs.append({"qtype": "why", "entity": q["entity"], "path": q["path"], "gold": q["answer_prs"]})
+    for k, q in enumerate(qs):
+        q["qid"] = f"m{k:03d}"
+    EVAL.write_text(json.dumps({"seed": seed, "note": "id·PR 번호만. 정답은 그래프에서 뽑았다.", "questions": qs},
+                               ensure_ascii=False, indent=0))
+    return qs
+
+
+def names() -> dict[str, str]:
+    return {f"{e['type']}:{e['id']}": e["names"][0] for e in prepare.read("entities.jsonl") if e["names"]}
+
+
+def text(q: dict, nm: dict[str, str]) -> str:
+    if q["qtype"] in time_qa.CYPHER:
+        return time_qa.text(q, nm)
+    name = nm.get(q["entity"], q["entity"].split(":", 1)[1])
+    if q["qtype"] == "material":
+        return f"Which items made of {name} were changed in balance PRs, and in which PRs?"
+    if q["qtype"] == "drop":
+        return f"Which items that the monster {name} can drop (through its item groups) were changed in balance PRs?"
+    if q["qtype"] == "inherit":
+        return (f"When PR #{q['pr']} changed {name}, which items that inherit from it via copy-from "
+                f"were also affected?")
+    attr = q["path"].split("[")[0].replace(".", " ").replace("_", " ")
+    return f"Why was the {attr} of {name} changed? Cite the PR number."
+
+
+def all_questions() -> list[dict]:
+    return json.loads(time_qa.EVAL.read_text())["questions"] + json.loads(EVAL.read_text())["questions"]
+
+
+# ---------------- 답 ----------------
+class Answer(BaseModel):
+    answer: str            # 한두 문장
+    value: str | None      # 값을 묻는 질문이면 값(단위 포함)
+    yes_no: bool | None    # 예/아니오 질문이면
+    entities: list[str]    # 엔티티를 묻는 질문이면 id 또는 이름
+    prs: list[int]         # 근거 PR 번호
+    unknown: bool          # 주어진 자료로 답할 수 없으면 true
+
+
+class CypherOut(BaseModel):
+    cypher: str
+
+
+ANSWER_SYSTEM = """You answer questions about balance changes in the game Cataclysm: Dark Days Ahead,
+using ONLY the context given (PR discussion excerpts, and sometimes graph query results). Do not use outside knowledge.
+Fill: answer (1-2 sentences), value (the exact value with unit, as written in the data, if the question asks for a value),
+yes_no (if it is a yes/no question), entities (game ids if available, else names, if it asks which items),
+prs (PR numbers that support the answer), unknown=true if the context is not enough. Use null / [] for fields that do not apply."""
+
+SCHEMA_TEXT = """Neo4j graph of CDDA balance PRs merged between 2024-01-22 and 2026-06-06 (master branch).
+Nodes
+- Entity {uid:'<type>:<id>', id, type, name}. type is 'ITEM' for all items, else e.g. 'material','MONSTER','recipe','item_group'.
+- ChangeSet {pr, title, merged_at: datetime, release: '0.I' | '0.I_backport_likely' | 'after_0.I'}  one merged PR
+- Change {path, attr, op: added|removed|modified, old, new, cosmetic: bool, inherited: bool, valid_from: datetime, valid_to: datetime|null}
+  path '' means the whole entity was added/removed. old/new are scalars or JSON strings. valid_to null = still current at the end.
+  Change.old is the value just before that PR, Change.new the value right after it; new is valid from valid_from to valid_to.
+  The value on a date d is the new of the latest direct change with valid_from <= d, or the old of the earliest change if none.
+- Rationale {kind, summary}, Objection {summary, outcome}, Version {tag: '0.H'|'0.I'}
+Relationships
+- (ChangeSet)-[:HAS_CHANGE]->(Change)-[:ON]->(Entity)
+- (Change)-[:INHERITED_FROM]->(Entity parent)   change propagated through copy-from (inherited:true)
+- (Change)-[:NEXT_VALUE]->(Change)               next direct change of the same entity+path
+- (ChangeSet)-[:RELEASED_IN]->(Version {tag:'0.I'})  only PRs actually shipped in the 0.I release
+- (Entity)-[:COPY_FROM]->(Entity), (Entity)-[:MADE_OF]->(Entity material), (Entity monster)-[:DROPS]->(Entity item_group),
+  (Entity item_group)-[:CONTAINS]->(Entity), (Entity recipe)-[:RESULT|USES]->(Entity)
+- (ChangeSet)-[:JUSTIFIED_BY]->(Rationale), (ChangeSet)-[:RAISED]->(Objection)
+Notes: match entities by name with toLower(e.name) = toLower('<name>') OR e.id = '<id>'. For direct balance changes use
+Change {cosmetic:false, inherited:false}. Attribute path for top-level fields equals the field name (e.g. 'weight')."""
+
+CYPHER_SYSTEM = SCHEMA_TEXT + """
+Write ONE read-only Cypher query (MATCH/OPTIONAL MATCH/WITH/RETURN/ORDER BY/LIMIT only) that retrieves the facts needed to
+answer the user's question. Return compact columns (ids, pr numbers, old/new values, dates). Add LIMIT 50."""
+
+_WRITE = re.compile(r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b", re.I)
+
+
+class Budget:
+    def __init__(self, cap: float):
+        self.cap, self.spent, self.calls = cap, 0.0, 0
+
+    def add(self, r: llm.Reply) -> None:
+        self.spent += r.cost
+        self.calls += 1
+        if self.spent > self.cap:
+            raise RuntimeError(f"비용 상한 ${self.cap} 넘음(${self.spent:.4f})")
+
+
+def _ask(system: str, user: str, model_cls, budget: Budget, max_tokens: int = 1500):
+    r = llm.chat(MODEL, system, user, schema=strict_schema(model_cls), max_tokens=max_tokens)
+    budget.add(r)
+    try:
+        return model_cls(**llm.parse_json(r.text)), r
+    except Exception:
+        return None, r
+
+
+def _ctx_chunks(hits) -> str:
+    return "\n\n".join(f"<excerpt pr={ch['pr']}>\n{ch['text']}\n</excerpt>" for _, ch in hits)
+
+
+def run_cypher(session, cy: str) -> tuple[str, str | None]:
+    if _WRITE.search(cy):
+        return "", "write clause refused"
+    try:
+        rows = [dict(r) for r in session.run(cy, timeout=20)]
+    except Exception as e:  # noqa: BLE001
+        return "", str(e)[:300]
+    out = json.dumps(rows[:50], ensure_ascii=False, default=str)
+    return out[:6000], None
+
+
+def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -> list[dict]:
+    out.mkdir(parents=True, exist_ok=True)
+    nm = names()
+    texts = [text(q, nm) for q in qs]
+    k = 10 if system_name == "vector" else 5
+    hits = index.search(texts, k)
+    recs = []
+    with driver() as d, d.session(default_access_mode="READ") as s:
+        for q, t, h in zip(qs, texts, hits):
+            f = out / f"{q['qid']}.json"
+            if f.exists():
+                recs.append(json.loads(f.read_text()))
+                continue
+            rec = {"qid": q["qid"], "question": t, "retrieved_prs": [ch["pr"] for _, ch in h], "cost": 0.0}
+            ctx = _ctx_chunks(h)
+            if system_name == "graph":
+                cy_out, r = _ask(CYPHER_SYSTEM, t, CypherOut, budget, 2000)
+                rec["cost"] += r.cost
+                cy = cy_out.cypher if cy_out else ""
+                res, err = run_cypher(s, cy) if cy else ("", "no query")
+                if err:  # 한 번 고쳐 쓰게 한다
+                    cy_out, r = _ask(CYPHER_SYSTEM, f"{t}\n\nYour previous query failed:\n{cy}\nError: {err}\nWrite a corrected query.",
+                                     CypherOut, budget, 2000)
+                    rec["cost"] += r.cost
+                    cy = cy_out.cypher if cy_out else ""
+                    res, err = run_cypher(s, cy) if cy else ("", "no query")
+                rec.update({"cypher": cy, "cypher_error": err, "graph_rows_chars": len(res)})
+                ctx = f"<graph_query>\n{cy}\n</graph_query>\n<graph_result>\n{res or '(no rows)'}\n</graph_result>\n\n{ctx}"
+            ans, r = _ask(ANSWER_SYSTEM, f"Question: {t}\n\nContext:\n{ctx}", Answer, budget)
+            rec["cost"] += r.cost
+            rec["answer"] = ans.model_dump() if ans else None
+            f.write_text(json.dumps(rec, ensure_ascii=False))
+            recs.append(rec)
+    return recs
+
+
+# ---------------- 채점 ----------------
+def _f1(pred: set, gold: set) -> float:
+    if not pred or not gold:
+        return 0.0
+    tp = len(pred & gold)
+    return 0.0 if not tp else 2 * tp / (len(pred) + len(gold))
+
+
+def grade(q: dict, a: dict | None, ch: dict, rel: dict, nm_rev: dict) -> dict:
+    if not a:
+        return {"ok": 0.0, "abstain": False, "invalid": True}
+    t = q["qtype"]
+    if a.get("unknown") and not (a.get("value") or a.get("entities") or a.get("prs") or a.get("yes_no") is not None):
+        return {"ok": 0.0, "abstain": True}
+    if t in ("before_pr", "as_of"):
+        g = timeline._norm(time_qa.gold(q, ch, rel))
+        return {"ok": float(value_eq(a.get("value") or "", g, path=q["path"]))}
+    if t == "in_release":
+        return {"ok": float(a.get("yes_no") is not None and a["yes_no"] == time_qa.gold(q, ch, rel))}
+    if t == "history":
+        g = set(time_qa.gold(q, ch, rel))
+        p = set(a.get("prs") or [])
+        return {"ok": float(p == g), "f1": _f1(p, g)}
+    if t == "why":
+        return {"ok": float(bool(set(a.get("prs") or []) & set(q["gold"])))}
+    g = {x.split(":", 1)[1].lower() for x in q["gold"]}
+    preds = a.get("entities") or []
+    hit: set[str] = set()
+    for x in preds:  # id나 이름. 이름이면 그 이름을 가진 id 가운데 정답에 있는 것으로 본다
+        x = x.strip()
+        cand = {(x.split(":", 1)[1] if ":" in x else x).lower()} | nm_rev.get(x.lower(), set())
+        hit |= cand & g
+    f = 2 * len(hit) / (len(preds) + len(g)) if preds and hit else 0.0
+    return {"ok": float(len(hit) == len(g) and len(preds) == len(g)), "f1": round(f, 3)}
+
+
+def score(run_dir: Path) -> dict:
+    qs = {q["qid"]: q for q in all_questions()}
+    ch = timeline.chains()
+    rel = {r["pr"]: r["release"] for r in prepare.read("releases.jsonl")}
+    nm_rev: dict[str, set[str]] = defaultdict(set)
+    for uid, n in names().items():
+        nm_rev[n.lower()].add(uid.split(":", 1)[1].lower())
+    rows = []
+    for f in sorted(run_dir.glob("*.json")):
+        rec = json.loads(f.read_text())
+        q = qs[rec["qid"]]
+        g = grade(q, rec.get("answer"), ch, rel, nm_rev)
+        rows.append({"qid": q["qid"], "qtype": q["qtype"], **g, "cost": rec["cost"],
+                     "cypher_error": rec.get("cypher_error")})
+    by = defaultdict(list)
+    for r in rows:
+        by[r["qtype"]].append(r)
+    agg = lambda rs: {"n": len(rs), "acc": round(sum(r["ok"] for r in rs) / len(rs), 3),
+                      "abstain": sum(bool(r.get("abstain")) for r in rs),
+                      **({"f1": round(sum(r.get("f1", 0) for r in rs) / len(rs), 3)} if any("f1" in r for r in rs) else {})}
+    return {"all": agg(rows), "by_type": {k: agg(v) for k, v in sorted(by.items())},
+            "cost": round(sum(r["cost"] for r in rows), 4),
+            "cypher_errors": sum(bool(r.get("cypher_error")) for r in rows), "rows": rows}
