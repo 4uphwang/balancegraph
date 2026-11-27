@@ -3,7 +3,8 @@
  "prs": 50,
  "judge_cost_usd": {
   "sonnet": 0.3107,
-  "gpt-oss": 0.0098
+  "gpt-oss": 0.0098,
+  "sonnet-v2": 0.3534
  },
  "by_judge": {
   "sonnet": {
@@ -56,6 +57,37 @@
     "too_weak->consistency": 2,
     "consistency->realism": 1,
     "realism->too_weak": 1
+   }
+  },
+  "sonnet-v2": {
+   "prs": 50,
+   "rationales": {
+    "n": 132,
+    "supported": 0.947,
+    "kind_acc_on_supported": 0.68,
+    "pr_kind_set_f1": 0.7
+   },
+   "objections": {
+    "n": 64,
+    "supported": 0.891,
+    "outcome_acc_on_supported": 0.754,
+    "missed": 11
+   },
+   "kind_confusion": {
+    "realism->bug_fix": 6,
+    "consistency->realism": 6,
+    "consistency->bug_fix": 6,
+    "game_feel->realism": 5,
+    "realism->consistency": 4,
+    "game_feel->consistency": 3,
+    "game_feel->other": 2,
+    "too_strong->bug_fix": 2,
+    "too_weak->consistency": 1,
+    "consistency->too_strong": 1,
+    "realism->too_strong": 1,
+    "too_weak->other": 1,
+    "other->bug_fix": 1,
+    "too_weak->too_strong": 1
    }
   }
  },

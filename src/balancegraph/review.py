@@ -271,12 +271,14 @@ def _pre_schema() -> dict:
     return strict_schema(Judgement)
 
 
-def prelabel(model: str = "openrouter:openai/gpt-oss-120b@low", budget_usd: float = 0.05) -> dict:
+def prelabel(model: str = "openrouter:openai/gpt-oss-120b@low", budget_usd: float = 0.05, system: str | None = None,
+             tag: str = "") -> dict:
     from . import llm
 
     sel = json.loads((OUT / "selection.json").read_text())
     prs, cm = _data()
-    out_path = OUT / f"prelabel_{model.split('/')[-1]}.json"
+    out_path = OUT / f"prelabel_{model.split('/')[-1]}{tag}.json"
+    system = system or PRE_SYSTEM
     done = json.loads(out_path.read_text()) if out_path.exists() else {}
     schema, spent, errors = _pre_schema(), sum(v.get("cost", 0) for v in done.values()), 0
     for it in sel["items"]:
@@ -294,7 +296,7 @@ def prelabel(model: str = "openrouter:openai/gpt-oss-120b@low", budget_usd: floa
         row: dict = {"digest": _digest(rec)}
         try:
             for _ in range(3):
-                rep = llm.chat(model, PRE_SYSTEM, user, schema=schema, max_tokens=3000)
+                rep = llm.chat(model, system, user, schema=schema, max_tokens=3000)
                 spent += rep.cost
                 row["cost"] = row.get("cost", 0) + rep.cost
                 if rep.text.strip():
@@ -414,7 +416,8 @@ def translate(model: str = "openrouter:anthropic/claude-haiku-5.5", budget_usd: 
 # 20개 = 무작위 10(판정자 정확도의 치우치지 않은 어림) + Sonnet과 gpt-oss가 갈린 것 10(어려운 경우).
 # 사람 화면에는 어떤 모델 의견도(추출한 haiku의 분류도) 보여 주지 않는다.
 
-JUDGES = {"sonnet": OUT / "prelabel_claude-sonnet-5.5.json", "gpt-oss": OUT / "prelabel_gpt-oss-120b@low.json"}
+JUDGES = {"sonnet": OUT / "prelabel_claude-sonnet-5.5.json", "gpt-oss": OUT / "prelabel_gpt-oss-120b@low.json",
+          "sonnet-v2": OUT / "prelabel_claude-sonnet-5.5-v2.json"}  # v2: 분류 기준 v2(PRE_SYSTEM_V2)
 CHECK = Path("eval/judge_check_labels.json")
 
 
@@ -437,7 +440,7 @@ def _items() -> list[dict]:
 
 
 def pick_check(seed: int = 20261128) -> list[dict]:
-    S, G = (json.loads(f.read_text()) for f in JUDGES.values())
+    S, G = (json.loads(JUDGES[k].read_text()) for k in ("sonnet", "gpt-oss"))
     items = _items()
     rng = random.Random(seed)
     rand = rng.sample(items, 10)
@@ -479,17 +482,16 @@ def import_check(path: Path) -> dict:
 def check_score() -> dict:
     """사람 20문항에 각 판정자(와 haiku 추출 자체)가 얼마나 맞나."""
     labs = json.loads(CHECK.read_text())["items"]
-    S, G = (json.loads(f.read_text()) for f in JUDGES.values())
+    getters = {name: (lambda J: lambda x: judge_label(J[str(x["pr"])]["judgement"], x["kind"], x["idx"]))(
+        json.loads(f.read_text())) for name, f in JUDGES.items()}
+    getters["haiku_extraction"] = lambda x: json.loads((RUN / f"{x['pr']}.json").read_text())["extraction"][
+        x["kind"]][x["idx"]]["kind" if x["kind"] == "rationales" else "outcome"]
     res: dict = {}
-    for name, get in (("sonnet", lambda x: judge_label(S[str(x["pr"])]["judgement"], x["kind"], x["idx"])),
-                      ("gpt-oss", lambda x: judge_label(G[str(x["pr"])]["judgement"], x["kind"], x["idx"])),
-                      ("haiku_extraction", lambda x: json.loads((RUN / f"{x['pr']}.json").read_text())["extraction"]
-                       [x["kind"]][x["idx"]]["kind" if x["kind"] == "rationales" else "outcome"])):
+    for name, get in getters.items():
         for part in ("all", "random", "disagree"):
             xs = [x for x in labs if part == "all" or x["why"] == part]
             if xs:
-                ok = sum(get(x) == x["label"] for x in xs)
-                res.setdefault(name, {})[part] = f"{ok}/{len(xs)}"
+                res.setdefault(name, {})[part] = f"{sum(get(x) == x['label'] for x in xs)}/{len(xs)}"
     return {"n": len(labs), "agreement_with_human": res}
 
 
@@ -565,3 +567,24 @@ document.getElementById("export").onclick=()=>{const s=JSON.stringify({items:D.i
   out.hidden=false;out.value=s;try{el("a",{href:URL.createObjectURL(new Blob([s],{type:"application/json"})),download:"judge_check_export.json"}).click()}catch(e){}};
 draw();
 </script></body></html>"""
+
+
+# ---- 분류 기준 v2 (사람 20문항에서 bug_fix 경계가 문제로 드러난 뒤) ----
+PRE_SYSTEM_V2 = """You are checking another model's extraction from a Cataclysm: Dark Days Ahead pull request discussion.
+Judge ONLY from the discussion text. For each numbered rationale: is it supported by the text, and which kind fits best.
+
+Kinds (decide in this order; take the FIRST that applies):
+1. bug_fix - the text frames the change as correcting something wrong: an unintended value or behavior, an exploit,
+   broken or erased code, data that contradicts the intended design, or outdated logic left over from an older system.
+   Use this even if the fix also makes things more realistic or consistent.
+2. too_strong / too_weak - the main point is power level: something outperforms or underperforms what it should.
+3. realism - the reference is the real world (real objects, physics, biology, how things work in reality).
+4. consistency - the reference is other things in the game (match similar items, rules, sizes or values in the game).
+5. game_feel - the point is play experience: fun, tedium, annoyance, pacing, meaningful choices.
+6. other - none of the above (pure refactor without behavior change, cosmetic, translation). Should be rare.
+
+For each numbered objection (reviewer concern, alternative or requested change): is it supported, and was it
+accepted / rejected / unclear according to the text? If the PR was merged while the author argued against it, that is rejected.
+If nobody responded, unclear.
+Also list rationale kinds clearly present in the text but missing from the list, and count missed objections.
+Output JSON only."""

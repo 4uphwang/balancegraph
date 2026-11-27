@@ -11,6 +11,11 @@
    "random": "3/10",
    "disagree": "2/10"
   },
+  "sonnet-v2": {
+   "all": "7/20",
+   "random": "4/10",
+   "disagree": "3/10"
+  },
   "haiku_extraction": {
    "all": "7/20",
    "random": "4/10",
