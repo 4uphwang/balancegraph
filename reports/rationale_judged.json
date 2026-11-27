@@ -1,0 +1,63 @@
+{
+ "extractor": "v2-claude-haiku-5.5",
+ "prs": 50,
+ "judge_cost_usd": {
+  "sonnet": 0.3107,
+  "gpt-oss": 0.0098
+ },
+ "by_judge": {
+  "sonnet": {
+   "prs": 50,
+   "rationales": {
+    "n": 132,
+    "supported": 0.947,
+    "kind_acc_on_supported": 0.776,
+    "pr_kind_set_f1": 0.706
+   },
+   "objections": {
+    "n": 64,
+    "supported": 0.875,
+    "outcome_acc_on_supported": 0.875,
+    "missed": 12
+   },
+   "kind_confusion": {
+    "consistency->realism": 7,
+    "realism->consistency": 5,
+    "bug_fix->consistency": 2,
+    "consistency->bug_fix": 2,
+    "game_feel->consistency": 2,
+    "game_feel->other": 2,
+    "bug_fix->game_feel": 1,
+    "too_weak->consistency": 1,
+    "too_strong->consistency": 1,
+    "bug_fix->realism": 1,
+    "consistency->other": 1,
+    "game_feel->realism": 1,
+    "bug_fix->other": 1,
+    "realism->other": 1
+   }
+  },
+  "gpt-oss": {
+   "prs": 50,
+   "rationales": {
+    "n": 132,
+    "supported": 0.985,
+    "kind_acc_on_supported": 0.938,
+    "pr_kind_set_f1": 0.921
+   },
+   "objections": {
+    "n": 64,
+    "supported": 0.875,
+    "outcome_acc_on_supported": 0.732,
+    "missed": 8
+   },
+   "kind_confusion": {
+    "realism->consistency": 4,
+    "too_weak->consistency": 2,
+    "consistency->realism": 1,
+    "realism->too_weak": 1
+   }
+  }
+ },
+ "note": "판정자 기준 점수. 판정자가 사람과 얼마나 맞는지는 judge_check(20문항)로 따로 잰다."
+}

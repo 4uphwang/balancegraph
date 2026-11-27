@@ -104,10 +104,12 @@ def import_labels(path: Path) -> dict:
     return {"labels": len(out["labels"]), "done": sum(x["done"] for x in out["labels"])}
 
 
-def score() -> dict:
+def score(labs: list[dict] | None = None) -> dict:
     """이유: 근거 있음 비율(정밀도), 분류 정확도, PR 단위 분류 집합 F1(정답 = 맞게 뽑힌 분류 ∪ 놓친 분류).
     반대: 근거 있음 비율, 결과(accepted/rejected/unclear) 정확도."""
-    labs = [x for x in json.loads(LABELS.read_text())["labels"] if x["done"]]
+    if labs is None:
+        labs = json.loads(LABELS.read_text())["labels"]
+    labs = [x for x in labs if x["done"]]
     r_n = r_sup = r_kind = 0
     o_n = o_sup = o_out = 0
     f1s, conf = [], Counter()
@@ -405,3 +407,161 @@ def translate(model: str = "openrouter:anthropic/claude-haiku-5.5", budget_usd: 
         rows = list(ex_.map(one, [it["pr"] for it in sel["items"]]))
     return {"done": sum("error" not in r for r in rows), "errors": [(r["pr"], r["error"]) for r in rows if "error" in r],
             "cost_usd": round(sum(r.get("cost", 0) for r in rows), 4)}
+
+
+# ---- 판정 모델(Sonnet)과 사람 20문항 확인 ----
+# 196개 항목을 사람이 다 보는 대신, Sonnet이 전부 판정하고 사람은 20개로 판정자를 확인한다.
+# 20개 = 무작위 10(판정자 정확도의 치우치지 않은 어림) + Sonnet과 gpt-oss가 갈린 것 10(어려운 경우).
+# 사람 화면에는 어떤 모델 의견도(추출한 haiku의 분류도) 보여 주지 않는다.
+
+JUDGES = {"sonnet": OUT / "prelabel_claude-sonnet-5.5.json", "gpt-oss": OUT / "prelabel_gpt-oss-120b@low.json"}
+CHECK = Path("eval/judge_check_labels.json")
+
+
+def judge_label(j: dict, kind: str, k: int) -> str:
+    """판정 결과를 한 값으로: 근거 없으면 'unsupported', 있으면 분류(이유) 또는 결과(반대)."""
+    x = next((x for x in j[kind] if x["index"] == k), None)
+    if not x or not x["supported"]:
+        return "unsupported"
+    return x["kind"] if kind == "rationales" else x["outcome"]
+
+
+def _items() -> list[dict]:
+    sel = json.loads((OUT / "selection.json").read_text())
+    out = []
+    for it in sel["items"]:
+        ex = json.loads((RUN / f"{it['pr']}.json").read_text())["extraction"]
+        for kind in ("rationales", "objections"):
+            out += [{"pr": it["pr"], "kind": kind, "idx": k} for k in range(len(ex[kind]))]
+    return out
+
+
+def pick_check(seed: int = 20261128) -> list[dict]:
+    S, G = (json.loads(f.read_text()) for f in JUDGES.values())
+    items = _items()
+    rng = random.Random(seed)
+    rand = rng.sample(items, 10)
+    hard = [x for x in items if x not in rand and judge_label(S[str(x["pr"])]["judgement"], x["kind"], x["idx"])
+            != judge_label(G[str(x["pr"])]["judgement"], x["kind"], x["idx"])]
+    picked = [dict(x, why="random") for x in rand] + [dict(x, why="disagree") for x in rng.sample(hard, 10)]
+    rng.shuffle(picked)
+    return picked
+
+
+def build_check_page() -> Path:
+    prs, cm = _data()
+    items = []
+    for x in pick_check():
+        ex = json.loads((RUN / f"{x['pr']}.json").read_text())["extraction"]
+        ko_f = OUT / "ko" / f"{x['pr']}.json"
+        ko = json.loads(ko_f.read_text()) if ko_f.exists() else None
+        item = ex[x["kind"]][x["idx"]]
+        items.append({**x, "title": prs[x["pr"]]["title"],
+                      "text": prepare.discussion(prs[x["pr"]], cm[x["pr"]], limit=10**9),
+                      "text_ko": ko["text"] if ko else None,
+                      "summary": item["summary"], "summary_ko": ko[x["kind"]][x["idx"]] if ko else None})
+    (OUT / "check_selection.json").write_text(json.dumps([{k: v for k, v in i.items() if k in ("pr", "kind", "idx", "why")}
+                                                          for i in items], indent=1))
+    page = OUT / "check20.html"
+    page.write_text(_CHECK_PAGE.replace("__DATA__", json.dumps(
+        {"kinds": KINDS, "outcomes": OUTCOMES, "items": items}, ensure_ascii=False).replace("</", "<\\/")))
+    return page
+
+
+def import_check(path: Path) -> dict:
+    data = json.loads(path.read_text())
+    keep = [{k: x[k] for k in ("pr", "kind", "idx", "why", "label")} for x in data["items"] if x.get("label")]
+    CHECK.write_text(json.dumps({"judges": {k: str(v) for k, v in JUDGES.items()}, "extractor": RUN.name,
+                                 "items": keep}, ensure_ascii=False, indent=1))
+    return {"labeled": len(keep)}
+
+
+def check_score() -> dict:
+    """사람 20문항에 각 판정자(와 haiku 추출 자체)가 얼마나 맞나."""
+    labs = json.loads(CHECK.read_text())["items"]
+    S, G = (json.loads(f.read_text()) for f in JUDGES.values())
+    res: dict = {}
+    for name, get in (("sonnet", lambda x: judge_label(S[str(x["pr"])]["judgement"], x["kind"], x["idx"])),
+                      ("gpt-oss", lambda x: judge_label(G[str(x["pr"])]["judgement"], x["kind"], x["idx"])),
+                      ("haiku_extraction", lambda x: json.loads((RUN / f"{x['pr']}.json").read_text())["extraction"]
+                       [x["kind"]][x["idx"]]["kind" if x["kind"] == "rationales" else "outcome"])):
+        for part in ("all", "random", "disagree"):
+            xs = [x for x in labs if part == "all" or x["why"] == part]
+            if xs:
+                ok = sum(get(x) == x["label"] for x in xs)
+                res.setdefault(name, {})[part] = f"{ok}/{len(xs)}"
+    return {"n": len(labs), "agreement_with_human": res}
+
+
+def judge_labels(name: str = "sonnet") -> list[dict]:
+    """판정자 결과를 사람 라벨과 같은 꼴로 바꾼다(score()에 넣는다)."""
+    J = json.loads(JUDGES[name].read_text())
+    out = []
+    for p, v in J.items():
+        j = v["judgement"]
+        ex = json.loads((RUN / f"{p}.json").read_text())["extraction"]
+        rs = []
+        for k, r in enumerate(ex["rationales"]):
+            lab = judge_label(j, "rationales", k)
+            rs.append({"verdict": "unsupported", "kind": None} if lab == "unsupported"
+                      else {"verdict": "supported", "kind": lab})
+        os_ = []
+        for k, o in enumerate(ex["objections"]):
+            lab = judge_label(j, "objections", k)
+            os_.append({"verdict": "unsupported", "outcome": None} if lab == "unsupported"
+                       else {"verdict": "supported", "outcome": lab})
+        out.append({"pr": int(p), "rationales": rs, "objections": os_, "missed_kinds": j["missed_kinds"],
+                    "missed_objections": j["missed_objections"], "done": True})
+    return out
+
+
+_CHECK_PAGE = r"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>판정 확인 20</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--line:#deddd6;--card:#fff;--acc:#2f5d8a}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--fg:#ecebe6;--mut:#9c9b94;--line:#33332f;--card:#20201e;--acc:#7fb0e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding:16px;max-width:1400px;margin:auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+pre{white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,Menlo,monospace;margin:0;max-height:78vh;overflow:auto}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;margin:3px}
+button.on{border-color:var(--acc);color:var(--acc);font-weight:700}
+.q{font-size:17px;font-weight:600;margin:6px 0 4px}.mut{color:var(--mut);font-size:13px}.box{border-left:3px solid var(--acc);padding:6px 12px;margin:10px 0}
+table{border-collapse:collapse;font-size:13px;margin-top:14px}td{padding:3px 8px;border-top:1px solid var(--line);vertical-align:top}
+textarea{width:100%;height:100px;font:12px ui-monospace,monospace}
+</style></head><body>
+<header><button id="prev">← 이전</button><b id="pos"></b><button id="next">다음 →</button><button id="lang"></button>
+<span class="mut" id="prog"></span><button id="export" style="margin-left:auto">JSON 내보내기</button></header>
+<main><section class="card"><div class="mut">PR #<span id="prn"></span></div><h3 id="title" style="margin:4px 0 10px"></h3><pre id="text"></pre></section>
+<section class="card" id="panel"></section></main>
+<div style="padding:0 16px 16px;max-width:1400px;margin:auto"><textarea id="out" hidden></textarea></div>
+<script>
+const D=__DATA__, KEY="bg-check20";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let i=0, ko=true;
+const id=x=>`${x.pr}-${x.kind}-${x.idx}`, save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const el=(t,a={},...c)=>{const e=document.createElement(t);for(const[k,v]of Object.entries(a)){if(k.startsWith("on"))e[k]=v;else e.setAttribute(k,v)}c.flat().forEach(x=>e.append(x));return e};
+const KD={too_strong:"너무 세서 낮춤",too_weak:"약하거나 쓸모없어서 올림",realism:"현실에 맞춤",consistency:"게임 속 다른 것에 맞춤",game_feel:"플레이 경험(재미·지루함·귀찮음)",bug_fix:"잘못된 값·동작 고침",other:"어디에도 안 맞음"};
+const OD={accepted:"받아들여 고침",rejected:"받아들이지 않음",unclear:"글로는 알 수 없음"};
+function draw(){
+  const x=D.items[i], K=ko&&x.text_ko;
+  pos.textContent=`${i+1} / ${D.items.length}`;prog.textContent=`고른 것 ${D.items.filter(y=>st[id(y)]).length}개`;
+  lang.textContent=ko?"원문 보기":"한국어 보기";prn.textContent=x.pr;title.textContent=x.title;text.textContent=K?x.text_ko:x.text;
+  const isR=x.kind==="rationales", cur=st[id(x)];
+  panel.replaceChildren(
+    el("div",{class:"mut"},isR?"모델이 뽑은 '바꾼 이유'":"모델이 뽑은 '반대·요청'"),
+    el("div",{class:"box"},K&&x.summary_ko?x.summary_ko:x.summary, K?el("div",{class:"mut"},x.summary):""),
+    el("div",{class:"q"},"1. 왼쪽 글에 이 내용이 있나요?"),
+    el("div",{},el("button",{class:cur==="unsupported"?"on":"",onclick:()=>{st[id(x)]="unsupported";save();draw()}},"없어요(글에 근거 없음)")),
+    el("div",{class:"q"},isR?"2. 있다면, 이유의 종류는?":"2. 있다면, 결과는?"),
+    el("div",{},...(isR?D.kinds:D.outcomes).map(k=>el("button",{class:cur===k?"on":"",onclick:()=>{st[id(x)]=k;save();draw()}},`${(isR?KD:OD)[k]} (${k})`))),
+    isR?el("div",{class:"mut",style:"margin-top:10px"},"현실과 비교하면 realism, 게임 속 다른 아이템과 비교하면 consistency. 둘 다면 글이 더 힘주어 말하는 쪽."):"");
+}
+prev.onclick=()=>{i=Math.max(0,i-1);draw()};next.onclick=()=>{i=Math.min(D.items.length-1,i+1);draw()};
+lang.onclick=()=>{ko=!ko;draw()};
+document.getElementById("export").onclick=()=>{const s=JSON.stringify({items:D.items.map(x=>({pr:x.pr,kind:x.kind,idx:x.idx,why:x.why,label:st[id(x)]||null}))},null,1);
+  out.hidden=false;out.value=s;try{el("a",{href:URL.createObjectURL(new Blob([s],{type:"application/json"})),download:"judge_check_export.json"}).click()}catch(e){}};
+draw();
+</script></body></html>"""

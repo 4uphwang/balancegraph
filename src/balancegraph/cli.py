@@ -18,7 +18,7 @@ def main() -> None:
     r.add_argument("action", choices=["build", "questions", "eval"])
     r.add_argument("--split", choices=["dev", "test"], default="dev")
     v = sub.add_parser("review", help="이유·반대 사람 검수: 50건 화면 만들기, 라벨 가져오기, 채점")
-    v.add_argument("action", choices=["build", "import", "score"])
+    v.add_argument("action", choices=["build", "import", "score", "check-build", "check-import", "check-score"])
     v.add_argument("file", nargs="?", help="import할 내보내기 JSON")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
@@ -68,6 +68,14 @@ def main() -> None:
             print(f"검수 화면: {review.build_page()}")
         elif args.action == "import":
             print(review.import_labels(Path(args.file)))
+        elif args.action == "check-build":
+            print(f"판정 확인 화면: {review.build_check_page()}")
+        elif args.action == "check-import":
+            print(review.import_check(Path(args.file)))
+        elif args.action == "check-score":
+            res = review.check_score()
+            Path("reports/judge_check.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+            print(json.dumps(res, ensure_ascii=False, indent=1))
         else:
             res = review.score()
             Path("reports/rationale_review.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
