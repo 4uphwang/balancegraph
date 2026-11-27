@@ -1,20 +1,20 @@
 # 1장(앞부분). PR diff로 정답 변경 목록 만들기
 
 ## 왜
-토론에서 뽑은 "무엇이 바뀌었나"를 자동으로 채점하려면 정답이 있어야 한다. PR의 JSON diff가 그 정답이다.
+토론에서 뽑은 "무엇이 바뀌었나"를 자동으로 채점하려면 정답이 있어야 합니다. PR의 JSON diff가 그 정답입니다.
 
 ## 처음 막힌 곳
-GitHub가 주는 patch는 바뀐 줄 앞뒤 세 줄만 보여 준다. `"material_thickness": 4`가 빠졌다는 건 보여도,
-그게 어느 객체 안인지는 hunk 밖에 있을 때가 많다. 그래서 patch를 해석하지 않고,
-**머지 커밋과 그 첫 부모에서 파일 전체를 받아 객체 단위로 비교**했다(`snapshots.py`, `diff.py`).
+GitHub가 주는 patch는 바뀐 줄 앞뒤 세 줄만 보여 줍니다. `"material_thickness": 4`가 빠졌다는 건 보여도,
+그게 어느 객체 안인지는 hunk 밖에 있을 때가 많습니다. 그래서 patch를 해석하지 않고,
+**머지 커밋과 그 첫 부모에서 파일 전체를 받아 객체 단위로 비교**했습니다(`snapshots.py`, `diff.py`).
 
 ## 규칙
 - 객체 키 `(type, id)`. id가 없으면 `abstract`, 레시피는 `result`+`id_suffix`.
-- PR이 건드린 파일을 한 묶음으로 보고 키로 맞춘다. 객체가 파일을 옮겨 가도 변경이 아니다.
-- 맵 생성(mapgen·팔레트·오버맵)과 대사·스니펫은 뺀다.
-- 이름·설명·색·기호는 `cosmetic`으로 표시하고 채점 기본 집합에서 뺀다.
-- `copy-from`: 부모 값이 바뀌었는데 자식이 그 속성을 직접 정하지 않으면 자식도 바뀐 셈이다.
-  0.I 스냅샷의 상속 관계로 찾아 `inherited_from`으로 따로 둔다(근사치. 채점에는 넣지 않고 3장 시간 그래프에서 쓴다).
+- PR이 건드린 파일을 한 묶음으로 보고 키로 맞춥니다. 객체가 파일을 옮겨 가도 변경이 아닙니다.
+- 맵 생성(mapgen·팔레트·오버맵)과 대사·스니펫은 뺍니다.
+- 이름·설명·색·기호는 `cosmetic`으로 표시하고 채점 기본 집합에서 뺍니다.
+- `copy-from`: 부모 값이 바뀌었는데 자식이 그 속성을 직접 정하지 않으면 자식도 바뀐 셈입니다.
+  0.I 스냅샷의 상속 관계로 찾아 `inherited_from`으로 따로 둡니다(근사치. 채점에는 넣지 않고 3장 시간 그래프에서 씁니다).
 
 ## 결과 (2026-11-27 측정)
 | 항목 | 값 |
@@ -27,7 +27,7 @@ GitHub가 주는 patch는 바뀐 줄 앞뒤 세 줄만 보여 준다. `"material
 | copy-from으로 따라 바뀐 행(근사) | 4,176 |
 | PR당 변경 수 | 중앙값 5, 90분위 40, 최대 551 |
 
-PR #71100(산성 키틴 방어구)에서 patch와 맞춰 봤다. 팔 보호대의 `proportional`, `material_thickness` 삭제,
-소 갑옷 `material_thickness` 5→7이 그대로 나온다.
+PR #71100(산성 키틴 방어구)에서 patch와 맞춰 봤습니다. 팔 보호대의 `proportional`, `material_thickness` 삭제,
+소 갑옷 `material_thickness` 5→7이 그대로 나옵니다.
 
-정답 파일(`runs/gold_changes.jsonl`)은 게임 데이터 값을 담고 있어 커밋하지 않는다. `balancegraph fetch && balancegraph gold`로 다시 만든다.
+정답 파일(`runs/gold_changes.jsonl`)은 게임 데이터 값을 담고 있어 커밋하지 않습니다. `balancegraph fetch && balancegraph gold`로 다시 만듭니다.
