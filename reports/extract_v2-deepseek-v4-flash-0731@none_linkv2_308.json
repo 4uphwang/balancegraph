@@ -1,0 +1,40 @@
+{
+ "run": "v2-deepseek-v4-flash-0731@none",
+ "linker": "v2",
+ "model": [
+  "openrouter:deepseek/deepseek-v4-flash-0731@none"
+ ],
+ "prs": 308,
+ "errors": 8,
+ "cost_usd": 0.0845,
+ "prompt_tokens": 405840,
+ "output_tokens": 174870,
+ "scores": {
+  "prs": 308,
+  "gold_changes": 5964,
+  "gold_entities": 3470,
+  "extracted_rows": 1221,
+  "entity": {
+   "precision": 0.475,
+   "recall": 0.118,
+   "f1": 0.189,
+   "macro_f1": 0.392
+  },
+  "entity_attr": {
+   "precision": 0.283,
+   "recall": 0.072,
+   "f1": 0.115,
+   "macro_f1": 0.254
+  },
+  "value_acc": {
+   "n": 126,
+   "acc": 0.587
+  },
+  "direction_acc": {
+   "n": 206,
+   "acc": 0.806
+  }
+ },
+ "rationales": 608,
+ "objections": 383
+}
