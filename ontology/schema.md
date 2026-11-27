@@ -1,4 +1,4 @@
-# 온톨로지 초안 (v0, 2026-11-27)
+# 온톨로지 (v0 초안 → v1, 2026-11-27)
 
 질문 하나를 기준으로 잡았다. "이 값은 언제, 왜 지금 값이 됐고, 그 변화가 무엇에 영향을 줬나?"
 게임 데이터(JSON)는 **무엇이 있는가**를, PR 토론은 **왜 바뀌었나**를 준다. 둘을 시간 축으로 잇는다.
@@ -27,7 +27,18 @@
 | `(Entity)-[:COPY_FROM]->(Entity)` | JSON 상속(`copy-from`). 부모 값이 바뀌면 자식도 바뀐다 |
 | `(Entity)-[:MADE_OF]->(Entity:material)` | 재료 |
 | `(Entity:recipe)-[:RESULT]->(Entity)`, `-[:USES]->` | 레시피의 결과와 재료·도구 |
-| `(Entity:monster)-[:DROPS]->(Entity)` | 몬스터가 떨어뜨리는 아이템(아이템 그룹 펼침) |
+| `(Entity:monster)-[:DROPS]->(Entity)` | 몬스터가 떨어뜨리는 아이템 그룹·아이템 |
+| `(Entity:item_group)-[:CONTAINS]->(Entity)` | 아이템 그룹 안의 아이템·하위 그룹 |
+| `(Change)-[:INHERITED_FROM]->(Entity)` | copy-from 부모의 변경을 따라 바뀐 경우 그 부모 |
+| `(Entity)-[:EXISTS_IN]->(Version)`, `(Version)-[:NEXT]->(Version)` | 엔티티가 있는 버전, 버전 순서 |
+| `(ChangeSet)-[:MENTIONS {attributes}]->(Entity)` | 토론에서 뽑은 변경 표현을 id로 이은 것(LLM, 검수 전) |
+
+구조 관계(COPY_FROM, MADE_OF, RESULT, USES, DROPS, CONTAINS)에는 `versions`(그 관계가 있는 버전 목록)를 둔다. USES에는 `role`(component, tool, requirement).
+
+## v1 (2026-11-27, Neo4j 적재 때 바꾼 것)
+- 엔티티 키 `uid = "<type>:<id>"`. 0.I에서 아이템 종류가 ITEM 하나로 합쳐져 아이템은 `ITEM`으로 묶고 원래 종류는 `raw_type_0H`/`raw_type_0I`.
+- 두 스냅샷 어디에도 없는 엔티티(그 사이에 생겼다 사라짐)는 `ghost=true`.
+- Rationale·Objection에 `source`(모델, 추출 판)와 `reviewed`(사람 검수 여부).
 
 ## 시간
 

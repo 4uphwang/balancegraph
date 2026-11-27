@@ -2,9 +2,9 @@ from balancegraph.diff import Change, inherited, leaf_diff, obj_key, objects
 
 
 def test_obj_key_variants():
-    assert obj_key({"type": "GUN", "id": "glock"}) == ("GUN", "glock")
+    assert obj_key({"type": "GUN", "id": "glock"}) == ("ITEM", "glock")  # 아이템 종류는 ITEM으로 묶는다
     assert obj_key({"type": "recipe", "result": "rope", "id_suffix": "short"}) == ("recipe", "rope_short")
-    assert obj_key({"type": "ARMOR", "abstract": "base_vest"}) == ("ARMOR", "base_vest")
+    assert obj_key({"type": "ARMOR", "abstract": "base_vest"}) == ("ITEM", "base_vest")
     assert obj_key({"type": "mapgen", "om_terrain": "house"}) is None
 
 
@@ -26,7 +26,7 @@ def test_attr_strips_indices():
 
 def test_objects_dedups_keys():
     out = objects([{"type": "GUN", "id": "a"}, {"type": "GUN", "id": "a"}], "f.json")
-    assert set(out) == {("GUN", "a"), ("GUN", "a#2")}
+    assert set(out) == {("ITEM", "a"), ("ITEM", "a#2")}
 
 
 def test_inherited_stops_at_override():

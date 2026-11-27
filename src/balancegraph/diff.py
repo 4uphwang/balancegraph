@@ -3,7 +3,7 @@
 한 줄이 하나의 Change다: (PR, 엔티티 종류, 엔티티 id, 속성 경로, 이전 값, 새 값).
 
 규칙
-- 객체 키는 (type, id). id가 없으면 abstract, 레시피는 result(+id_suffix), 그 밖엔 name을 쓴다.
+- 객체 키는 (type, id). 아이템 종류는 ITEM 하나로 묶는다(0.I에서 합쳐짐). id가 없으면 abstract, 레시피는 result(+id_suffix), 그 밖엔 name을 쓴다.
   PR이 건드린 파일 전부를 한 묶음으로 보고 키로 맞추므로, 객체가 파일 사이를 옮겨도 변경으로 치지 않는다.
 - 맵 생성(mapgen, 팔레트, 오버맵)과 대사·스니펫은 뺀다. 밸런스 질문과 거리가 멀다(ontology/schema.md).
 - 이름·설명·색·기호처럼 수치가 아닌 속성은 cosmetic으로 표시해 두고 채점의 기본 집합에서 뺀다.
@@ -29,6 +29,7 @@ COSMETIC = {
     "name", "description", "color", "symbol", "looks_like", "ascii_picture", "snippet_category",
     "bash_message", "sound", "sound_fail", "message", "msg", "info", "//", "//1", "//2", "//3", "//4",
     "variants", "looks_like", "sprite", "revert_msg", "death_drops_message", "use_message",
+    "type", "subtypes",  # 아이템 종류 이전(ARMOR → ITEM)은 밸런스 변경이 아니다
 }
 STRUCTURAL = {"proportional", "relative", "extend", "delete"}  # copy-from 자식의 덮어쓰기 연산자
 
@@ -53,8 +54,17 @@ class Change:
         return parts[-1] if parts else ""
 
 
+# 0.I에서 아이템 종류(GENERIC, ARMOR, GUN …)가 ITEM 하나로 합쳐졌다. 버전과 PR을 건너 같은 아이템으로 보려고 키에서는 ITEM으로 묶는다
+ITEM_TYPES = {"ITEM", "GENERIC", "ARMOR", "TOOL", "GUN", "AMMO", "COMESTIBLE", "BOOK", "MAGAZINE", "GUNMOD",
+              "TOOLMOD", "TOOL_ARMOR", "PET_ARMOR", "BIONIC_ITEM", "ENGINE", "WHEEL", "BATTERY"}
+
+
+def family(t: str) -> str:
+    return "ITEM" if t in ITEM_TYPES else t
+
+
 def obj_key(o: dict) -> tuple[str, str] | None:
-    t = o.get("type", "")
+    t = family(o.get("type", ""))
     if t in SKIP_TYPES:
         return None
     if "id" in o:

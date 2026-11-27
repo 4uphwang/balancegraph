@@ -115,6 +115,7 @@ def entities() -> tuple[list[dict], list[dict], dict[str, list[dict]]]:
                         e["names"].append(n)
                 e["versions"].append(ver)
                 e["files"][ver] = f
+                e.setdefault("raw_types", {})[ver] = o.get("type")  # 0.H의 ARMOR·GUN 같은 원래 종류
                 if "copy-from" in o:
                     e["copy_from"][ver] = o["copy-from"]
                     inherits.append({"version": ver, "child": eid, "child_type": t, "parent": o["copy-from"]})
@@ -157,6 +158,8 @@ def changes(inherits: list[dict], snaps: dict[str, list[dict]]) -> list[dict]:
             d["old_std"], d["new_std"] = (po[0] if po else None), (pn[0] if pn else None)
             d["dim"] = (pn or po or (None, None))[1]
             d["direction"] = direction(c.old, c.new, c.path, c.op)
+            d["format_only"] = bool(po and pn and po == pn and c.old != c.new)  # "65000 ml" → "65 L"
+            d["cosmetic"] = d["cosmetic"] or d["format_only"]
             d["merged_at"] = pr["merged_at"]
             rows.append(d)
     return rows
@@ -175,6 +178,7 @@ def build() -> dict:
         "changes": _write("changes.jsonl", ch),
         "changes_direct_noncosmetic": sum(not c["cosmetic"] and not c["inherited_from"] for c in ch),
         "changes_with_std_value": sum(c["new_std"] is not None for c in ch),
+        "changes_format_only": sum(c["format_only"] for c in ch),
     }
     for ver, rows in snaps.items():
         stats[f"snapshot_{ver}"] = _write(f"snapshots/{ver}.jsonl", rows)
