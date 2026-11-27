@@ -79,7 +79,8 @@ def build_page() -> Path:
         items.append({"pr": p, "stratum": it["stratum"], "digest": _digest(rec),
                       "title": prs[p]["title"], "text": prepare.discussion(prs[p], cm[p], limit=10**9),
                       "rationales": ex["rationales"], "objections": ex["objections"],
-                      "pre": (pre.get(str(p)) or {}).get("judgement")})
+                      "pre": (pre.get(str(p)) or {}).get("judgement"),
+                      "ko": json.loads((OUT / "ko" / f"{p}.json").read_text()) if (OUT / "ko" / f"{p}.json").exists() else None})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "selection.json").write_text(json.dumps(sel, indent=1))
     page = OUT / "review.html"
@@ -168,7 +169,7 @@ textarea{width:100%;height:120px;font:12px ui-monospace,monospace}
 h2{font-size:16px;margin:0 0 6px}h3{font-size:14px;margin:12px 0 4px;color:var(--mut)}
 </style></head><body>
 <header><button id="prev">← 이전</button><span id="pos"></span><button id="next">다음 →</button>
-<label class="mut"><input type="checkbox" id="done"> 이 PR 검수 끝</label><span class="mut" id="prog"></span>
+<button id="lang"></button><label class="mut"><input type="checkbox" id="done"> 이 PR 검수 끝</label><span class="mut" id="prog"></span>
 <button id="export" style="margin-left:auto">JSON 내보내기</button></header>
 <main><section class="card"><h2 id="title"></h2><div class="mut" id="meta"></div><pre id="text"></pre></section>
 <section class="card" id="panel"></section></main>
@@ -176,7 +177,9 @@ h2{font-size:16px;margin:0 0 6px}h3{font-size:14px;margin:12px 0 4px;color:var(-
 <script>
 const D=__DATA__, KEY="bg-review-"+D.run;
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-let i=0;
+let i=0, ko=true;try{ko=localStorage.getItem(KEY+"-lang")!=="en"}catch(e){}
+lang.onclick=()=>{ko=!ko;try{localStorage.setItem(KEY+"-lang",ko?"ko":"en")}catch(e){};draw()};
+const orig=s=>el("div",{class:"mut",style:"font-size:12px"},s);
 const lab=it=>st[it.pr]||(st[it.pr]={pr:it.pr,digest:it.digest,rationales:it.rationales.map(()=>({verdict:null,kind:null})),
   objections:it.objections.map(()=>({verdict:null,outcome:null})),missed_kinds:[],missed_objections:0,done:false});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -186,7 +189,9 @@ function draw(){
   const it=D.items[i],L=lab(it);
   pos.textContent=`${i+1} / ${D.items.length}  PR #${it.pr}`;
   prog.textContent=`끝낸 것 ${D.items.filter(x=>st[x.pr]&&st[x.pr].done).length}개`;
-  title.textContent=it.title;meta.textContent=`층: 댓글 ${it.stratum}개`;text.textContent=it.text;done.checked=L.done;
+  const K=ko&&it.ko;lang.textContent=ko?"원문 보기":"한국어 보기";
+  title.textContent=it.title;meta.textContent=`층: 댓글 ${it.stratum}개`+(K?"  ·  번역(Haiku) 표시 중, 판정은 원문 기준":"");
+  text.textContent=K?it.ko.text:it.text;done.checked=L.done;
   panel.replaceChildren();
   panel.append(el("h2",{},"추출된 이유"));
   if(!it.rationales.length)panel.append(el("div",{class:"mut"},"없음"));
@@ -199,7 +204,7 @@ function draw(){
     it.objections.filter((o,k)=>{const x=po(k);return x&&(!x.supported||x.outcome!==o.outcome)}).length;
     meta.textContent+=`  ·  ${D.pre_model}와 의견 다른 항목 ${nd}개`}
   it.rationales.forEach((r,k)=>{const j=L.rationales[k];
-    panel.append(el("div",{class:"item"},el("span",{class:"k"},r.kind)," ",r.summary,
+    panel.append(el("div",{class:"item"},el("span",{class:"k"},r.kind)," ",K?it.ko.rationales[k]:r.summary,K?orig(r.summary):"",
       el("div",{class:"mut"},"가리키는 것: "+(r.about.join(", ")||"-")),preR(r,k),
       el("div",{class:"row"},btn("근거 있음",j.verdict==="supported",()=>{j.verdict="supported"},"v-sup"),
         btn("글에 근거 없음",j.verdict==="unsupported",()=>{j.verdict="unsupported";j.kind=null},"v-uns"),
@@ -211,7 +216,7 @@ function draw(){
   panel.append(el("h2",{style:"margin-top:16px"},"추출된 반대·요청"));
   if(!it.objections.length)panel.append(el("div",{class:"mut"},"없음"));
   it.objections.forEach((o,k)=>{const j=L.objections[k];
-    panel.append(el("div",{class:"item"},el("span",{class:"k"},o.outcome)," ",o.summary,preO(o,k),
+    panel.append(el("div",{class:"item"},el("span",{class:"k"},o.outcome)," ",K?it.ko.objections[k]:o.summary,K?orig(o.summary):"",preO(o,k),
       el("div",{class:"row"},btn("근거 있음",j.verdict==="supported",()=>{j.verdict="supported"},"v-sup"),
         btn("글에 근거 없음",j.verdict==="unsupported",()=>{j.verdict="unsupported";j.outcome=null},"v-uns"),
         el("span",{class:"mut"},"결과 고치기"),...D.outcomes.map(x=>btn(x,j.outcome===x,()=>{j.outcome=j.outcome===x?null:x;j.verdict="supported"})))))});
@@ -334,3 +339,69 @@ def agreement() -> dict:
             "objections": {"n": on, "judged_unsupported": ouns, "outcome_agree": osame,
                            "outcome_agree_rate": round(osame / (on - ouns), 3)},
             "kind_disagreements": dict(conf.most_common())}
+
+
+# ---- 검수용 한국어 번역(읽기 돕는 용도. 판정은 원문 기준) ----
+
+TR_SYSTEM = """Translate a game pull-request discussion and a list of short summaries into natural Korean.
+Keep item names, ids, numbers, units, code, flags and markdown symbols exactly as written (do not translate item
+names; you may add a short Korean gloss in parentheses the first time, e.g. "ripped jeans(찢어진 청바지)").
+Return JSON: text = the full discussion in Korean, rationales/objections = the summaries in Korean, same order and count."""
+KO_DIR = OUT / "ko"
+
+
+def translate(model: str = "openrouter:anthropic/claude-haiku-5.5", budget_usd: float = 0.08, workers: int = 6) -> dict:
+    from concurrent.futures import ThreadPoolExecutor
+
+    from pydantic import BaseModel
+
+    from . import llm
+    from .extract import strict_schema
+
+    class Tr(BaseModel):
+        text: str
+        rationales: list[str]
+        objections: list[str]
+
+    schema = strict_schema(Tr)
+    sel = json.loads((OUT / "selection.json").read_text())
+    prs, cm = _data()
+    KO_DIR.mkdir(parents=True, exist_ok=True)
+    spent = sum(json.loads(f.read_text()).get("cost", 0) for f in KO_DIR.glob("*.json"))
+
+    def one(p: int) -> dict:
+        nonlocal spent
+        f = KO_DIR / f"{p}.json"
+        if f.exists():
+            return json.loads(f.read_text())
+        if spent >= budget_usd:
+            return {"pr": p, "error": "비용 상한"}
+        ex = json.loads((RUN / f"{p}.json").read_text())["extraction"]
+        user = json.dumps({"discussion": prepare.discussion(prs[p], cm[p], limit=10**9),
+                           "rationales": [r["summary"] for r in ex["rationales"]],
+                           "objections": [o["summary"] for o in ex["objections"]]}, ensure_ascii=False)
+        row: dict = {"pr": p, "cost": 0.0}
+        try:
+            for _ in range(2):
+                rep = llm.chat(model, TR_SYSTEM, user, schema=schema, max_tokens=12000)
+                row["cost"] += rep.cost
+                spent += rep.cost
+                try:
+                    t = Tr.model_validate(llm.parse_json(rep.text))
+                except Exception:
+                    continue
+                if len(t.rationales) == len(ex["rationales"]) and len(t.objections) == len(ex["objections"]):
+                    row.update(t.model_dump())
+                    break
+            else:
+                row["error"] = "번역 형식 불일치"
+        except Exception as e:
+            row["error"] = f"{type(e).__name__}: {e}"[:300]
+        if "error" not in row:
+            f.write_text(json.dumps(row, ensure_ascii=False))
+        return row
+
+    with ThreadPoolExecutor(workers) as ex_:
+        rows = list(ex_.map(one, [it["pr"] for it in sel["items"]]))
+    return {"done": sum("error" not in r for r in rows), "errors": [(r["pr"], r["error"]) for r in rows if "error" in r],
+            "cost_usd": round(sum(r.get("cost", 0) for r in rows), 4)}
