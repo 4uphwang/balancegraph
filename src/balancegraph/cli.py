@@ -14,6 +14,9 @@ def main() -> None:
     sub.add_parser("prepare", help="raw/를 표준 표(PR, 댓글, 엔티티, 상속, 스냅샷, 정답 변경)로 가공해 runs/processed/에 둔다")
     g = sub.add_parser("graph", help="가공 표와 추출 결과를 Neo4j에 싣는다(docker compose up -d 먼저)")
     g.add_argument("--extract-run", default="runs/extract/v2-claude-haiku-5.5")
+    r = sub.add_parser("rag", help="0장 기준선: PR 글 벡터 색인(로컬 bge-m3)과 검색 채점")
+    r.add_argument("action", choices=["build", "questions", "eval"])
+    r.add_argument("--split", choices=["dev", "test"], default="dev")
     e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
     e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
     e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
@@ -41,6 +44,20 @@ def main() -> None:
         from .graph import load
 
         print(json.dumps(load(Path(args.extract_run)), ensure_ascii=False, indent=1))
+    elif args.cmd == "rag":
+        from . import rag, retrieval_eval
+
+        if args.action == "build":
+            print(json.dumps(rag.build(), ensure_ascii=False))
+        elif args.action == "questions":
+            print(f"{len(retrieval_eval.make())}문항 → {retrieval_eval.EVAL}")
+        else:
+            res = retrieval_eval.run(rag.Index(), _split(args.split))
+            rows = res.pop("rows")
+            Path(f"reports/retrieval_v0-bge-m3_{args.split}.json").write_text(
+                json.dumps({**res, "index": "bge-m3", "split": args.split}, ensure_ascii=False, indent=1))
+            Path(f"runs/retrieval_rows_{args.split}.jsonl").write_text("\n".join(json.dumps(x) for x in rows))
+            print(json.dumps(res, ensure_ascii=False, indent=1))
     elif args.cmd == "extract":
         from .extract import run
 
