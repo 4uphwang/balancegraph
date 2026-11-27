@@ -35,6 +35,8 @@
 | Balance 라벨 PR만 모으면 값 이력이 완전한가 | 아니다. master 전체 git 이력과 맞추면 실제 값 변경의 74%만 담는다. 정답 변경은 이력과 99.3% 맞는다. | [3장](docs/chapters/03-time.md) |
 | 벡터 검색만 vs 그래프+벡터 | 새로 만든 187문항에서 벡터만 0.08, 그래프+벡터(graph3) **0.952** | [4장](docs/chapters/04-qa.md) |
 
+<img src="docs/img/release-timeline.png" alt="master와 0.H·0.I 브랜치 시간축. 0.I가 갈라지기 전 머지된 178건은 대부분 0.I에 실렸고, 갈라진 뒤 머지된 170건은 바꾼 값의 3.2%만 0.I에 있다" width="100%">
+
 질문 꼴별(4장 v2, Haiku 5.5가 답하고 코드가 채점):
 
 | 꼴 | n | 벡터만 | graph2 | graph3 |
@@ -156,14 +158,7 @@ graph LR
 
 ## 그래프+벡터 답하기 (graph3)
 
-```
-질문 ─┬─ 엔티티 잇기(이름·id 색인, 가장 긴 것부터) ─→ uid 후보
-      ├─ 값 이력 표(이은 엔티티의 경로별 값·유효 기간, 질문에 나온 경로부터)
-      ├─ Haiku가 읽기 전용 Cypher 작성(실패하면 오류를 보여 주고 한 번 고쳐 씀)
-      │     답 하나에 한 행, 집합 질문이면 answer_uid 열
-      ├─ 벡터 검색 PR 글 조각 5개
-      └─ Haiku가 JSON으로 답 → 집합 답은 answer_uid 열로 코드가 정함
-```
+<img src="docs/img/graph3-flow.png" alt="graph3 흐름: 질문에서 엔티티 잇기, 값 이력 표, Text2Cypher, 벡터 검색 네 갈래로 맥락을 모아 Haiku가 답한다. 집합 답은 모델을 거치지 않고 쿼리 결과의 answer_uid 열로 코드가 정한다" width="100%">
 
 쓰기 구문은 막고 READ 세션으로 돌린다. 관련 연구(Text2Cypher, CypherBench, CHESS, StructGPT, Zep/Graphiti 등)와의 비교는 [분석 문서](docs/notes/accuracy-plan.md)에 있다.
 

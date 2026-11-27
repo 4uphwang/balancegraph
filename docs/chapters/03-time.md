@@ -12,6 +12,9 @@ LLM을 쓰지 않았다(API 비용 $0). GitHub API(무료)로 릴리스 소속�
 명령: `balancegraph timeline check | release | gaps | questions | graph-check`.
 
 ## 찾은 것 1: master 머지 ≠ 릴리스 포함
+
+<img src="../img/release-timeline.png" alt="master와 0.I 브랜치 시간축, PR 348건의 실제 릴리스 소속" width="100%">
+
 처음에는 0.H·0.I 릴리스 태그를 사슬의 시작·끝으로 썼다. 끝(0.I)이 속성 46.7%, 엔티티 45.1%만 맞았다.
 원인은 CDDA가 안정판을 master에서 갈라 따로 다듬는다는 것이었다(GitHub compare API로 확인).
 
