@@ -1,0 +1,20 @@
+{
+ "n": 20,
+ "agreement_with_human": {
+  "sonnet": {
+   "all": "5/20",
+   "random": "3/10",
+   "disagree": "2/10"
+  },
+  "gpt-oss": {
+   "all": "5/20",
+   "random": "3/10",
+   "disagree": "2/10"
+  },
+  "haiku_extraction": {
+   "all": "7/20",
+   "random": "4/10",
+   "disagree": "3/10"
+  }
+ }
+}

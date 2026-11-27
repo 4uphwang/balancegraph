@@ -1,0 +1,149 @@
+{
+ "judges": {
+  "sonnet": "runs/review/prelabel_claude-sonnet-5.5.json",
+  "gpt-oss": "runs/review/prelabel_gpt-oss-120b@low.json"
+ },
+ "extractor": "v2-claude-haiku-5.5",
+ "items": [
+  {
+   "pr": 73396,
+   "kind": "rationales",
+   "idx": 3,
+   "why": "random",
+   "label": "consistency"
+  },
+  {
+   "pr": 84201,
+   "kind": "objections",
+   "idx": 2,
+   "why": "disagree",
+   "label": "accepted"
+  },
+  {
+   "pr": 74401,
+   "kind": "rationales",
+   "idx": 3,
+   "why": "disagree",
+   "label": "too_weak"
+  },
+  {
+   "pr": 82411,
+   "kind": "rationales",
+   "idx": 0,
+   "why": "disagree",
+   "label": "bug_fix"
+  },
+  {
+   "pr": 87152,
+   "kind": "rationales",
+   "idx": 0,
+   "why": "random",
+   "label": "realism"
+  },
+  {
+   "pr": 74296,
+   "kind": "objections",
+   "idx": 0,
+   "why": "random",
+   "label": "rejected"
+  },
+  {
+   "pr": 76442,
+   "kind": "rationales",
+   "idx": 1,
+   "why": "disagree",
+   "label": "realism"
+  },
+  {
+   "pr": 86580,
+   "kind": "objections",
+   "idx": 4,
+   "why": "random",
+   "label": "unclear"
+  },
+  {
+   "pr": 82649,
+   "kind": "objections",
+   "idx": 1,
+   "why": "random",
+   "label": "unclear"
+  },
+  {
+   "pr": 78877,
+   "kind": "rationales",
+   "idx": 0,
+   "why": "random",
+   "label": "bug_fix"
+  },
+  {
+   "pr": 80955,
+   "kind": "rationales",
+   "idx": 2,
+   "why": "disagree",
+   "label": "consistency"
+  },
+  {
+   "pr": 73937,
+   "kind": "rationales",
+   "idx": 0,
+   "why": "disagree",
+   "label": "bug_fix"
+  },
+  {
+   "pr": 87152,
+   "kind": "rationales",
+   "idx": 1,
+   "why": "random",
+   "label": "bug_fix"
+  },
+  {
+   "pr": 86581,
+   "kind": "objections",
+   "idx": 1,
+   "why": "disagree",
+   "label": "accepted"
+  },
+  {
+   "pr": 72815,
+   "kind": "rationales",
+   "idx": 0,
+   "why": "disagree",
+   "label": "realism"
+  },
+  {
+   "pr": 73937,
+   "kind": "rationales",
+   "idx": 1,
+   "why": "random",
+   "label": "realism"
+  },
+  {
+   "pr": 77936,
+   "kind": "rationales",
+   "idx": 0,
+   "why": "random",
+   "label": "bug_fix"
+  },
+  {
+   "pr": 82649,
+   "kind": "rationales",
+   "idx": 1,
+   "why": "disagree",
+   "label": "bug_fix"
+  },
+  {
+   "pr": 86603,
+   "kind": "rationales",
+   "idx": 2,
+   "why": "random",
+   "label": "realism"
+  },
+  {
+   "pr": 86603,
+   "kind": "rationales",
+   "idx": 1,
+   "why": "disagree",
+   "label": "consistency"
+  }
+ ]
+}
