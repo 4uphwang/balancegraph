@@ -456,7 +456,7 @@ def build_check_page() -> Path:
         ko_f = OUT / "ko" / f"{x['pr']}.json"
         ko = json.loads(ko_f.read_text()) if ko_f.exists() else None
         item = ex[x["kind"]][x["idx"]]
-        items.append({**x, "title": prs[x["pr"]]["title"],
+        items.append({**x, "title": prs[x["pr"]]["title"], "merged_at": prs[x["pr"]]["merged_at"][:10],
                       "text": prepare.discussion(prs[x["pr"]], cm[x["pr"]], limit=10**9),
                       "text_ko": ko["text"] if ko else None,
                       "summary": item["summary"], "summary_ko": ko[x["kind"]][x["idx"]] if ko else None})
@@ -534,7 +534,7 @@ textarea{width:100%;height:100px;font:12px ui-monospace,monospace}
 </style></head><body>
 <header><button id="prev">← 이전</button><b id="pos"></b><button id="next">다음 →</button><button id="lang"></button>
 <span class="mut" id="prog"></span><button id="export" style="margin-left:auto">JSON 내보내기</button></header>
-<main><section class="card"><div class="mut">PR #<span id="prn"></span></div><h3 id="title" style="margin:4px 0 10px"></h3><pre id="text"></pre></section>
+<main><section class="card"><div class="mut">PR #<span id="prn"></span> · <span id="mst"></span></div><h3 id="title" style="margin:4px 0 10px"></h3><pre id="text"></pre></section>
 <section class="card" id="panel"></section></main>
 <div style="padding:0 16px 16px;max-width:1400px;margin:auto"><textarea id="out" hidden></textarea></div>
 <script>
@@ -548,7 +548,7 @@ const OD={accepted:"받아들여 고침",rejected:"받아들이지 않음",uncle
 function draw(){
   const x=D.items[i], K=ko&&x.text_ko;
   pos.textContent=`${i+1} / ${D.items.length}`;prog.textContent=`고른 것 ${D.items.filter(y=>st[id(y)]).length}개`;
-  lang.textContent=ko?"원문 보기":"한국어 보기";prn.textContent=x.pr;title.textContent=x.title;text.textContent=K?x.text_ko:x.text;
+  lang.textContent=ko?"원문 보기":"한국어 보기";prn.textContent=x.pr;mst.textContent=`머지됨(${x.merged_at}). 아래 글은 머지 전 토론`;title.textContent=x.title;text.textContent=K?x.text_ko:x.text;
   const isR=x.kind==="rationales", cur=st[id(x)];
   panel.replaceChildren(
     el("div",{class:"mut"},isR?"모델이 뽑은 '바꾼 이유'":"모델이 뽑은 '반대·요청'"),
