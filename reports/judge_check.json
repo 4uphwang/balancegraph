@@ -2,9 +2,9 @@
  "n": 20,
  "agreement_with_human": {
   "sonnet": {
-   "all": "5/20",
+   "all": "6/20",
    "random": "3/10",
-   "disagree": "2/10"
+   "disagree": "3/10"
   },
   "gpt-oss": {
    "all": "5/20",
@@ -12,14 +12,14 @@
    "disagree": "2/10"
   },
   "sonnet-v2": {
-   "all": "7/20",
+   "all": "8/20",
    "random": "4/10",
-   "disagree": "3/10"
+   "disagree": "4/10"
   },
   "haiku_extraction": {
-   "all": "7/20",
+   "all": "8/20",
    "random": "4/10",
-   "disagree": "3/10"
+   "disagree": "4/10"
   }
  }
 }
