@@ -1,0 +1,63 @@
+"""채점 결과를 reports/에 남긴다. 원문 인용은 넣지 않고 숫자와 조건만 적는다."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from .diff import load_gold
+from .extract import discussion
+from .fetch import RAW
+from .link import mentioned
+from .score import aggregate, load_extractions, score_pr
+
+
+def gold_by_pr(inherited: bool = False) -> dict[int, list[dict]]:
+    out: dict[int, list[dict]] = defaultdict(list)
+    for g in load_gold():
+        if g["cosmetic"] or (g["inherited_from"] and not inherited):
+            continue
+        out[g["pr"]].append(g)
+    return out
+
+
+def ceiling(prs: list[int], gold: dict[int, list[dict]]) -> dict:
+    """정답 엔티티 가운데 토론 글에 id나 이름이 그대로 나오는 비율. 텍스트만 보는 추출의 재현율 상한을 가늠한다."""
+    n = hit = 0
+    for p in prs:
+        text = discussion(json.loads((RAW / "prs" / f"{p}.json").read_text()))
+        ents = {g["entity"] for g in gold.get(p, [])}
+        n += len(ents)
+        hit += sum(mentioned(text, e) for e in ents)
+    return {"gold_entities": n, "mentioned": hit, "ratio": round(hit / n, 3) if n else None}
+
+
+def score_run(run_dir: Path, prs: list[int]) -> dict:
+    gold = gold_by_pr()
+    ex = load_extractions(run_dir)
+    rows, per_pr, errors, cost, ptok, otok = [], [], 0, 0.0, 0, 0
+    for p in prs:
+        rec = ex.get(p, {})
+        errors += "error" in rec or not rec
+        cost += rec.get("cost", 0)
+        ptok += rec.get("prompt_tokens", 0)
+        otok += rec.get("output_tokens", 0)
+        items = (rec.get("extraction") or {}).get("changes", [])
+        r = score_pr(gold.get(p, []), items)
+        rows.append(r)
+        per_pr.append({"pr": p, **r})
+    models = {r.get("model") for r in ex.values()} - {None}
+    res = {
+        "run": run_dir.name, "model": sorted(models), "prs": len(prs), "errors": errors,
+        "cost_usd": round(cost, 4), "prompt_tokens": ptok, "output_tokens": otok,
+        "scores": aggregate(rows),
+        "rationales": sum(len((ex.get(p, {}).get("extraction") or {}).get("rationales", [])) for p in prs),
+        "objections": sum(len((ex.get(p, {}).get("extraction") or {}).get("objections", [])) for p in prs),
+    }
+    out = Path("reports")
+    out.mkdir(exist_ok=True)
+    (out / f"extract_{run_dir.name}_{len(prs)}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    Path("runs").joinpath(f"per_pr_{run_dir.name}_{len(prs)}.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in per_pr))
+    return res

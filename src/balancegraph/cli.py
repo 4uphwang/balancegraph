@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 
 
 def main() -> None:
@@ -8,16 +10,48 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch", help="PR 토론과 버전별 게임 JSON을 raw/에 받는다")
     f.add_argument("--limit", type=int, default=None)
-    f.add_argument("--only", choices=["prs", "versions"], default=None)
+    f.add_argument("--only", choices=["prs", "versions", "files"], default=None)
+    sub.add_parser("gold", help="PR diff에서 정답 변경 목록을 runs/gold_changes.jsonl로 만든다")
+    e = sub.add_parser("extract", help="토론만 보고 LLM으로 변경·이유·반대를 뽑는다")
+    e.add_argument("--model", default="openrouter:anthropic/claude-haiku-5.5")
+    e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
+    e.add_argument("--out", default=None)
+    s = sub.add_parser("score", help="추출 결과를 diff 정답과 맞춰 채점한다")
+    s.add_argument("run_dir")
+    s.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     args = p.parse_args()
 
     if args.cmd == "fetch":
-        from . import fetch
+        from . import fetch, snapshots
 
         if args.only in (None, "versions"):
             fetch.fetch_versions()
         if args.only in (None, "prs"):
             fetch.fetch_prs(args.limit)
+        if args.only in (None, "files"):
+            snapshots.fetch_all()
+    elif args.cmd == "gold":
+        from .diff import build
+
+        print(json.dumps(build(), ensure_ascii=False, indent=1))
+    elif args.cmd == "extract":
+        from .extract import run
+
+        prs = _split(args.split)
+        out = Path(args.out or f"runs/extract/{args.model.split('/')[-1]}")
+        recs = run(args.model, prs, out)
+        cost = sum(r.get("cost", 0) for r in recs)
+        errs = sum("error" in r for r in recs)
+        print(f"{len(recs)}건, 오류 {errs}, 비용 ${cost:.4f} → {out}")
+    elif args.cmd == "score":
+        from .report import score_run
+
+        print(json.dumps(score_run(Path(args.run_dir), _split(args.split)), ensure_ascii=False, indent=1))
+
+
+def _split(name: str) -> list[int]:
+    sp = json.loads(Path("eval/split.json").read_text())
+    return sp["dev"] + sp["test"] if name == "all" else sp[name]
 
 
 if __name__ == "__main__":
