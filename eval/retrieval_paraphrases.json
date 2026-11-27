@@ -1,0 +1,1982 @@
+{
+"model": "qwen3.5:9b",
+"note": "틀 질문을 바꿔 쓴 시험셋. 만든 뒤 고치지 않음",
+"questions": {
+"71100-1": {
+"en": "What's up with the switch to using cow chitin for that armor?",
+"ko": "왜 그 갑옷을 만들 때 소의 키틴 재료를 쓰게 된 거야?"
+},
+"71100-2": {
+"en": "What led to the change in how hard it is to fix biosilicified chitin?",
+"ko": "왜 바이오실리피파이드 키틴의 수선 난이도를 변경했나요?"
+},
+"71100-3": {
+"en": "What's up with the bio-silica-chitin armor stats?",
+"ko": "바이오실리카 키틴 갑옷의 속성이 왜 바뀌었지?"
+},
+"71302-1": {
+"en": "What's up with the Star Vampire flag?",
+"ko": "스타 뱀파이어의 깃발은 왜 바뀌었어?"
+},
+"71540-1": {
+"en": "What's up with the new weight for that PAP M77 mag?",
+"ko": "PAP M77 탄창의 무게가 왜 바뀌었지?"
+},
+"71540-2": {
+"en": "What caused the change to the Uzis 20-round mag's weight?",
+"ko": "UZI 20발 탄창의 무게가 왜 바뀌었나요?"
+},
+"71540-3": {
+"en": "What's up with why they made that long on one side for the M9 mag?",
+"ko": "M9 탄창의 긴 면을 왜 그렇게 만들었을까요?"
+},
+"71585-1": {
+"en": "What's up with that new explosive debris count for grenades?",
+"ko": "그레네이드의 폭발 파편 수치가 왜 바뀌었을까?"
+},
+"71644-1": {
+"en": "What's up with the changes to the Ice Axe item?",
+"ko": "얼음 도끼 아이템이 왜 변경되었나요?"
+},
+"71922-1": {
+"en": "What's up with those leather vambraces changing their stats?",
+"ko": "가죽 팔갑의 속성이 왜 바뀌었지?"
+},
+"71961-1": {
+"en": "When did the 'Dry with hot air' cooking method get introduced, and what's required to use it?",
+"ko": "'오븐 내 뜨거운 공기로 건조하기(Dry with hot air)'라는 요리 방법이 언제 추가되었나요? 사용하려면 좋은 온도 조절이 필요하다고 들었는데요."
+},
+"71961-2": {
+"en": "When did the 'Replace blown fuse' item get introduced?",
+"ko": "'Replace blown fuse' 아이템은 언제 추가되었나요?"
+},
+"71961-3": {
+"en": "When did they add wetness to CDDA?",
+"ko": "CDDA 에 습도 기능이 언제 추가되었나요?"
+},
+"72117-1": {
+"en": "What's up with the heavy-weighted permanent markers?",
+"ko": "영구 마커의 무게가 갑자기 무거워진 이유가 뭐야?"
+},
+"72229-1": {
+"en": "What version introduced the large prepared meal?",
+"ko": "대형 준비된 식사가 언제 추가되었나요?"
+},
+"72229-2": {
+"en": "When did they add that medium-prep canned food item?",
+"ko": "그 중간 준비 상태의 캔 음식 아이템이 언제 추가되었나요?"
+},
+"72229-3": {
+"en": "When did they add that small prepped food item?",
+"ko": "그 작은 미리 준비된 음식이 언제 추가되었나요?"
+},
+"72311-1": {
+"en": "What's up with the Reaper tractor stuff?",
+"ko": "Reaper 트랙터 아이템들은 왜 바뀐 거야?"
+},
+"72311-2": {
+"en": "What's up with Reaper's damage?",
+"ko": "Reaper 의 데미지가 왜 그렇게 변했어?"
+},
+"72311-3": {
+"en": "What's up with the planter tractor item changes?",
+"ko": "Planter Tractor 아이템 변경 이유가 뭐야?"
+},
+"72375-1": {
+"en": "What's up with the to-hit value on crutches now?",
+"ko": "지팡이의 피격 면적 (to-hit) 가 왜 바뀐 거야?"
+},
+"72375-2": {
+"en": "What's up with those makeshift crutch icons?",
+"ko": "그 임시拐杖 아이콘이 왜 바뀌었어?"
+},
+"72402-1": {
+"en": "What's up with those weird vitamin rate changes for Robust Genetics?",
+"ko": "Robust Genetics 의 비타민 비율이 왜 이상하게 변했지?"
+},
+"72402-2": {
+"en": "What's up with how mutagenic slurry breaks down now?",
+"ko": "Mutagenic Slurry 가 분해되는 방식이 왜 바뀌었지?"
+},
+"72402-3": {
+"en": "What made them adjust the instability decay speed?",
+"ko": "불안정성 감소 속도를 왜 바꿨을까요?"
+},
+"72488-1": {
+"en": "What's up with that weird change to how much food you get from an MRE?",
+"ko": "MRE 배낭의 식량량이 왜 이상하게 바뀌었지?"
+},
+"72488-2": {
+"en": "What's up with the new sugar weights?",
+"ko": "설탕의 무게가 왜 바뀌었어?"
+},
+"72535-1": {
+"en": "What's up with the new flag icons for Huge Boomers?",
+"ko": "Huge Boomer 의 깃발 아이콘이 왜 바뀐 거야?"
+},
+"72535-2": {
+"en": "What's up with how many zombies turn into those crazy exploding ones?",
+"ko": "왜 좀비들이 그 폭발하는 괴물(네크로보머)으로 변하는 비율이 바뀌었을까?"
+},
+"72535-3": {
+"en": "What's up with the bombardier Boomer flag changes?",
+"ko": "폭격수 보머의 깃발이 왜 바뀌었지?"
+},
+"72536-1": {
+"en": "What's up with how they tweaked the F-12 Fighting Knife technique?",
+"ko": "F-12 전투 칼 기술이 왜 바뀌었나요?"
+},
+"72536-2": {
+"en": "What's up with those weird USMC bayonet changes?",
+"ko": "USMC 베이전트 기술이 왜 그렇게 바뀌었어?"
+},
+"72536-3": {
+"en": "What's up with the stab damage on a Tanto?",
+"ko": "Tanto 의 찌르기 피해량이 왜 바뀌었나요?"
+},
+"72567-1": {
+"en": "What's up with that change to the Medium Steel Kukri?",
+"ko": "중강철 쿠리의 속성이 왜 바뀐 거야?"
+},
+"72637-1": {
+"en": "What's up with how arsonists set prices at shops?",
+"ko": "화염부대의 상점 가격 규칙은 왜 바뀐 거야?"
+},
+"72679-1": {
+"en": "What's up with the new material on those hub-01 kinetic greaves?",
+"ko": "hub-01 운동성 무릎갑옷의 재료를 왜 바꾼 거야?"
+},
+"72813-1": {
+"en": "What's up with the new pricing for that Kord 6P67?",
+"ko": "그 코드 6P67 가격 왜 이렇게 바뀐 거야?"
+},
+"72813-2": {
+"en": "What's up with that 'Find a gun' quest requirement needing you to have an item instead?",
+"ko": "'총 찾기'(Find a gun) 퀘스트 조건이 아이템을 보유해야 하는 걸로 바뀌었어?"
+},
+"72813-3": {
+"en": "What happened to the 'Find' command's behavior when it detects debug tools?",
+"ko": "\"Cataclysm: Dark Days Ahead\" 게임에서 디버그 소프트웨어를 찾으면 왜 결과가 바뀌었나요?"
+},
+"72823-1": {
+"en": "What happened to the fun factor for raw toaster pastries?",
+"ko": "미완성 토스트 파스타의 재미가 왜 변했나요?"
+},
+"72847-1": {
+"en": "What's up with the change to how we use the National Guard Bayonet?",
+"ko": "왜 국가경비대 베이에토 사용법이 바뀌었을까?"
+},
+"72952-1": {
+"en": "What's up with that change to the mild steel brigandine gloves' armor?",
+"ko": "왜 경강철 브리간딘 장갑의 방어력이 변경되었나요?"
+},
+"72957-1": {
+"en": "What's up with Shoggoths not being able to absorb materials anymore?",
+"ko": "왜 쇼고스는 재료를 흡수할 수 없게 되었나요?"
+},
+"73081-1": {
+"en": "When did 'overgrown plants' get introduced to Cataclysm: Dark Days Ahead?",
+"ko": "'Cataclysm: Dark Days Ahead'에 '과성장 식물 (overgrown plants)'이 언제 추가되었나요?"
+},
+"73081-2": {
+"en": "What's up with the movement penalty for picking up plants?",
+"ko": "식물을 수확할 때 이동 비용이 왜 바뀌었을까요?"
+},
+"73081-3": {
+"en": "What's up with how the 'planter' item now handles its own plants for harvesting?",
+"ko": "'Planter'(파인터) 아이템이 자라는 식물을 직접 관리하는 방식이 왜 바뀌었지?"
+},
+"73257-1": {
+"en": "What's going on with the new prices for those post-apo chest ammo pouches?",
+"ko": "왜 포스트 아포 체스트 암모 파우치 가격이 바뀌었어?"
+},
+"73257-2": {
+"en": "What caused the Tactical Holster's price to change after Cataclysm?",
+"ko": "왜 포스트아포크에서 전술 홀스터의 가격이 바뀌었나요?"
+},
+"73257-3": {
+"en": "What's going on with the new pricing for those leg ammo pouches?",
+"ko": "그 레거지 탄약 주머니 가격 왜 이렇게 바뀌었어?"
+},
+"73283-1": {
+"en": "What's up with the Workshop Toolbox item from Post-Apocalypse changing its price?",
+"ko": "포스트아포칼립스 워크샵 툴박스 아이템의 가격이 왜 변했을까요?"
+},
+"73283-2": {
+"en": "What caused the price change for the Clay Canning Pot?",
+"ko": "점토 캔닝 포트의 가격이 왜 바뀌었을까?"
+},
+"73283-3": {
+"en": "What caused the canned food container's cost to shift from pre-apocalypse levels?",
+"ko": "왜 캔 푸드 컨테이너의 가격이 포스트아포칼립스 이전 수준에서 변경되었나요?"
+},
+"73297-1": {
+"en": "What happened to the item properties for the Reinforced Garbage Bag?",
+"ko": "강화 쓰레기 가방의 아이템 속성이 왜 바뀌었나요?"
+},
+"73384-1": {
+"en": "What's up with the stats on that reinforced light combat exo-torso?",
+"ko": "강화된 경량 전투 엑소-토르코의 스탯이 왜 바뀌었을까?"
+},
+"73384-2": {
+"en": "What made them change the ratio for reinforced light combat exo-legs?",
+"ko": "왜 강화된 경량 전투 외골격 다리 방어의 비율을 바꿨을까요?"
+},
+"73384-3": {
+"en": "What made them change how much HP the 'Reinforced Medium Combat Exo' gives?",
+"ko": "'Cataclysm: Dark Days Ahead'에서 강화된 중형 전투 외골격 팔 장갑의 체력 (HP) 비율을 왜 바꿨을까요?"
+},
+"73390-1": {
+"en": "What happened to the 'Hub 01 Cam Spy' creature?",
+"ko": "'Hub 01 Cam Spy' 종족이 왜 바뀌었나요?"
+},
+"73390-2": {
+"en": "What's up with those self-driving drones changing their species?",
+"ko": "왜 그 자율 주행 드론의 종족이 바뀌는 거야?"
+},
+"73396-1": {
+"en": "What's up with the 'use' command for brandied fruits now?",
+"ko": "'Use' 명령을 사용할 때 브랜디드 과일 항목이 어떻게 변했나요?"
+},
+"73439-1": {
+"en": "Why did they tweak the calorie count for dried chicken?",
+"ko": "탈수된 닭고기의 칼로리 값을 왜 조정했을까요?"
+},
+"73458-1": {
+"en": "What happened to the pen and pencil's item type?",
+"ko": "왜 펜과 연필의 아이템 타입이 변경되었나요?"
+},
+"73458-2": {
+"en": "What's up with that weird change to how much a 3-liter glass jar can hold?",
+"ko": "왜 3 리터 유리병의 포켓 데이터가 이상하게 바뀌었을까?"
+},
+"73458-3": {
+"en": "What's up with the water resistance on that waterproof phone pouch?",
+"ko": "그 방수 스마트폰 케이스의 내구성이 왜 바뀌었을까?"
+},
+"73630-1": {
+"en": "What's up with the broken wooden tables now?",
+"ko": "나무 테이블이 깨진 건 왜 그런 거야?"
+},
+"73630-2": {
+"en": "What's up with how tables break now?",
+"ko": "테이블가 깨지는 방식이 왜 바뀐 거야?"
+},
+"73630-3": {
+"en": "What's up with that broken wood-handled item?",
+"ko": "왜 그 파손된 나무 손잡이 아이템을 바꾼 거야?"
+},
+"73642-1": {
+"en": "When did they add that fancy dining table?",
+"ko": "그 멋진 식탁을 언제 추가했나요?"
+},
+"73704-1": {
+"en": "What's up with the summoning cooldown for 'Summon Many Raptors'?",
+"ko": "'Summon Many Raptors' 소환 쿨다운이 왜 바뀐 거야?"
+},
+"73704-2": {
+"en": "What's up with the AOE radius on summon raptor?",
+"ko": "summon raptor 의 AoE 반경이 왜 바뀐 거야?"
+},
+"73704-3": {
+"en": "What's up with the summon raptor cast time?",
+"ko": "summon raptor 의 캐스팅 시간이 왜 그렇게 되었을까?"
+},
+"73734-1": {
+"en": "What's up with that weird 'travel toilet' item now?",
+"ko": "여행용 변기 아이템이 왜 이상하게 바뀐 거야?"
+},
+"73734-2": {
+"en": "When did the toilet travel item get introduced?",
+"ko": "화장실 이동 아이템이 언제 추가되었나요?"
+},
+"73734-3": {
+"en": "When did the foldable portable toilet get introduced?",
+"ko": "접이식 이동 화장실이 언제 추가되었나요?"
+},
+"73937-1": {
+"en": "What's up with changing how you smash through piles of leaves?",
+"ko": "잎사귀더미를 부수기 방식이 왜 바뀌었지?"
+},
+"74101-1": {
+"en": "What's up with the 'excess' attribute on Alpha Primer diseases?",
+"ko": "Alpha Primer 질병들의 'excess'(과다) 속성 때문에 뭐가 달라졌나요?"
+},
+"74101-2": {
+"en": "What's up with the minimum alpha value being set to that specific number?",
+"ko": "최소 알파 값이 왜 그 특정 숫자로 설정되었나요?"
+},
+"74189-1": {
+"en": "What's up with how much heat a Compression Top gives off?",
+"ko": "Compression Top 의 방열량이 왜 변했을까?"
+},
+"74189-2": {
+"en": "What's up with how much heat your thermal pants give off now?",
+"ko": "열장갑 하의 (long underwear bottoms) 의 방열량이 왜 바뀐 거야?"
+},
+"74189-3": {
+"en": "What's up with the warmth stat on the Union Suit?",
+"ko": "유니온 수트의 온기 (warmth) 값이 왜 바뀐 거야?"
+},
+"74243-1": {
+"en": "What's up with the new reload time for the PP-Auto?",
+"ko": "PPA 자동 재장전 시간이 왜 바뀌었지?"
+},
+"74243-2": {
+"en": "What's up with the reload time on that Boeing XM-P plasma rifle?",
+"ko": "Boeing XM-P 플라스마 라이플의 재장전 시간이 왜 바뀌었지?"
+},
+"74385-1": {
+"en": "What's up with the price change on pounces?",
+"ko": "점프 능력의 가격이 왜 바뀌었나요?"
+},
+"74400-1": {
+"en": "What's up with that Summer Hard Hat?",
+"ko": "여름용 하드햇이 왜 바뀐 거야?"
+},
+"74401-1": {
+"en": "What's up with those two EMT item definitions?",
+"ko": "왜 그 두 개의 EMT 아이템 정의가 바뀌었을까?"
+},
+"74401-2": {
+"en": "What's up with those two item definitions for the Vagabond?",
+"ko": "왜 방랑자(Vagabond) 아이템 정의가 두 개로 바뀌었지?"
+},
+"74401-3": {
+"en": "What's up with those two 'Old Veteran' item definitions?",
+"ko": "\"Old Veteran\" 아이템 정의가 왜 두 개나 있죠?"
+},
+"74679-1": {
+"en": "What's up with the new odds for picking up clay pellets?",
+"ko": "점토 펠릿을 줍는 확률이 왜 바뀐 거야?"
+},
+"74679-2": {
+"en": "What's up with that RNG roll for recovering from an RPG hit?",
+"ko": "RPG 공격으로 데미지를 입었을 때 회복 확률이 왜 그렇게 변했지?"
+},
+"74679-3": {
+"en": "What's up with the loot odds for picking up a ball bearing?",
+"ko": "공작롤러 (ball bearing) 를 줍 확률이 왜 바뀌었어?"
+},
+"74722-1": {
+"en": "How do I add a little bit of red phosphorus to make it?",
+"ko": "적색 인 (red phosphorus) 을 조금만 넣는 법은 어떻게 하나요?"
+},
+"74885-1": {
+"en": "What caused the starting 'Find the gun' quest's initial search radius to change?",
+"ko": "'Cataclysm: Dark Days Ahead'의 시작 퀘스트인 '총을 찾아라'(Find the gun) 의 초기 검색 범위가 왜 변경되었나요?"
+},
+"75065-1": {
+"en": "What's up with the park ranger skill changes?",
+"ko": "파크 레인저 스킬이 왜 바뀐 거야?"
+},
+"75130-1": {
+"en": "What's up with the flag icon on the heavy sledgehammer?",
+"ko": "중형 망치 (heavy sledgehammer) 의 아이콘이 왜 바뀐 거야?"
+},
+"75130-2": {
+"en": "What's up with the short sledgehammer technique?",
+"ko": "짧은 도끼 망치 기술이 왜 바뀌었나요?"
+},
+"75130-3": {
+"en": "What happened to the Engineer's Hammer technique?",
+"ko": "엔지니어 해머 기술이 왜 바뀌었나요?"
+},
+"75154-1": {
+"en": "When did the SL8 Civilian Rifle get introduced?",
+"ko": "SL8 민수용 소총이 언제 추가되었나요?"
+},
+"75154-2": {
+"en": "What happened to the G36 assault rifle?",
+"ko": "G36 어살트 라이플은 언제 사라졌나요?"
+},
+"75154-3": {
+"en": "When did the G36 100rd dual-drum mag get nerfed or deleted?",
+"ko": "G36 더블 드럼 탄창 (100발) 이 언제 삭제되거나削弱되었나요?"
+},
+"75281-1": {
+"en": "What's up with the barrel length on that exotic HWP setup?",
+"ko": "그 엑조틱한 HWP 설정의 총열 길이가 왜 변했어?"
+},
+"75340-1": {
+"en": "What's up with the power leech basic anatomy learning requirement?",
+"ko": "파워 리치 기본 해부학 학습 요건이 왜 바뀌었나요?"
+},
+"75340-2": {
+"en": "What's up with the opossum family changes?",
+"ko": "왜 오포서미 가족이 바뀌었을까요?"
+},
+"75340-3": {
+"en": "When did we find out about the Mi-Go's body structure?",
+"ko": "Mi-Go 의 신체 구조를 알게 된 시점은 언제였나요?"
+},
+"75348-1": {
+"en": "When did the Durable Plastic Sack and Cement get added to Cataclysm: Dark Days Ahead?",
+"ko": "Cataclysm: Dark Days Ahead 에 내구성 있는 플라스틱 가방과 시멘트가 언제 추가되었나요?"
+},
+"75358-1": {
+"en": "What's up with that huge stat drop when you try to quench or temper metal now?",
+"ko": "왜 금속을 담금질하거나 템퍼링할 때 스탯이 그렇게 많이 깎이는 거지?"
+},
+"75412-1": {
+"en": "What's up with that zombie conversion thing for people who were already at the hospital?",
+"ko": "병원에서 치료받던 사람이 좀비가 되는 건 왜 그렇게 바뀌었어?"
+},
+"75462-1": {
+"en": "What's up with that 'In One Hit' timing description?",
+"ko": "'One Shot' 타이밍 설명이 왜 바뀌었어?"
+},
+"75462-2": {
+"en": "What's up with how much damage a roundhouse kick deals on critical hits?",
+"ko": "원더하우스 킥의 치명타 피해량이 왜 그렇게 되나요?"
+},
+"75498-1": {
+"en": "What's up with that coffee substitute quench thing?",
+"ko": "커피 대체제 쿨링에 무슨 일이 있었나요?"
+},
+"75498-2": {
+"en": "What's up with how they tweaked the recipe for that homemade brew?",
+"ko": "집emade 맥주 레시피를 왜 수정한 거야?"
+},
+"75498-3": {
+"en": "What's up with the change to how you make chamomile tea?",
+"ko": "카모마일 차를 만드는 방식이 왜 바뀌었어?"
+},
+"75505-1": {
+"en": "What caused the shift in how heavy a mil-plutonium fuel cell is?",
+"ko": "군용 플루토늄 연료셀의 무게가 왜 바뀌었나요?"
+},
+"75558-1": {
+"en": "What happened to the beginner SMG tool?",
+"ko": "초보자용 소총 도구에는 무슨 일이 있었나요?"
+},
+"75558-2": {
+"en": "What's up with those beginner handgun crafting recipes?",
+"ko": "초급 권총 제작 도구가 왜 바뀐 거야?"
+},
+"75558-3": {
+"en": "What's up with those beginner rifle mods being different now?",
+"ko": "초보자용 소총 수정이 왜 바뀌었지?"
+},
+"75638-1": {
+"en": "What's up with the melee bash damage on that pro fishing rod?",
+"ko": "그 프로 낚싯대 (pro fishing rod) 의 근접 치명치 데미지가 왜 바뀐 거야?"
+},
+"75638-2": {
+"en": "What's up with the new accuracy on that plastic-handled fishing reel?",
+"ko": "플라스틱 손잡이 낚시 릴의 명중률이 왜 바뀌었나요?"
+},
+"75638-3": {
+"en": "What's up with that weird melee Bash value on the 2pc Fishing Rod?",
+"ko": "왜 2 개짜리 낚싯대의 근접 치명치(Bash) 가 이상한가?"
+},
+"75729-1": {
+"en": "What's up with how 'Bulging Eyes' works now that it affects both stats?",
+"ko": "'Bulging Eyes'(부어든 눈) 가 두 가지 속성 모두에 영향을 주게 된 이유는 뭐야?"
+},
+"75729-2": {
+"en": "What's up with the frog eyes point value?",
+"ko": "왜 개구리 눈 점수가 바뀌었을까요?"
+},
+"75850-1": {
+"en": "What made them change how you use a sedan's trunk for repairs?",
+"ko": "왜 세단 트렁크를 수리용으로 쓰는 방식을 바꿨을까요?"
+},
+"75850-2": {
+"en": "What's up with changing where you need to fix items like a steel workbench?",
+"ko": "왜 스틸 작업대 같은 아이템을 수리할 필요가 있는 장소를 바꿨을까?"
+},
+"75850-3": {
+"en": "What's up with the new requirement for repairing things that used to need steel plates?",
+"ko": "이전에는 스틸 플레이트가 필요했던 수리 요구사항을 왜 바꾼 거야?"
+},
+"75865-1": {
+"en": "What happened to those ultra-light disposable batteries?",
+"ko": "초경량 일회용 배터리는 왜 그렇게 변했어?"
+},
+"75865-2": {
+"en": "What's up with the inventory size for NVGs?",
+"ko": "야간 투시경의 인벤토리 용량이 왜 바뀐 거죠?"
+},
+"75865-3": {
+"en": "What caused changes to the photojournalist item entry?",
+"ko": "사진기자 아이템 엔트리가 변경된 이유는 무엇인가요?"
+},
+"75940-1": {
+"en": "What happened to that eskrima weapon type?",
+"ko": "에스키르마 무기 카테고리가 왜 바뀌었어?"
+},
+"75940-2": {
+"en": "What's up with bionics being moved to a different combat type?",
+"ko": "왜 바이오닉스 (bionics) 가 다른 전투 유형으로 분류가 바뀌었을까요?"
+},
+"75940-3": {
+"en": "What caused the shift from 'Judo' to its current classification for that martial art?",
+"ko": "\"Judo\"라는 무술의 분류가 왜 바뀐 건가요?"
+},
+"76029-1": {
+"en": "What's up with the storage on that E-Ink tablet?",
+"ko": "그 잉크 탭의 저장공간은 왜 바뀐 거야?"
+},
+"76029-2": {
+"en": "What's up with the cost to recharge an electric fire starter?",
+"ko": "전기 화염기 재충전 비용이 왜 그렇게 됐나요?"
+},
+"76029-3": {
+"en": "What happened to that weird phone thing you can carry?",
+"ko": "왜 그 이상한 핸드폰 아이템을 주머니에 넣는 게 바뀌었지?"
+},
+"76204-1": {
+"en": "What's up with how we used to dismantle heavy machines?",
+"ko": "중장비 분해 방식이 왜 바뀌었나요?"
+},
+"76204-2": {
+"en": "What's up with those weird oxytorch leftovers that drop when you melt through an open wire gate?",
+"ko": "열선문을 녹일 때 떨어지는 이상한 산소용접기 잔해물은 왜 그런 거지?"
+},
+"76204-3": {
+"en": "What's up with changing how we dismantle light machines?",
+"ko": "가벼운 기계 분해 방식이 왜 바뀌었나요?"
+},
+"76442-1": {
+"en": "What's up with that weird wheel thing?",
+"ko": "그 이상한 바퀴 관련 건은 왜 그런 거야?"
+},
+"76442-2": {
+"en": "What's up with the portable diesel generator parts?",
+"ko": "휴대용 디젤 발전기 부품이 왜 바뀌었을까?"
+},
+"76442-3": {
+"en": "What's up with how they revamped the portable generator?",
+"ko": "휴대용 발전기를 어떻게 개량했는지 궁금해요."
+},
+"76587-1": {
+"en": "What's up with the 'Scout' starting trait being removed?",
+"ko": "'Cataclysm: Dark Days Ahead' 게임에서 스타트 트리트인 'Scout'(스카우트) 가 사라진 이유는 뭐야?"
+},
+"76618-1": {
+"en": "What's up with the Survivor Half Mask icon?",
+"ko": "생존자 반마스크 아이콘이 왜 바뀌었나요?"
+},
+"76618-2": {
+"en": "What's up with the flag change for the XL Light Survivor Mask?",
+"ko": "XL Light Survivor Mask 의 플래그가 왜 바뀌었을까?"
+},
+"76618-3": {
+"en": "What's up with the Survivor Mask changing its 'flags of light'?",
+"ko": "생존자 마스크의 '빛의 깃발'(flags of light) 가 왜 바뀌었을까?"
+},
+"76691-1": {
+"en": "What happened to the vibration item's pocket slot?",
+"ko": "진동기 아이템의 포켓 슬롯이 왜 바뀌었나요?"
+},
+"76768-1": {
+"en": "What caused the change to how bandit camps are generated on new maps?",
+"ko": "새 맵에서 갱생성 시 대역대 (bandit camp) 가 생성되는 방식이 왜 바뀌었나요?"
+},
+"76809-1": {
+"en": "What made them change the range on the carroballista?",
+"ko": "왜 캐로볼리스타의 사거리를 바꿨을까요?"
+},
+"76809-2": {
+"en": "What caused the change to how ballista bolts scatter?",
+"ko": "왜 발리스타 화살의 산란 방식이 바뀌었을까요?"
+},
+"76861-1": {
+"en": "What caused the change to the thermal properties of a pair of fingerless denim gloves?",
+"ko": "왜 지퍼 없는 데님 장갑의 온도를 변경했나요?"
+},
+"76861-2": {
+"en": "What happened to the thermal properties of the denim jacket?",
+"ko": "데님 재킷의 보온성이 왜 바뀌었나요?"
+},
+"76861-3": {
+"en": "What's up with the heat value on denim shirts now?",
+"ko": "데님 셔츠의 온도가 왜 바뀐 거야?"
+},
+"76863-1": {
+"en": "What's up with that armor bonus on the Leather Vest?",
+"ko": "장갑가죽 조끼의 방열 보너스가 왜 그렇게 됐어?"
+},
+"76863-2": {
+"en": "What caused the change to the thermal insulation on the armored denim jacket?",
+"ko": "어미장갑 데님 재킷의 단열 값이 왜 변경되었나요?"
+},
+"76924-1": {
+"en": "What's up with the heat rating on denim jackets?",
+"ko": "데님 재킷의 따뜻함 값이 왜 바뀐 거야?"
+},
+"77016-1": {
+"en": "What's up with the matress reducing fall damage?",
+"ko": "침대가 낙상 피해를 줄이는 이유가 뭐야?"
+},
+"77016-2": {
+"en": "What's up with how much fall damage a mattress actually takes?",
+"ko": "침대가 떨어질 때 받는 데미지가 왜 그렇게 변했어?"
+},
+"77016-3": {
+"en": "What's up with how much less hurt you take from falling when sleeping?",
+"ko": "침대에서 떨어질 때 받는 충격 피해가 왜 그렇게 줄었지?"
+},
+"77139-1": {
+"en": "What's up with the charcoal kiln size?",
+"ko": "왜 숯가마의 크기가 변했을까?"
+},
+"77215-1": {
+"en": "What's up with the weight change for a loaded charcoal kiln?",
+"ko": "차콜 소각로에 재료를 넣었을 때 무게가 왜 변했나요?"
+},
+"77215-2": {
+"en": "What's up with the size change for the completed charcoal kilns?",
+"ko": "완료된 숯가마의 크기가 왜 변했나요?"
+},
+"77337-1": {
+"en": "What version introduced crystallized sugar?",
+"ko": "결정화 설탕이 언제 추가되었나요?"
+},
+"77461-1": {
+"en": "What's up with the headlamp brightness?",
+"ko": "전등 밝기가 왜 바뀌었을까?"
+},
+"77461-2": {
+"en": "What caused the changes to both 'Urban Explorer' item entries?",
+"ko": "'Urban Explorer' 아이템 엔트리가 왜 변경되었나요?"
+},
+"77461-3": {
+"en": "What's up with the battery drain on a lit headlamp?",
+"ko": "조명된 헤드랜턴의 배터리 소모량이 왜 달라졌나요?"
+},
+"77667-1": {
+"en": "What's up with the new weight on those heavy-duty flashlights?",
+"ko": "왜 그 무거운 헤드랜턴의 무게가 바뀌었을까?"
+},
+"77667-2": {
+"en": "What's up with the new cost for a Heavy-Duty Flashlight when it's turned off?",
+"ko": "중량형 손전등(끄기 상태) 의 가격이 왜 바뀐 거야?"
+},
+"77667-3": {
+"en": "What's up with that heavy-duty flashlight being on flag?",
+"ko": "무거운 플래시라이트가 켜져 있는 그 플랭그는 왜 그렇게 됐어?"
+},
+"77776-1": {
+"en": "What caused the crit damage on the bronze-tipped atlatl to change?",
+"ko": "동제 화살촉 아틀라트의 치명적 피해가 왜 변했을까?"
+},
+"77776-2": {
+"en": "What's up with the wood atlatl spear's damage and armor piercing stats?",
+"ko": "나무 아틀랄 스피어의 데미지나 갑옷 관통력이 왜 그렇게 됐어?"
+},
+"77776-3": {
+"en": "What caused the atlatl's throw distance to change?",
+"ko": "아틀라들의 투사 거리가 왜 바뀌었나요?"
+},
+"77812-1": {
+"en": "What's up with the changes to the Dory tool?",
+"ko": "Dory 도구의 변경 사항이 왜 있었나요?"
+},
+"77812-2": {
+"en": "What's up with the new stats for the Copper Pike?",
+"ko": "Copper Pike 의 스탯이 왜 바뀐 거야?"
+},
+"77812-3": {
+"en": "What happened to the Pipe Spear technique?",
+"ko": "파이 스피어 기술이 왜 바뀌었나요?"
+},
+"77850-1": {
+"en": "What's up with the throw distance on throwing axes?",
+"ko": "던지 도끼의 던지기 거리가 왜 바뀐 건가요?"
+},
+"77850-2": {
+"en": "What's up with the throwknife weight change?",
+"ko": "던지 칼 무게가 왜 바뀐 거야?"
+},
+"77850-3": {
+"en": "What's up with the leg sheaths for throwing knives now that they have pockets?",
+"ko": "던지기 나이프용 다리 케이스에 주머니가 생겼는데 왜 그렇게 바뀐 거야?"
+},
+"77921-1": {
+"en": "What's up with the new placement for breaking into a car battery?",
+"ko": "차량 배터리 분해 위치가 왜 바뀌었나요?"
+},
+"77921-2": {
+"en": "What's up with how easy it is to break a motorcycle battery now?",
+"ko": "오토바이 배터리를 부수기가 왜 이렇게 쉬워졌어?"
+},
+"77921-3": {
+"en": "What's up with how you break into a motorcycle battery?",
+"ko": "모터바이크 배터리 침입 방식이 왜 바뀐 거야?"
+},
+"77936-1": {
+"en": "What's up with the flag for a half wall made from field stones?",
+"ko": "Half wall made from field stones 의 플래그가 왜 바뀐 건가요?"
+},
+"78098-1": {
+"en": "What's up with the Scavenger Cowl now?",
+"ko": "Scavenger Cowl 의 방패가 왜 바뀐 거야?"
+},
+"78098-2": {
+"en": "What's up with the tick action on the Nomad Cowl?",
+"ko": "노마드 후드의 틱 액션이 왜 그렇게 변했을까?"
+},
+"78098-3": {
+"en": "What's up with that change to the XL Faux Fur Winter Survivor Hood?",
+"ko": "XL 가짜 모피 겨울 생존자 후드가 왜 바뀌었어?"
+},
+"78311-1": {
+"en": "When did imitated peanut butter get deleted?",
+"ko": "가짜 땅콩버터는 언제 삭제되었나요?"
+},
+"78311-2": {
+"en": "What's up with the new peanut butter types?",
+"ko": "아몬드 버터 종류가 왜 바뀌었지?"
+},
+"78444-1": {
+"en": "What's up with the Swiss army knife stats?",
+"ko": "스위스 아미 나이프의 스탯이 왜 바뀐 거야?"
+},
+"78622-1": {
+"en": "When did the filled metal charcoal kiln get introduced?",
+"ko": "채탄로 (filled metal charcoal kiln) 가 언제 추가되었나요?"
+},
+"78622-2": {
+"en": "How do I remove a filled charcoal kiln?",
+"ko": "채탄로가 가득 찬 채탄로를 어떻게 제거할 수 있나요?"
+},
+"78622-3": {
+"en": "How do I remove a completed charcoal kiln?",
+"ko": "완성된 숯 구워내는 시설을 어떻게 제거하나요?"
+},
+"78627-1": {
+"en": "What's up with the new bagpipe sound settings?",
+"ko": "배그파이프의 사운드 설정이 왜 바뀐 거야?"
+},
+"78834-1": {
+"en": "What's up with that weird change to the heat resistance on those thermal-electric glove pockets?",
+"ko": "그 열전장갑 주머니의 내열성 값이 왜 이상하게 바뀌었지?"
+},
+"78834-2": {
+"en": "What caused the change to how much electricity a Thermal Electric Outfit draws when it's on?",
+"ko": "열전 발전기(Thermal Electric Outfit) 가 켜져 있을 때 전력 소모량이 왜 변경되었나요?"
+},
+"78834-3": {
+"en": "What happened to the inventory slot count for the Thermal Electric Suit?",
+"ko": "열전기 슈트의 인벤토리 슬롯 수가 왜 변경되었나요?"
+},
+"78877-1": {
+"en": "What's up with the Phase Skulker's new hitboxes?",
+"ko": "Phase Skulker 의 타격 범위 (weakpoint) 가 왜 바뀐 거야?"
+},
+"78877-2": {
+"en": "What's up with the zombie snapper's hitboxes?",
+"ko": "좀비 스냅퍼의 히트박스 (weakpoint) 가 왜 그렇게 변한 거야?"
+},
+"78877-3": {
+"en": "What's up with the slaver bits on a Slavering Biter?",
+"ko": "Slavering Biter 의 약점 (slaver bits) 은 왜 그 모양이 그렇게 됐을까?"
+},
+"78902-1": {
+"en": "What's up with the Skeletal Master race getting swapped out?",
+"ko": "왜 골격 마스터 종족이 교체되었을까요?"
+},
+"78902-2": {
+"en": "What's up with that zombie wrestler thing?",
+"ko": "좀비 레슬러라는 건 왜 그런 거야?"
+},
+"78902-3": {
+"en": "What's up with the Zombie Prowler being a different creature now?",
+"ko": "좀비 프로워러가 왜 다른 생물로 바뀌었나요?"
+},
+"78947-1": {
+"en": "What made them change the starting price for the M27 Assault Rifle?",
+"ko": "M27 조격소총의 초기 가격이 왜 바뀌었을까?"
+},
+"78947-2": {
+"en": "What's up with the new price for the Ruger Mini-14 in Post-Apocalypse?",
+"ko": "포스트 아포칼립스 버전 루거 미니 -14 의 가격이 왜 바뀌었지?"
+},
+"78947-3": {
+"en": "What caused the price change for the IWI Tavor X95.308 in Cataclysm: Dark Days Ahead?",
+"ko": "Cataclysm: Dark Days Ahead 에서 IWI Tavor X95 .300BLK 의 가격이 왜 변경되었나요?"
+},
+"79883-1": {
+"en": "Triffid fiber, when did it get introduced?",
+"ko": "트라이피드 섬유가 언제 추가되었나요?"
+},
+"79883-2": {
+"en": "What's up with the vitamin values on Plant Marrow?",
+"ko": "식물성 골수 (Plant Marrow) 의 비타민 값이 왜 이렇게 됐지?"
+},
+"79883-3": {
+"en": "What's up with how they renamed 'dehydrated_vegetable'?",
+"ko": "'dehydrated_vegetable'의 조건부 이름 변경이 왜 있었어?"
+},
+"80046-1": {
+"en": "What's up with how Milspec Searchlights work now that they can kill you?",
+"ko": "Milspec Searchlight가 이제 플레이어의 죽음을 유발하는 방식으로 작동하게 된 이유는 무엇인가요?"
+},
+"80046-2": {
+"en": "When did they add that busted MilSpec flashlight?",
+"ko": "그 깨진 MilSearchlight (MilSpec searchlight) 언제 추가됐어?"
+},
+"80060-1": {
+"en": "What caused the change to the large backpack's inventory capacity?",
+"ko": "왜 대형 배낭의 인벤토리 용량이 변경된 걸까?"
+},
+"80060-2": {
+"en": "What caused the item 'Loop of Rope' to be updated with new pocket data?",
+"ko": "'Cataclysm: Dark Days Ahead' 게임에서 줄자루 (Loop of Rope) 의 아이템 데이터가 왜 변경되었나요?"
+},
+"80180-1": {
+"en": "What's up with those zombie upgrade mobs?",
+"ko": "그 좀비 업그레이드 몬스터들은 왜 바뀐 거야?"
+},
+"80260-1": {
+"en": "What's up with the flag on that double-bronze vambrace item?",
+"ko": "왜 그 더블 브론즈 팔보호구 아이템의 플래그가 바뀌었을까?"
+},
+"80260-2": {
+"en": "What's up with the flag change for plated leather armor?",
+"ko": "플레이트 가죽 장갑의 플래그가 왜 바뀌었나요?"
+},
+"80260-3": {
+"en": "What's up with those two-bronze-greave flag changes?",
+"ko": "왜 두 개의 청동 갑옷 플래그가 바뀌었을까?"
+},
+"80263-1": {
+"en": "What's up with the pickled meal dialogue options now?",
+"ko": "피클드 미얼의 대화 옵션이 왜 바뀌었을까?"
+},
+"80332-1": {
+"en": "What's up with that weird Cranberry Post-Apocalypse item?",
+"ko": "그 이상한 'Cranberry Post-Apocalypse' 아이템은 왜 그런 거야?"
+},
+"80332-2": {
+"en": "What caused the change to the pre-apocalypse raspberry prices?",
+"ko": "왜 포스트아포카립시베리 (postapoc) 의 라즈베리 가격이 변했을까요?"
+},
+"80332-3": {
+"en": "What's up with the new prices for Wintergreen Berries?",
+"ko": "겨울연화 열매 가격이 왜 바뀌었어?"
+},
+"80362-1": {
+"en": "What's up with how the Dark Triad traits work now?",
+"ko": "어떻게 다크 트라이드 속성이 작동하는지 왜 바꿨을까요?"
+},
+"80362-2": {
+"en": "What happened to that 'purifiable' tag on some alpha members?",
+"ko": "어떤 알파 멤버들의 'pureable(정화 가능)' 태그가 왜 사라졌나요?"
+},
+"80362-3": {
+"en": "What's up with the point value on restricted genetics?",
+"ko": "제한 유전학 (restricted genetics) 의 점수 값이 왜 바뀐 거야?"
+},
+"80504-1": {
+"en": "What's up with changing the 'small kitchen knife' into a separate weapon type?",
+"ko": "'소 주방용 칼'(small kitchen knife) 을 별도의 무기 종류로 변경한 이유는 무엇인가요?"
+},
+"80504-2": {
+"en": "What's up with the flag icon for the letter opener?",
+"ko": "편지개신기의 아이콘이 왜 바뀌었을까요?"
+},
+"80504-3": {
+"en": "What's up with that honey scraper thing being its own weapon type now?",
+"ko": "왜 꿀 스크래퍼가 이제 별도의 무기 분류로 바뀌었지?"
+},
+"80691-1": {
+"en": "What happened to the 'Member' skill?",
+"ko": "'Member' 스킬이 왜 변경되었나요?"
+},
+"80691-2": {
+"en": "What happened to the 'Member' skill?",
+"ko": "'Member' 스킬이 왜 변경되었나요?"
+},
+"80691-3": {
+"en": "What happened to the Joiner skill?",
+"ko": "Joiner 스킬이 왜 변경되었나요?"
+},
+"80746-1": {
+"en": "What's up with Shadow Flags?",
+"ko": "Shadow Flags 는 왜 그런 거야?"
+},
+"80870-1": {
+"en": "When did the plastic cup get introduced?",
+"ko": "플라스틱 컵이 언제 추가되었나요?"
+},
+"80870-2": {
+"en": "What's up with that yogurt container?",
+"ko": "요거트 용기가 왜 바뀐 거야?"
+},
+"80935-1": {
+"en": "What caused the price shift for Heavy Plutonium Fuel Batteries?",
+"ko": "중형 플루토늄 연료 배터리의 가격이 왜 변했을까요?"
+},
+"80935-2": {
+"en": "What's up with that huge military plutonium fuel cells?",
+"ko": "군용 플루토늄 연료전지가 왜 그렇게 큰 거야?"
+},
+"80955-1": {
+"en": "Did they change how much food is inside those fish or spinach bagels?",
+"ko": "어린치나 스핀래치 베이글 안의 음식량이 왜 바뀌었지?"
+},
+"80955-2": {
+"en": "What's up with the size change for that jam and cheese sandwich?",
+"ko": "왜 잼과 치즈 샌드위치의 크기가 바뀌었을까?"
+},
+"80955-3": {
+"en": "What caused the size difference between a regular PB&J and the one with meat?",
+"ko": "왜 일반 피지 앤 제이 샌드위치와 고기 든 버전의 크기가 다른 걸까?"
+},
+"80971-1": {
+"en": "What's up with crack now being heavier?",
+"ko": "왜 크랙의 무게가 더 무거워졌죠?"
+},
+"80971-2": {
+"en": "What's up with the new stack limit for cheap meth?",
+"ko": "저렴한 메트암페타민의 스택 크기가 왜 바뀐 거야?"
+},
+"80971-3": {
+"en": "What's up with Cocaine's weight being adjusted?",
+"ko": "코카인의 무게가 왜 조정되었나요?"
+},
+"81045-1": {
+"en": "What's the deal with changing how much food is inside a Hardtack Cracker?",
+"ko": "Hardtack Crackers 안의 음식 양을 왜 바꾼 거야?"
+},
+"81045-2": {
+"en": "What's up with the new weight for doughnut holes?",
+"ko": "도넛 홀의 중량이 왜 바뀌었나요?"
+},
+"81045-3": {
+"en": "What's up with hardtack having that weird size now?",
+"ko": "왜 하트랙의 크기가 이상하게 변한 거야?"
+},
+"81058-1": {
+"en": "What's up with the calorie count on Hellfire Stew?",
+"ko": "hellfire stew 의 칼로리가 왜 바뀐 거야?"
+},
+"81063-1": {
+"en": "What's up with the new weights for dried fruit?",
+"ko": "탈수 과일 무게가 왜 바뀐 거야?"
+},
+"81101-1": {
+"en": "What's up with Duffel Bag Survivor now having different pockets?",
+"ko": "왜 'Duffel Bag' 생존자의 주머니가 바뀌었지?"
+},
+"81101-2": {
+"en": "What's up with the duffel bag's pocket capacity?",
+"ko": "duffel 백의 주머니 용량이 왜 바뀌었어?"
+},
+"81108-1": {
+"en": "What made them change the inventory weight for that aluminum foil roll?",
+"ko": "왜 알루미늄 호일 롤의 인벤토리 무게를 바꾼 거야?"
+},
+"81108-2": {
+"en": "What's up with that huge drybag suddenly having way more pockets?",
+"ko": "왜 그 거대한 드라이백에 갑자기 주머니가 더 많이 생겼지?"
+},
+"81108-3": {
+"en": "What's up with the canvas sack's pocket storage?",
+"ko": "캔버스 사커의 주머니 저장량이 왜 바뀐 거야?"
+},
+"81211-1": {
+"en": "What's up with the new stab damage for that steel sewing awl?",
+"ko": "왜 스틸 바늘 (steel sewing awl) 의 근접 찌르기 피해가 바뀌었을까?"
+},
+"81211-2": {
+"en": "What's up with that bone sewing awl being moved to a different tool group?",
+"ko": "왜 뼈 바늘 (bone sewing awl) 이 다른 도구 그룹으로 이동되었나요?"
+},
+"81211-3": {
+"en": "What made you change the to-hit chance for a pair of kids' scissors?",
+"ko": "왜 어린이 가위 한 켤레의 명중률이 변경되었나요?"
+},
+"81254-1": {
+"en": "What's up with how much damage a basic pistol deals now?",
+"ko": "기본 권총의 피해량이 왜 이렇게 변했지?"
+},
+"81254-2": {
+"en": "What caused the change to the 'to hit' modifier for the Sword Bayonet?",
+"ko": "검 베인넷의 적중률 수정치가 왜 변경되었나요?"
+},
+"81254-3": {
+"en": "What's up with the NGBayonetToHitMod being different now?",
+"ko": "왜 국가경비대 (National Guard) 베이어넛의 명중 수정량이 바뀌었을까요?"
+},
+"81326-1": {
+"en": "What's up with the new weights for sourdough starters?",
+"ko": "사워도우 스타터의 무게 기준이 왜 바뀌었지?"
+},
+"81326-2": {
+"en": "What's up with that fresh sourdough starter size change?",
+"ko": "왜 갓 만든 사워도우 스타터의 양이 변한 거야?"
+},
+"81326-3": {
+"en": "What's up with the weight change on that kid-sized sourdough starter?",
+"ko": "왜 어린 소르도 starters 의 무게를 바꾼 거야?"
+},
+"81343-1": {
+"en": "What's up with those two 'Hardened Scavenger' item entries?",
+"ko": "'Cataclysm: Dark Days Ahead' 게임에서 왜 'Hardened Scavenger' 아이템 항목이 두 개로 나뉘었을까요?"
+},
+"81354-1": {
+"en": "What's up with where you can find mods for the BA-10?",
+"ko": "BA-10 리플의 모드가 나오는 위치가 왜 바뀐 거야?"
+},
+"81354-2": {
+"en": "What happened to pistol skills?",
+"ko": "AR '피스톨' 스킬이 왜 바뀌었나요?"
+},
+"81354-3": {
+"en": "What caused the change to where mods can be installed in Cataclysm: Dark Days Ahead version 603?",
+"ko": "Cataclysm: Dark Days Ahead 버전 603 에서 모드를 설치할 수 있는 위치가 변경된 이유는 무엇인가요?"
+},
+"81381-1": {
+"en": "What's up with vehicle fuel consumption now?",
+"ko": "차량 연료 소모량이 왜 바뀐 거야?"
+},
+"81455-1": {
+"en": "Why did they change the ammo for that Glock with the 22-round mag from .40 S&W to .357 SIG?",
+"ko": "왜 그 글록 권총의 탄창이 22발짜리에서 .40 S&W 에서 .357 SIG 로 바뀌었을까?"
+},
+"81455-2": {
+"en": "What's up with the Pocket Data for the Glock 31?",
+"ko": "Cataclysm: Dark Days Ahead 에서 Glock 31 의 Pocket 데이터가 왜 바뀐 거야?"
+},
+"81455-3": {
+"en": "What's up with the Glock .40 S&W/.357 SIG mag holding only 15 rounds?",
+"ko": "왜 골크 .40 S&W/.357 SIG 탄창이 15 발만 들어갈까?"
+},
+"81492-1": {
+"en": "What caused the shift from a 'Day' to a 'Sheltered Day' at the start of Cataclysm?",
+"ko": "Cataclysm 의 시작이 왜 'Day'(하루) 에서 'Sheltered Day(피난처 하루)'로 바뀌었나요?"
+},
+"81492-2": {
+"en": "What caused the 'Day of the Next Summer' event to be moved from its original starting point?",
+"ko": "'Cataclysm: Dark Days Ahead' 게임에서 'The Next Summer(다음 여름)' 이벤트가 원래 시작 날짜를 왜 변경했나요?"
+},
+"81492-3": {
+"en": "What happened to change Cataclysm's starting date from Day of a Moonlit Night?",
+"ko": "Cataclysm 의 시작일이 '달빛 밤'에서 변경된 이유는 무엇인가요?"
+},
+"81535-1": {
+"en": "What's up with Precise Strike not working anymore?",
+"ko": "왜 'Precise Strike' 가 더 이상 작동하지 않나요?"
+},
+"81620-1": {
+"en": "What's up with the melee damage on those rusty-plated zombies?",
+"ko": "그 녹이 슬은 판자로 덮인 좀비들의 근접 공격 데미지가 왜 이렇게 변했을까?"
+},
+"81620-2": {
+"en": "What happened to that weird 'vision day' thing with the zombie soldiers?",
+"ko": "\"Cataclysm: Dark Days Ahead\" 에서 좀비 병사의 그 이상한 '시각화 날(vision day)' 설정이 왜 바뀐 거야?"
+},
+"81620-3": {
+"en": "What's up with the Boomer Glutton's melee die size?",
+"ko": "보머 글러튼의 근접 공격 주사위 면 수는 왜 그렇게 바뀌었나요?"
+},
+"81665-1": {
+"en": "What's up with how you activate a rechargeable lighter now?",
+"ko": "재충전 가능한 횡단의 사용 방식이 왜 바뀌었나요?"
+},
+"81665-2": {
+"en": "What's up with how using an oil lamp works now?",
+"ko": "오일 램프를 사용하는 방식이 왜 바뀌었을까?"
+},
+"81665-3": {
+"en": "What's up with how you can now activate a refillable lighter?",
+"ko": "충전식 라이터를 사용할 수 있는 방식이 왜 바뀌었나요?"
+},
+"81705-1": {
+"en": "What's up with those monsters that have both 'immune' and 'ballistic'? Why did they get swapped?",
+"ko": "'immune' 플래그와 'ballistics(탄도)'가 모두 있는 몬스터들, 왜 그런거지? 대체 뭘 바꿔버린 거야?"
+},
+"81880-1": {
+"en": "What's up with the folded Solar Backpack disappearing?",
+"ko": "접은 솔라 백팩이 사라진 이유는 뭐야?"
+},
+"81880-2": {
+"en": "When did they nerf or remove the unfolded Solar Backpack?",
+"ko": "풀린 태양광 백팩이 언제 버프를 받거나 제거되었나요?"
+},
+"81958-1": {
+"en": "What's up with the bash damage on that fieldstone wall?",
+"ko": "그 장석 반쪽 벽의 데미지 왜 그렇게 변한 거야?"
+},
+"81958-2": {
+"en": "What's up with how hitting a fieldstone wall works now?",
+"ko": "야드스톤 벽을 때리는 방식이 왜 이렇게 변했지?"
+},
+"81963-1": {
+"en": "What happened to the vitamin content when they switched from regular milk to curdled milk?",
+"ko": "우유를 응고된 우유로 바꿨을 때 비타민 함량이 어떻게 변했나요?"
+},
+"81964-1": {
+"en": "What's up with the amount of oatmeal now?",
+"ko": "오트밀의 양이 왜 변했지?"
+},
+"81964-2": {
+"en": "What's up with the marshmallow containers?",
+"ko": "marshmallow 컨테이너가 왜 바뀌었어?"
+},
+"81964-3": {
+"en": "What's up with the new weight for cow feed?",
+"ko": "소 사료의 무게가 왜 바뀌었지?"
+},
+"82005-1": {
+"en": "What's up with needing a plastic boat shell to set things up now?",
+"ko": "왜 이제 설치하려면 플라스틱 보트 껍데기가 필요한 거야?"
+},
+"82005-2": {
+"en": "What's up with the new requirement for installing that inflatable module?",
+"ko": "왜 이 팽창식 섹션을 설치하는 요구 사항이 바뀌었지?"
+},
+"82005-3": {
+"en": "What's up with the new requirement for installing a Carbon Fiber Boat Hull?",
+"ko": "탄소섬유 보트 하우징 설치 요구 사항이 왜 바뀌었나요?"
+},
+"82411-1": {
+"en": "What's up with those 'Comfortably Fluid' point changes?",
+"ko": "'Comfortably Fluid' 관련 점수 변경이 왜 있었을까요?"
+},
+"82508-1": {
+"en": "What's up with the pocket capacity on that Faraday Chainmail Suit?",
+"ko": "Faraday 체인메일 슈트의 주머니 용량이 왜 바뀐 거야?"
+},
+"82508-2": {
+"en": "What's up with the Pocket Data entry for the Faraday Chainmail Suit being so different from what I expected?",
+"ko": "Faraday 체인메일 수트의 포켓 데이터가 왜 내가 기대한 것과 다르게 변했을까?"
+},
+"82604-1": {
+"en": "When did they nerf Star Vampire's invisibility?",
+"ko": "스타 뱀파이어의 투명성이 언제削弱되었나요?"
+},
+"82604-2": {
+"en": "What's up with how Star Vampires' special attacks work now?",
+"ko": "스타 뱀파이어의 특수 공격이 왜 이렇게 변했지?"
+},
+"82649-1": {
+"en": "What's up with those recent tweaks to Genetic Chaos?",
+"ko": "유전적 혼란 (Genetic Chaos) 에 대한 최근 수정 사항이 왜 있었을까요?"
+},
+"82649-2": {
+"en": "What's up with the genetic downward spiral threshold?",
+"ko": "유전 하향 나선의 역치 (threshreq) 가 왜 바뀌었지?"
+},
+"82736-1": {
+"en": "What caused the scrap prices to change from 'Post-Apocalypse'?",
+"ko": "폐품 가격이 왜 포스트아포칼립스 시대로 바뀌었나요?"
+},
+"82902-1": {
+"en": "What's up with that tiny electric motor suddenly getting heavier?",
+"ko": "그 작은 전기 모터의 무게가 갑자기 왜 더 무해졌을까?"
+},
+"82902-2": {
+"en": "What's up with the new stats on those little electric motors?",
+"ko": "그 작은 전기 모터의 성능이 왜 바뀌었을까요?"
+},
+"82902-3": {
+"en": "What's going on with the new weights for those tiny electric motors?",
+"ko": "작은 전기 모터의 무게가 왜 바뀌었지?"
+},
+"82946-1": {
+"en": "What's up with the new size for those scrap arm guard pairs?",
+"ko": "그랩 암 가드 쌍의 크기가 왜 바뀐 거야?"
+},
+"82946-2": {
+"en": "What made them change the weight on a pair of scrap boots?",
+"ko": "왜 스크립트 부츠의 무게를 바꿨을까요?"
+},
+"82946-3": {
+"en": "What's up with the new weight for that pair of scrap legguards?",
+"ko": "그 스크랩 레그가드 쌍의 무게 왜 바뀐 거야?"
+},
+"83004-1": {
+"en": "What's up with the flag on that piece of copper?",
+"ko": "그 구리 조각에 걸린 깃발이 왜 바뀌었어?"
+},
+"83004-2": {
+"en": "What's up with those new bone flags?",
+"ko": "뼈 깃발이 왜 바뀌었어?"
+},
+"83004-3": {
+"en": "What happened to the scrap metal flag?",
+"ko": "스크랩 메탈 플래그가 왜 사라졌나요?"
+},
+"83025-1": {
+"en": "What's up with the Hydraulic Muscle mod now that it doesn't have enchants?",
+"ko": "왜 하이드로릭 머슬 (Hydraulic Muscle) 에는 이제 부가적 효과인 enchantments 가 없을까?"
+},
+"83210-1": {
+"en": "What's up with those two 'Survivor' item slots?",
+"ko": "'Survivor' 아이템 슬롯 두 개가 왜 바뀐 걸까?"
+},
+"83288-1": {
+"en": "What's up with Jabberwock's special attack changes?",
+"ko": "Jabberwock 의 특수 공격이 왜 바뀌었어?"
+},
+"83289-1": {
+"en": "What's up with how they tweaked the stats on glass shivs?",
+"ko": "유리 샤브의 속성이 왜 바뀐 거야?"
+},
+"83328-1": {
+"en": "What caused the change to the minimum fire rate and recoil for the Desert Eagle's .357 Conversion Kit?",
+"ko": ".357 변환 키트 (Conversion Kit) 를 장착한 데저트 이글의 최소 발사 속도와 반동값이 왜 변경되었나요?"
+},
+"83560-1": {
+"en": "What's up with Shadow changing their on-hit effect?",
+"ko": "왜 섀도우는 공격 시 특수 효과를 바꾸었어?"
+},
+"83560-2": {
+"en": "What's up with the minimum damage on artifact shadows?",
+"ko": "아티팩트 섀도우의 최소 데미지가 왜 그렇게 됐을까?"
+},
+"83570-1": {
+"en": "What's up with how Wraith regen works now?",
+"ko": "유령 (Wraith) 의 재생 방식이 왜 이렇게 바뀌었지?"
+},
+"83570-2": {
+"en": "What's up with Shadow's rage trigger?",
+"ko": "그림자 (Shadow) 의 분노 트리거가 왜 바뀐 거야?"
+},
+"83618-1": {
+"en": "What's up with the item changes on survivor cargo pants' pockets?",
+"ko": "생존자 카고 팬츠 주머니의 아이템 변경은 왜 한 거야?"
+},
+"83618-2": {
+"en": "What's up with the Pocket Data on Light Survivor Cargo Pants?",
+"ko": "가벼운 생존자 카고 팬츠의 포켓 데이터는 왜 바뀌었나요?"
+},
+"83618-3": {
+"en": "What's up with the new look for those striped pants?",
+"ko": "왜 그 줄무늬 바지의 디자인이 바뀌었지?"
+},
+"83742-1": {
+"en": "What's up with that flag for sharp rocks?",
+"ko": "날카로운 암석 (sharp rock) 의 플래그가 왜 바뀌었어?"
+},
+"83799-1": {
+"en": "What caused the change to how much Quiddity books cost after the apocalypse?",
+"ko": "왜 사후 시대의 퀴디티 책 가격이 바뀌었을까요?"
+},
+"83799-2": {
+"en": "What's up with the new-apostrophe book prices?",
+"ko": "왜 포스트아포칼립스 (postapoc) 의 일반 신세대 책 가격을 변경한 거야?"
+},
+"83799-3": {
+"en": "Why did the cost for a Paperback Novel change after Cataclysm?",
+"ko": "왜 포스트아포크에서 종이책 소설의 가격이 바뀌었을까요?"
+},
+"83948-1": {
+"en": "What's up with that Zombie Brute now?",
+"ko": "좀비 브루트 종족이 왜 바뀐 거야?"
+},
+"83986-1": {
+"en": "What's up with the change to the Barghest's sound?",
+"ko": "바거스트(Barghest) 의 소리 왜 바뀐 거야?"
+},
+"83986-2": {
+"en": "What's up with the new weights on those antler hammers?",
+"ko": "뿔 망치 무게가 왜 바뀐 거야?"
+},
+"83986-3": {
+"en": "Did they just change how many Skull Pigs spawn?",
+"ko": "스컬 피그의 출현량이 왜 바뀌었나요?"
+},
+"84178-1": {
+"en": "What's up with how they tweaked Aikido's passive bonuses?",
+"ko": "아йки도의 패시프 버프를 왜 바꿨을까?"
+},
+"84201-1": {
+"en": "What's up with those new zombie flag icons?",
+"ko": "좀비 플래그 아이콘이 왜 바뀌었지?"
+},
+"84228-1": {
+"en": "What's up with neoprene's resistance to blunt force damage?",
+"ko": "네오프렌의 둔격 저항이 왜 그렇게 됐을까?"
+},
+"84242-1": {
+"en": "What's up with how panic makes people die?",
+"ko": "공포 상태가 사망 효과를 어떻게 바꾸었나요?"
+},
+"84245-1": {
+"en": "What made them decide to change the priority for mist?",
+"ko": "왜 안개 (mist) 의 우선순위를 변경하게 된 건가요?"
+},
+"84245-2": {
+"en": "What's up with fog now that it has higher priority?",
+"ko": "왜 안개 (fog) 의 우선 순위가 높아졌길래?"
+},
+"84391-1": {
+"en": "What's up with the new price for those upgraded night-vision goggles?",
+"ko": "그 강화된 야간 투시경의 가격이 왜 바뀌었지?"
+},
+"84391-2": {
+"en": "What's up with the new Night Vision Goggle prices?",
+"ko": "야간 투시경 가격이 왜 바뀐 거지?"
+},
+"84391-3": {
+"en": "What caused the price change for the Post-Apocalyptic version of the Panoramic Night Vision Goggles?",
+"ko": "포스트 아포칼립스 버전의 파노라마 야간 투시경 가격이 왜 바뀌었나요?"
+},
+"84525-1": {
+"en": "What's up with the electric jackhammer being lighter now?",
+"ko": "전기 잭해머가 왜 가벼워졌는지 궁금해요?"
+},
+"84525-2": {
+"en": "What's up with the new jackhammer sound?",
+"ko": "왜 잭해머 소리가 바뀌었어?"
+},
+"84589-1": {
+"en": "What's up with that 'Find the debug software' quest?",
+"ko": "\"Cataclysm: Dark Days Ahead\" 게임에서 \"debug 소프트웨어 찾기\" 퀘스트가 왜 바뀐 거야?"
+},
+"84644-1": {
+"en": "What's up with the way Apis' traits got tweaked?",
+"ko": "Apis 의 특성들이 왜 바뀐 건가요?"
+},
+"84661-1": {
+"en": "What's up with the zombie hulk's melee dmg?",
+"ko": "좀비 헐크의 근접 피해가 왜 그렇게 변했지?"
+},
+"84661-2": {
+"en": "What's up with the melee damage on Relentless Hulk?",
+"ko": "Relentless Hulk 의 근접 공격 데미지가 왜 바뀌었어?"
+},
+"84661-3": {
+"en": "What happened to the Kevlar Hulk's special moves?",
+"ko": "케블라 헐크의 특수 공격은 왜 바뀌었나요?"
+},
+"84662-1": {
+"en": "What's up with the hooved creature's built-in armor?",
+"ko": "왜 다리가 달린 생물 (Hoofed) 의 내장 갑옷이 바뀌었을까?"
+},
+"84672-1": {
+"en": "What's up with toe talon built-in armor?",
+"ko": "발톱의 내장 갑옷이 왜 바뀌었나요?"
+},
+"84686-1": {
+"en": "What's up with the damage calculation for Curled Horns now?",
+"ko": "Curled Horns(뒤틀린 뿔)의 피해 계산이 왜 바뀐 거야?"
+},
+"84715-1": {
+"en": "What's up with pointy horns now?",
+"ko": "왜 뾰족한 뿔 공격이 바뀌었을까요?"
+},
+"84738-1": {
+"en": "What's up with the pricing logic for items like The Exodii?",
+"ko": "The Exodii 같은 아이템의 가격 계산 방식이 왜 바뀐 거야?"
+},
+"84772-1": {
+"en": "What's up with antler attack damage?",
+"ko": "뿔 공격 데미지가 왜 그렇게 됐어?"
+},
+"84815-1": {
+"en": "What's up with the melee damage on those Zombie Brutes?",
+"ko": "좀비 브루트의 근접 공격력이 왜 그렇게 변했을까?"
+},
+"84815-2": {
+"en": "What's up with the melee damage on zombies, specifically the Nightstalkers?",
+"ko": "좀비 (특히 나이트스톨커) 의 근접 공격 피해량이 왜 그렇게 변했지?"
+},
+"84815-3": {
+"en": "What's up with the melee damage on those zombi wrestlers?",
+"ko": "좀비 레슬러의 근접 공격 피해가 왜 그렇게 변한 거야?"
+},
+"84835-1": {
+"en": "What happened to that cool 'experimental lab' bot where you could start with a bunch of flashbangs?",
+"ko": "\"실험실\" 봇에서 시작할 수 있는 플래시뱅 탄약이 왜 사라졌나요?"
+},
+"84835-2": {
+"en": "What happened to the monster groups on the surface lab?",
+"ko": "GROUP_LAB_SURFACE 의 몬스터 그룹은 왜 바뀌었을까?"
+},
+"84835-3": {
+"en": "What's up with the Group Lab mobs?",
+"ko": "GROUP_LAB 몬스터들은 왜 바뀌었지?"
+},
+"84856-1": {
+"en": "What's up with the Dissolved Devourer's special moves?",
+"ko": "Dissolved Devourer 의 특수 공격이 왜 바뀌었지?"
+},
+"84899-1": {
+"en": "What's up with the zombie nightstalker's special attacks?",
+"ko": "좀비 나이트스톨커의 특수 공격은 왜 바뀌었을까?"
+},
+"84899-2": {
+"en": "What's up with the Bruiser Zombie's extended special attack?",
+"ko": "브루저 좀비의 확장된 특수 공격은 왜 그렇게 변했을까?"
+},
+"84899-3": {
+"en": "What's up with the skeleton brute's special moves?",
+"ko": "골렘 스켈레톤의 특수 공격이 왜 바뀐 거야?"
+},
+"84912-1": {
+"en": "What's up with the built-in armor on horns?",
+"ko": "뿔에 내장된 갑옷이 왜 바뀌었어?"
+},
+"84941-1": {
+"en": "What's up with those rusty-plated zombies having extra status effects?",
+"ko": "녹이 슨 판자로 덮인 좀비들이 왜 추가 상태 효과를 갖게 되었나요?"
+},
+"84941-2": {
+"en": "What's up with the extended flags on Shocker Zombies?",
+"ko": "쇼커 좀비의 확장된 플래그가 왜 바뀐 거야?"
+},
+"84941-3": {
+"en": "What's up with those extended flags on the Zombie Technician?",
+"ko": "좀비 테크니션의 확장 플래그가 왜 그렇게 변했지?"
+},
+"84975-1": {
+"en": "What's up with rabbit feet changing their body temp modifier?",
+"ko": "토끼 발의 체온 수정자가 왜 바뀌었어?"
+},
+"85017-1": {
+"en": "What's up with Kreck's special moves now?",
+"ko": "크레크의 특수 공격이 왜 바뀌었어?"
+},
+"85021-1": {
+"en": "What's up with the stamina cost for running while mounted on an animal?",
+"ko": "동물에 올라타서 달릴 때의 체력 소모량이 왜 이렇게 변했을까요?"
+},
+"85021-2": {
+"en": "What's up with that 'good' animal being replaced?",
+"ko": "\"Cataclysm: Dark Days Ahead\" 게임에서 왜 그 \"좋은\" 동물이 교체되었을까요?"
+},
+"85021-3": {
+"en": "What's up with that recent buff to Good Animal when they're downed?",
+"ko": "눕혀진 상태의 좋은 동물이 왜 강화되었나요?"
+},
+"85051-1": {
+"en": "What's up with how the flying polyp's specials work now?",
+"ko": "비행 폴립의 특수 공격이 왜 이렇게 바뀌었나요?"
+},
+"85111-1": {
+"en": "What happened to Hound of Tindalos's special attacks?",
+"ko": "Tindalos의 사냥개(Hound of Tindalos) 의 특수 공격이 왜 바뀌었나요?"
+},
+"85111-2": {
+"en": "What's up with the damage on that Star-Crowned Hound?",
+"ko": "별관주개 (Star-Crowned Hound) 의 데미지가 왜 이렇게 변했을까?"
+},
+"85111-3": {
+"en": "What happened to Hound of Tindalos's special attack?",
+"ko": "Tindalos의 사냥개(Hound of Tindalos) 의 특수 공격은 왜 바뀌었어?"
+},
+"85151-1": {
+"en": "What's up with the bread flour item having a flag?",
+"ko": "빵 밀가루 아이템에 플래그가 붙은 이유는 뭐지?"
+},
+"85151-2": {
+"en": "What's up with the wheat-flour flag change?",
+"ko": "밀가루 플래그가 왜 바뀌었어?"
+},
+"85151-3": {
+"en": "What's up with how you actually use flour now?",
+"ko": "밀가루를 실제로 사용하는 방식이 왜 바뀌었어?"
+},
+"85154-1": {
+"en": "What's up with how the 'use' command works for melatonin tablets now?",
+"ko": "멜라토닌 정의 사용 명령어가 어떻게 바뀌었어?"
+},
+"85241-1": {
+"en": "What's up with ruminants getting vitamins now?",
+"ko": "초식동물의 비타민 수치가 왜 바뀌었나요?"
+},
+"85241-2": {
+"en": "What's up with grazer vitamin consumption?",
+"ko": "초식동물의 비타민 섭취량이 왜 바뀐 거야?"
+},
+"85261-1": {
+"en": "What's up with the prerequisites for the lupine muzzle?",
+"ko": "왜 늑대 총열 (lupine muzzle) 의 전제 조건이 바뀌었을까?"
+},
+"85261-2": {
+"en": "What's up with the prerequisites for the ursine muzzle?",
+"ko": "원숭이 총구 (ursine muzzle) 의 전제 조건은 왜 바뀐 거야?"
+},
+"85269-1": {
+"en": "What's up with the flat bonus on critical fang bites?",
+"ko": "치명적인 입김 공격 (Critical Fang Bite) 의 고정 보너스가 왜 변경되었나요?"
+},
+"85283-1": {
+"en": "What's up with that weird change to how road wheels roll on rollers?",
+"ko": "로드의 롤러 드럼 위에서 굴리는 방식이 왜 이상하게 바뀌었을까?"
+},
+"85283-2": {
+"en": "What's up with that heavy steel barrel?",
+"ko": "무거운 그 철통 (steel barrel) 무게가 왜 바뀐 거야?"
+},
+"85283-3": {
+"en": "What's up with the road roller stuff?",
+"ko": "로드롤러 관련 항목들은 왜 바뀐 걸까?"
+},
+"85290-1": {
+"en": "What's up with the new stats for Slit Nostrils?",
+"ko": "Slit Nostrils 의 속성이 왜 바뀌었어?"
+},
+"85293-1": {
+"en": "What's up with the dust mask armor?",
+"ko": "먼지 마스크 방어구의 변화는 왜 있었을까요?"
+},
+"85360-1": {
+"en": "What's up with the icon for the Synaptic Accelerator?",
+"ko": "시냅틱 가속기 아이콘이 왜 바뀌었나요?"
+},
+"85360-2": {
+"en": "What's up with how diamond cornea enchantments work now?",
+"ko": "다이아몬드 코르네아의 부가 효과 설정이 왜 이렇게 바뀌었지?"
+},
+"85360-3": {
+"en": "What's up with those muscle augmentation flag icons?",
+"ko": "근육 강화 관련 플래그 아이콘이 왜 바뀌었나요?"
+},
+"85380-1": {
+"en": "What's up with the reaction time penalty for getting that super hearing upgrade?",
+"ko": "초능력을 켜면 반응 속도가 왜 느려지는 거야?"
+},
+"85380-2": {
+"en": "What's up with the new weight for that enhanced hearing mod?",
+"ko": "그 향상된 청각 수정의 무게가 왜 바뀐 거야?"
+},
+"85398-1": {
+"en": "What's the reason behind changing how much it costs to craft an ultrabright flashlight?",
+"ko": "초광선 손전등 제작 비용이 변경된 이유는 무엇인가요?"
+},
+"85398-2": {
+"en": "What's up with the action point cost for the cranial flashlight?",
+"ko": "어떻게 머리전등 (Cranial Flashlight) 의 행동점 비용이 바뀌었나요?"
+},
+"85398-3": {
+"en": "What's up with the new action cost for putting on an LED tattoo?",
+"ko": "LED 태투를 할 때 행동 비용이 왜 바뀌었을까?"
+},
+"85413-1": {
+"en": "What caused a change to the active noise control map generation at startup?",
+"ko": "시작 시 활성 소음 제어의 맵 생성이 변경된 이유는 무엇인가요?"
+},
+"85413-2": {
+"en": "What's up with that flag on the signal pole?",
+"ko": "신호대기나무에 달린 깃발이 왜 저렇게 변한 거야?"
+},
+"85485-1": {
+"en": "What's up with the new req for national guardsmen?",
+"ko": "국가경비병에 대한 요구 사항이 왜 바뀌었어?"
+},
+"85485-2": {
+"en": "What's up with why they made you need a military breacher for that?",
+"ko": "왜 군사용 개구기 (military breacher) 가 필요한 조건이 바뀌었을까요?"
+},
+"85485-3": {
+"en": "What's up with the military grenadier class requirements?",
+"ko": "군관급 병종 (Military Grenadier) 의 요구 사항이 왜 바뀌었나요?"
+},
+"85520-1": {
+"en": "What's up with the special moves on the Dissolved Devourer?",
+"ko": "Dissolved Devourer 의 특수 공격들은 왜 바뀌었을까?"
+},
+"85561-1": {
+"en": "What's up with Fluffy Tail looking so ugly now?",
+"ko": "왜 플러피 테일 (Fluffy Tail) 의 외모가 이렇게 추해졌을까?"
+},
+"85563-1": {
+"en": "What's up with bat ears now?",
+"ko": "귀가 달린 박쥐 (Bat Ears) 는 왜 모양을 바꾼 걸까?"
+},
+"85568-1": {
+"en": "What's up with how much fun it is to eat butter?",
+"ko": "버터를 먹는 재미가 왜 이렇게 변했나요?"
+},
+"85635-1": {
+"en": "What version of CDDA dropped support for the XS Thick Kevlar Wetsuit?",
+"ko": "Cataclysm: Dark Days Ahead 에서 XS 두꺼운 케블라 웨트슈트를 제거한 버전은 언제인가요?"
+},
+"85635-2": {
+"en": "What's up with those Winter Survivor Gloves' armor stats getting tweaked?",
+"ko": "겨울 생존자 장갑의 방어도 수정된 이유가 뭐야?"
+},
+"85635-3": {
+"en": "What's up with how they tweaked the survival glove item to make it better for keeping things clean?",
+"ko": "생존용 장갑 아이템을 더 깨끗하게 유지하도록 어떻게 수정했나요?"
+},
+"85794-1": {
+"en": "What's up with the new way Fat Deposits work?",
+"ko": "왜 지방 저장소 (Fat Deposits) 의 작동 방식이 바뀌었을까요?"
+},
+"85794-2": {
+"en": "What happened to the bovine bulk enchantment?",
+"ko": "소형량 (Bovine Bulk) 에 적용된 주문이 어떻게 변했나요?"
+},
+"85794-3": {
+"en": "What's up with how light bones' enchantment works now?",
+"ko": "광석의 부메랑 효과는 왜 이렇게 바뀌었을까?"
+},
+"85812-1": {
+"en": "What's up with the hoove enchantment changes?",
+"ko": "왜 발굽의 부메랑이 변경되었나요?"
+},
+"85812-2": {
+"en": "What's up with how digitigrade legs got their new enchantment rules?",
+"ko": "Digitigrade Legs 의 부가 효과 (엔챠먼트) 가 왜 바뀌었나요?"
+},
+"85812-3": {
+"en": "What's up with the Rabbit Feet enchantment changes?",
+"ko": "토끼 발 (Rabbit Feet) 의 부가 효과 변경 이유가 뭐야?"
+},
+"85820-1": {
+"en": "What's up with all these different insect limb variants now?",
+"ko": "곤충 팔의 종류가 왜 이렇게 다양하게 바뀌었을까요?"
+},
+"85820-2": {
+"en": "What's up with those weird spider leg items?",
+"ko": "거미 다리 아이템이 왜 그렇게 생겼을까?"
+},
+"85820-3": {
+"en": "What's up with those insect limbs?",
+"ko": "그 반추충 다리는 왜 그렇게 변한 거야?"
+},
+"85821-1": {
+"en": "What's up with that change to the Leggings' alloy plating conflict?",
+"ko": "왜 다리 보호판 (Legging) 의 합금 도장 충돌 설정을 바꿨을까요?"
+},
+"85821-2": {
+"en": "What's up with those weird arm mutations from wearing alloy plating?",
+"ko": "알로이 플레이트를 착용했을 때 왜 팔에 이상한 변이가 생기나요?"
+},
+"85855-1": {
+"en": "What made them decide to change fog's rendering priority?",
+"ko": "왜 안개 렌더링 우선순위를 변경했을까요?"
+},
+"85855-2": {
+"en": "What's up with the new priority on mist?",
+"ko": "안개에 대한 우선순위가 왜 바뀌었어?"
+},
+"85894-1": {
+"en": "What happened to the acid secretion buff?",
+"ko": "산성 분비물 버프가 왜 바뀌었을까요?"
+},
+"85894-2": {
+"en": "What's up with that mucus secretion threshold?",
+"ko": "점액 분비량 (threshreq) 을 왜 바꿨지?"
+},
+"85972-1": {
+"en": "What happened to those rabbit foot flag items?",
+"ko": "토끼발 깃발 아이템은 왜 바뀌었나요?"
+},
+"86020-1": {
+"en": "What caused the change to the Diamond Dental Grill's sellout value?",
+"ko": "다이아몬드 덴탈 그리일의 판매가 변경된 이유는 무엇인가요?"
+},
+"86094-1": {
+"en": "What's up with the new health values for eggplants?",
+"ko": "고구마의 건강 상태 값이 왜 바뀌었을까요?"
+},
+"86094-2": {
+"en": "What's up with that weird change to how much health an eggplant gives you?",
+"ko": "왜 오이 (eggplant) 가 주는 건강치량이 이상하게 변했을까요?"
+},
+"86146-1": {
+"en": "What happened to those weird pricing mechanics for items like The Exodii?",
+"ko": "The Exodii 같은 아이템들의 가격 시스템이 왜 그렇게 바뀌었을까?"
+},
+"86231-1": {
+"en": "What happened to Blade Traps?",
+"ko": "Blade Trap 은 왜 사라졌나요?"
+},
+"86333-1": {
+"en": "What's up with that artifact mutate cap?",
+"ko": "아티팩트 뮤테이션 데미지 상한은 왜 그렇게 됐어?"
+},
+"86340-1": {
+"en": "What's up with that 'Extremely Dextrous' stat lead?",
+"ko": "\"Cataclysm: Dark Days Ahead\" 게임에서 왜 'Extremely Dextrous(매우 민첩한)' 스탯이 바뀌었을까요?"
+},
+"86340-2": {
+"en": "What's up with the change to how human eyes get cancelled?",
+"ko": "인간 눈의 취소 방식이 왜 바뀌었나요?"
+},
+"86393-1": {
+"en": "What happened to that fire immunity flag on monsters?",
+"ko": "그 불면역 플래그가 붙은 몬스터는 왜 바뀌었을까요?"
+},
+"86449-1": {
+"en": "What's up with the Star-Crowned Hound flag?",
+"ko": "Star-Crowned Hound 의 깃발이 왜 바뀌었어?"
+},
+"86539-1": {
+"en": "What caused the price change for the EOD hot stick?",
+"ko": "EOD 핫 스틱의 가격이 왜 바뀌었을까요?"
+},
+"86568-1": {
+"en": "What's up with how often you can recharge an RC device?",
+"ko": "RC 장비를 다시 충전할 수 있는 빈도는 왜 그렇게 변했어?"
+},
+"86568-2": {
+"en": "What's up with that weird change to the RC car item?",
+"ko": "RC 차 아이템이 왜 이상하게 바뀌었어?"
+},
+"86568-3": {
+"en": "What's up with the turn speed on charged RC cars?",
+"ko": "충전된 리모컨 자동차의 회전 속도가 왜 바뀌었을까요?"
+},
+"86581-1": {
+"en": "What's up with the new price for tainted bone marrow?",
+"ko": "왜 타인티드 보온 마로우 가격이 바뀌었지?"
+},
+"86581-2": {
+"en": "What happened to the smoke effect from eating a piece of contaminated meat?",
+"ko": "오염된 고기 조각을 먹었을 때 나오는 연기 효과가 왜 바뀌었나요?"
+},
+"86581-3": {
+"en": "When did they take out that cursed fat stuff?",
+"ko": "그 저주받은 지방 같은 거 언제 사라졌어?"
+},
+"86603-1": {
+"en": "What's up with the changes to Little Paws' enchantment?",
+"ko": "왜 리틀 파우즈의 인챈트 (Enchantment) 가 바뀌었지?"
+},
+"86603-2": {
+"en": "What's up with the new prerequisites for tentacles?",
+"ko": "오징어 팔의 전제 조건이 왜 바뀌었을까?"
+},
+"86603-3": {
+"en": "What's up with the prereq for 'Paws'?",
+"ko": "'Paws'(발) 의 전제 조건이 왜 바뀌었을까?"
+},
+"86607-1": {
+"en": "What happened to the power storage slots for equipped items?",
+"ko": "장착 가능한 전자기기 슬롯이 왜 변경되었나요?"
+},
+"86607-2": {
+"en": "What happened to the power storage slots on the Mk. II battery?",
+"ko": "Mk. II 배터리의 전원 저장 슬롯이 왜 바뀌었나요?"
+},
+"86607-3": {
+"en": "What's up with the new bionic slot layout for torsos?",
+"ko": "왜 트orso 의 바이오닉 슬롯을 변경했나요?"
+},
+"86730-1": {
+"en": "What's up with that 'purifiable' trait on acid blood now?",
+"ko": "산성 피 (acid blood) 의 '정화 가능(purifiable)' 속성이 왜 바뀌었나요?"
+},
+"86730-2": {
+"en": "What's up with that acid-proof item now being marked as 'purifiable'?",
+"ko": "산에 강한 아이템이 이제 정화 가능으로 표시되는 게 왜 그렇게 됐지?"
+},
+"86735-1": {
+"en": "What's up with how they tweaked the stats for quenching and tempering?",
+"ko": "왜 담금질과 단조 기술의 속성을 그렇게 수정한 거야?"
+},
+"86735-2": {
+"en": "What's up with case hardening being gone?",
+"ko": "케이스 하르딩이 사라진 건 언제야?"
+},
+"86735-3": {
+"en": "When did case hardening get nerfed or taken out of CDDA?",
+"ko": "Cataclysm: Dark Days Ahead 에서 케이스 하딩 (case hardening) 이 언제 버프/디버프 되거나 제거되었나요?"
+},
+"86793-1": {
+"en": "What made them change how much junk fits inside an Industrial Trash Can?",
+"ko": "Industrial Trash Can 에 들어갈 쓰레기 양을 왜 바꿨을까?"
+},
+"86798-1": {
+"en": "What's up with how they tweaked the charge quality on that acetylene torch?",
+"ko": "아세틸렌 토치 (acetylene torch) 의 충전 품질을 왜 그렇게 수정했을까요?"
+},
+"86798-2": {
+"en": "What's up with the brick oven quality?",
+"ko": "벽로 (brick oven) 의 품질이 왜 바뀐 거야?"
+},
+"86798-3": {
+"en": "What's up with that change to how much damage a running circular saw deals?",
+"ko": "원형 톱이 켜져 있을 때 데미지가 왜 바뀐 거야?"
+},
+"86821-1": {
+"en": "When did they nerf the medium steel mace?",
+"ko": "중형 강철 막대망치 (medium steel mace) 를 언제削弱했나요?"
+},
+"86821-2": {
+"en": "What's up with all that weird stuff happening to the stats on those tiered steel maces?",
+"ko": "그 등급별 강철 막대망치들의 스탯이 왜 이상하게 바뀌었지?"
+},
+"86821-3": {
+"en": "What's up with how they made the Mace?",
+"ko": "Mace 의 재료를 왜 바꿨을까?"
+},
+"86823-1": {
+"en": "What's up with the max age for a medical resident?",
+"ko": "의료 레지던트의 최대 연령이 왜 바뀐 거야?"
+},
+"86823-2": {
+"en": "What's up with changes to the Doctor skill?",
+"ko": "의사 스킬이 왜 변경되었나요?"
+},
+"86823-3": {
+"en": "What's up with the Hazmat unit skill changes?",
+"ko": "Hazmat 유닛의 숙련도가 왜 바뀌었지?"
+},
+"86849-1": {
+"en": "What's up with the Survival Knife getting moved to its own weapon type?",
+"ko": "생존 나이프가 별도의 무기 카테고리로 변경된 이유는 뭐야?"
+},
+"86849-2": {
+"en": "I noticed the Medium Steel Trench Knife is missing from my loadout—when exactly did it get delisted or nerfed out of CDDA?",
+"ko": "중형 강철 트렌치 나이프가 내 장비 목록에서 사라졌는데, 정확히 언제 게임 (CDDA) 에서 삭제되거나削弱되었나요?"
+},
+"86849-3": {
+"en": "What's up with that change to how we make copies of the Mild Steel Survival Knife?",
+"ko": "왜 경강철 생존 나이프의 복사 방식이 바뀌었을까?"
+},
+"86894-1": {
+"en": "What's up with the stab damage on war hammers now?",
+"ko": "왜 전쟁망치(stab)의 근접 피해가 바뀌었을까요?"
+},
+"86911-1": {
+"en": "What's up with the changes to Kittle armor?",
+"ko": "Kittel 갑옷이 왜 바뀌었어?"
+},
+"86911-2": {
+"en": "What's up with those sleeveless trench coat flag icons?",
+"ko": "소매 없는 트렌치코트 아이템의 아이콘이 왜 바뀌었을까요?"
+},
+"86911-3": {
+"en": "What happened to those kimonos with flag patterns?",
+"ko": "기모노에 그려진 깃발 무늬는 왜 사라졌을까?"
+},
+"86933-1": {
+"en": "What's up with the Kukri's weight change?",
+"ko": "쿠리 (Kukri) 의 무게가 왜 바뀌었지?"
+},
+"86933-2": {
+"en": "What's up with the recent changes to the High Steel Broadsword recipe?",
+"ko": "고강철 브로드소드 레시피가 왜 바뀌었어?"
+},
+"86933-3": {
+"en": "What's up with the broadsword stats?",
+"ko": "검阔도의 스탯이 왜 바뀌었어?"
+},
+"87047-1": {
+"en": "What's going on with the action point cost for opening a curtained plastic window?",
+"ko": "커튼이 달린 플라스틱 창문을 여는 데 드는 행동 점수가 왜 바뀌었지?"
+},
+"87047-2": {
+"en": "What's up with the movement cost for opening a tempered glass pane?",
+"ko": "유리창을 열 때 이동 비용이 왜 그렇게 바뀌었나요?"
+},
+"87047-3": {
+"en": "What's up with the movement penalty for that heavy reinforced quad-glazed window setup?",
+"ko": "그 무거운 강화된 사중창 커튼 세트의 이동 비용이 왜 변경되었나요?"
+},
+"87110-1": {
+"en": "What's up with the eggplant seed icon?",
+"ko": "왜 가지 씨앗 아이콘이 바뀐 거야?"
+},
+"87144-1": {
+"en": "What's up with changing the material for that case-hardened light armguard?",
+"ko": "케이스 하드닝 된 가벼운 팔갑의 재료를 왜 바꿨나요?"
+},
+"87144-2": {
+"en": "What's up with that change to the medium steel armguard?",
+"ko": "중형 강철 팔갑의 변경 이유가 뭐야?"
+},
+"87144-3": {
+"en": "What's up with the low carbon steel chain's resistance to bullets?",
+"ko": "저탄소 강철 체인의 총알 저항력이 왜 바뀐 건가요?"
+},
+"87181-1": {
+"en": "What's up with that change to the mild steel leg guards?",
+"ko": "왜 경강철 다리 보호구 (mild steel leg guards) 를 바꾼 거야?"
+},
+"87181-2": {
+"en": "What happened to the old Mild Steel Heavy Leg Guards?",
+"ko": "중강철 무거운 다리 보호구 (Mild Steel Heavy Leg Guard) 는 왜 사라졌어?"
+},
+"87181-3": {
+"en": "What's up with that weird change to the light steel gauntlet?",
+"ko": "가벼운 강철 장갑이 왜 이상하게 바뀌었어?"
+},
+"87185-1": {
+"en": "What caused the change to how you craft a Rabbit Skull?",
+"ko": "왜 토끼 두개골 제작 방법이 바뀌었나요?"
+},
+"87185-2": {
+"en": "What's up with that weird change to the Medium Feline Skull?",
+"ko": "중형 고양이 두개골 왜 이상하게 바뀐 거야?"
+},
+"87185-3": {
+"en": "What's up with that raccoon skull item?",
+"ko": "왜 라쿤 두개골 아이템을 바꿨을까요?"
+},
+"87197-1": {
+"en": "What's up with the texture change on the Fungal Wall?",
+"ko": "Fungal Wall 의 텍스처가 왜 바뀐 거야?"
+},
+"87197-2": {
+"en": "What's up with those mushroom beds now?",
+"ko": "왜 그 버섯 침대들 (fungal beds) 의 깃발이 바뀌었지?"
+},
+"87197-3": {
+"en": "What's up with those mushroom floor tiles looking different now?",
+"ko": "왜 버섯 바닥 타일이 다르게 보이나요?"
+},
+"87250-1": {
+"en": "What's up with those big wheels not working right?",
+"ko": "왜 그 큰 바퀴가 제대로 안 되나요?"
+},
+"87250-2": {
+"en": "What's up with those weird changes to how motorcycle wheels break?",
+"ko": "자전거 바퀴가 깨지는 방식이 왜 이상하게 바뀌었나요?"
+},
+"87250-3": {
+"en": "What's up with those broken pairs of wheelchairs?",
+"ko": "휠체어 바퀴 쌍이 고장 났는데 왜 그런 거야?"
+},
+"87252-1": {
+"en": "What's up with that weird change to the Mild Steel Heavy Arm Guard?",
+"ko": "경량 강철 무거운 팔보호구 (Mild Steel Heavy Arm Guard) 가 왜 이상하게 바뀌었나요?"
+},
+"87252-2": {
+"en": "What's up with the switch from mild steel to light plate for armor?",
+"ko": "갑옷 재료를 경강판에서 가벼운 판금으로 바꾼 이유가 뭐야?"
+},
+"87252-3": {
+"en": "What happened to the heavy mild-steel plate armor?",
+"ko": "중형 강철 갑옷은 왜 그렇게 변했나요?"
+},
+"87272-1": {
+"en": "What's up with how they tweaked Whipping Tongue's attack?",
+"ko": "Whipping Tongue 의 공격이 왜 바뀌었지?"
+},
+"87361-1": {
+"en": "What's up with when you unlock amphibious biology now?",
+"ko": "양서류 생물학이 언제 풀리는지 왜 바뀐 거야?"
+},
+"87361-2": {
+"en": "When did they decide to make synthetic armor available earlier?",
+"ko": "합성 갑옷을 언제 더 일찍 사용할 수 있게 했나요?"
+},
+"87411-1": {
+"en": "What's up with how merchant prices work now?",
+"ko": "상점 주인 가격 규칙이 왜 바뀐 거야?"
+},
+"87411-2": {
+"en": "What's up with the new prices for silver after Cataclysm?",
+"ko": "포스트아포크에서 은의 가격이 왜 바뀌었어?"
+},
+"87411-3": {
+"en": "What happened to the Platinum edition's pricing for Cataclysm: Dark Days Ahead?",
+"ko": "Cataclysm: Dark Days Ahead 의 플래티넘 에디션 가격이 왜 바뀌었나요?"
+},
+"87412-1": {
+"en": "What's up with how much metal walls can be extended?",
+"ko": "금속 벽의 확장 범위가 왜 그렇게 변했을까?"
+},
+"87416-1": {
+"en": "Why did they change the cost for down feathers?",
+"ko": "왜 다운 깃털 가격이 바뀌었나요?"
+},
+"87416-2": {
+"en": "Why did they change the cost for feathers in Post-Apocalypse?",
+"ko": "왜 포스트아포칼립스 모드에서 깃털 가격이 바뀌었을까?"
+}
+}
+}
