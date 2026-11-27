@@ -137,18 +137,7 @@ uv run pytest
 
 ## 온톨로지
 
-```mermaid
-graph LR
-  CS[ChangeSet<br/>PR] -->|HAS_CHANGE| C[Change<br/>path, old, new<br/>valid_from, valid_to]
-  C -->|ON| E[Entity<br/>item, monster, recipe...]
-  C -->|NEXT_VALUE| C
-  C -->|INHERITED_FROM| E
-  CS -->|RELEASED_IN| V[Version 0.H / 0.I]
-  CS -->|JUSTIFIED_BY| R[Rationale]
-  CS -->|RAISED| O[Objection]
-  E -->|COPY_FROM / MADE_OF / DROPS / CONTAINS / USES| E
-  OC[OutsideChange<br/>git history] -->|ON| E
-```
+<img src="docs/img/ontology.png" alt="온톨로지: ChangeSet(PR)이 Change를 갖고 Change는 Entity에 걸린다. Change는 유효 기간과 NEXT_VALUE로 시간을 잇고, Rationale·Objection은 LLM이 토론에서 뽑은 것, OutsideChange는 master git 이력에서 찾은 바깥 변경이다" width="100%">
 
 - `Change`는 (PR, 엔티티, 속성 경로) 하나다. 목록 원소는 위치 번호가 아니라 내용 키로 부른다(`entries[item=cutlass].prob`).
   번호로 부르면 원소 하나가 끼어도 이력이 갈라진다(3장).
