@@ -1,9 +1,9 @@
 {
  "all": {
   "n": 187,
-  "acc": 0.904,
+  "acc": 0.898,
   "abstain": 1,
-  "f1": 0.298
+  "f1": 0.296
  },
  "by_type": {
   "as_of": {
@@ -35,9 +35,9 @@
   },
   "inherit": {
    "n": 15,
-   "acc": 0.667,
+   "acc": 0.6,
    "abstain": 0,
-   "f1": 0.68
+   "f1": 0.65
   },
   "material": {
    "n": 15,
@@ -55,9 +55,9 @@
   "note": "프롬프트를 고칠 때 본 dev 32문항(꼴마다 앞 4개)을 뺀 것",
   "all": {
    "n": 187,
-   "acc": 0.904,
+   "acc": 0.898,
    "abstain": 1,
-   "f1": 0.298
+   "f1": 0.296
   },
   "by_type": {
    "as_of": {
@@ -89,9 +89,9 @@
    },
    "inherit": {
     "n": 15,
-    "acc": 0.667,
+    "acc": 0.6,
     "abstain": 0,
-    "f1": 0.68
+    "f1": 0.65
    },
    "material": {
     "n": 15,
@@ -111,7 +111,7 @@
   "acc": 0.6,
   "f1": 0.9
  },
- "cost": 0.1956,
+ "cost": 0.1967,
  "cypher_errors": 0,
  "rows": [
   {
@@ -357,9 +357,9 @@
   {
    "qid": "m030",
    "qtype": "inherit",
-   "ok": 1.0,
-   "f1": 1.0,
-   "cost": 0.0010631,
+   "ok": 0.0,
+   "f1": 0.75,
+   "cost": 0.0013395,
    "cypher_error": null
   },
   {
@@ -367,7 +367,7 @@
    "qtype": "inherit",
    "ok": 0.0,
    "f1": 0.0,
-   "cost": 0.0011883,
+   "cost": 0.0013095,
    "cypher_error": null
   },
   {
@@ -375,7 +375,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0009532,
+   "cost": 0.0010249999999999999,
    "cypher_error": null
   },
   {
@@ -383,7 +383,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0012845,
+   "cost": 0.0011968,
    "cypher_error": null
   },
   {
@@ -391,7 +391,7 @@
    "qtype": "inherit",
    "ok": 0.0,
    "f1": 0.0,
-   "cost": 0.001294,
+   "cost": 0.0011678,
    "cypher_error": null
   },
   {
@@ -399,7 +399,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0008967000000000001,
+   "cost": 0.0010332,
    "cypher_error": null
   },
   {
@@ -407,7 +407,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0013449,
+   "cost": 0.0012444,
    "cypher_error": null
   },
   {
@@ -415,7 +415,7 @@
    "qtype": "inherit",
    "ok": 0.0,
    "f1": 0.0,
-   "cost": 0.0013834,
+   "cost": 0.0016397,
    "cypher_error": null
   },
   {
@@ -423,7 +423,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0011470999999999999,
+   "cost": 0.0011992,
    "cypher_error": null
   },
   {
@@ -431,7 +431,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0011684,
+   "cost": 0.0011743,
    "cypher_error": null
   },
   {
@@ -439,7 +439,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.001096,
+   "cost": 0.0011443,
    "cypher_error": null
   },
   {
@@ -447,7 +447,7 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.0011857999999999999,
+   "cost": 0.0010108,
    "cypher_error": null
   },
   {
@@ -455,7 +455,7 @@
    "qtype": "inherit",
    "ok": 0.0,
    "f1": 0.0,
-   "cost": 0.0014424,
+   "cost": 0.0019952,
    "cypher_error": null
   },
   {
@@ -463,15 +463,15 @@
    "qtype": "inherit",
    "ok": 1.0,
    "f1": 1.0,
-   "cost": 0.001005,
+   "cost": 0.0009373999999999999,
    "cypher_error": null
   },
   {
    "qid": "m044",
    "qtype": "inherit",
    "ok": 0.0,
-   "f1": 0.2,
-   "cost": 0.0013992,
+   "f1": 0.0,
+   "cost": 0.0015183,
    "cypher_error": null
   },
   {

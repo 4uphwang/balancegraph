@@ -93,8 +93,10 @@ def text(q: dict, nm: dict[str, str]) -> str:
             return (f"Which items that the monster {name} can drop were changed in balance PRs? Count items listed in "
                     f"its drop item groups and in groups nested inside them, up to two nesting levels.")
         if q["qtype"] == "inherit":
-            return (f"When PR #{q['pr']} changed {name}, which game entities (items, recipes, etc.) that inherit from "
-                    f"it via copy-from were also affected?")
+            # 같은 id의 아이템과 레시피가 함께 있어 부모 타입을 밝힌다(v2 첫 실행에서 inherit 오답 5개의 원인)
+            kind = {"ITEM": "item", "recipe": "recipe", "MONSTER": "monster"}.get(q["entity"].split(":", 1)[0], "entity")
+            return (f"When PR #{q['pr']} changed the {kind} {name}, which game entities (items, recipes, etc.) that "
+                    f"inherit from it via copy-from were also affected?")
     if q["qtype"] == "material":
         return f"Which items made of {name} were changed in balance PRs, and in which PRs?"
     if q["qtype"] == "drop":
