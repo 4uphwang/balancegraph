@@ -65,3 +65,15 @@ def test_verified_selective(version, system, cov, acc, monkeypatch):
     """답·근거 대조(verify.py)로 표시된 문항을 답하지 않을 때의 답한 비율과 답한 것 중 정답."""
     sel = _score(version, system, monkeypatch)["selective"]["verified"]
     assert (sel["coverage"], sel["acc_answered"]) == (cov, acc)
+
+
+def test_self_consistency_v5(monkeypatch):
+    """v5: 1회 답을 따로 답한 2회와 비교해 다르면 답하지 않으면 답한 비율 0.976, 그 가운데 정답 1.0."""
+    monkeypatch.setenv("BG_QSET", "v5")
+    from balancegraph import qa, time_qa, timeline
+
+    for m in (timeline, time_qa, qa):
+        importlib.reload(m)
+    sel = qa.score(Path("results/qa/v5/graph4.jsonl"), offline=True,
+                   partner=Path("results/qa/v5/graph4-r2.jsonl"))["selective"]["consistent"]
+    assert (sel["coverage"], sel["acc_answered"]) == (0.976, 1.0)

@@ -566,7 +566,21 @@ def export(system: str, src: Path) -> Path:
     return dst
 
 
-def score(run_dir: Path, offline: bool = False) -> dict:
+def answer_key(q: dict, a: dict | None):
+    """두 실행의 답이 같은지 비교할 열쇠. 값은 정규화, PR·엔티티는 집합으로 본다."""
+    a = a or {}
+    t = q["qtype"]
+    if t in ("before_pr", "as_of"):
+        return str(timeline._norm(a.get("value"))).strip().lower()
+    if t == "in_release":
+        return a.get("yes_no")
+    if t in ("history", "why"):
+        return tuple(sorted(a.get("prs") or []))
+    return tuple(sorted({(x.split(":", 1)[1] if ":" in x else x).lower() for x in a.get("entities") or []}))
+
+
+def score(run_dir: Path, offline: bool = False, partner: Path | None = None) -> dict:
+    """partner: 같은 문항을 따로 한 번 더 답한 기록. 주면 두 답이 다른 문항을 답하지 않는 자기일치 규칙도 잰다."""
     qs = {q["qid"]: q for q in all_questions()}
     gt = json.loads(GOLD.read_text())["questions"] if offline else None
     ch, rel, nm_rev = {}, {}, defaultdict(set)
@@ -620,7 +634,14 @@ def score(run_dir: Path, offline: bool = False) -> dict:
                                   "f1": round(sum(r.get("f1_master", 0) for r in rows) / max(1, sum("ok_master" in r for r in rows)), 3)},
             "cost": round(sum(r["cost"] for r in rows), 4),
             "cypher_errors": sum(bool(r.get("cypher_error")) for r in rows),
-            "selective": selective(rows, _verify_flags(run_dir)), "rows": rows}
+            "selective": selective(rows, _verify_flags(run_dir), _disagree(qs, answers, partner)), "rows": rows}
+
+
+def _disagree(qs: dict, answers: dict, partner: Path | None) -> set[str] | None:
+    if partner is None:
+        return None
+    other = {r["qid"]: r.get("answer") for r in _records(partner)}
+    return {qid for qid, a in answers.items() if answer_key(qs[qid], a) != answer_key(qs[qid], other.get(qid))}
 
 
 def _verify_flags(run_dir: Path) -> dict[str, list[str]] | None:
@@ -631,16 +652,22 @@ def _verify_flags(run_dir: Path) -> dict[str, list[str]] | None:
     return verify.load(Path(f"results/qa/{timeline.QSET}/{name}.jsonl"))
 
 
-def selective(rows: list[dict], vflags: dict[str, list[str]] | None = None) -> dict:
+def selective(rows: list[dict], vflags: dict[str, list[str]] | None = None, disagree: set[str] | None = None) -> dict:
     """모르면 답하지 않기: 규칙마다 답한 비율(coverage)과 답한 것 가운데 정답 비율(acc_answered).
     unknown: 답 모델이 unknown=true로 표시한 문항을 답하지 않은 것으로 본다.
     unknown_or_empty: 거기에 그래프 쿼리 결과가 빈 문항도 더한다(자료 없이 글 조각만으로 답한 경우).
-    verified: verify.py가 답과 근거가 맞지 않는다고 표시한 문항(모호한 엔티티, 근거에 없는 값·PR 등)을 답하지 않는다."""
+    verified: verify.py가 답과 근거가 맞지 않는다고 표시한 문항(모호한 엔티티, 근거에 없는 값·PR 등)을 답하지 않는다.
+    consistent: 같은 문항을 따로 한 번 더 답한 기록(partner)과 답이 다르면 답하지 않는다.
+    all_checks: consistent + verified + 빈 쿼리 결과."""
     out = {}
     rules = {"none": lambda r: False, "unknown": lambda r: r["flag_unknown"],
              "unknown_or_empty": lambda r: r["flag_unknown"] or r["flag_empty"]}
     if vflags is not None:
         rules["verified"] = lambda r: bool(vflags.get(r["qid"]))
+    if disagree is not None:
+        rules["consistent"] = lambda r: r["qid"] in disagree
+        if vflags is not None:
+            rules["all_checks"] = lambda r: r["qid"] in disagree or bool(vflags.get(r["qid"])) or r["flag_empty"]
     for name, skip in rules.items():
         ans = [r for r in rows if not skip(r) and not r.get("abstain")]
         wrong = [r["qid"] for r in ans if r["ok"] < 1]

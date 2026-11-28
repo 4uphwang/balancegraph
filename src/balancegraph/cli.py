@@ -32,6 +32,7 @@ def main() -> None:
     a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h", "graph3", "graph4", "graph5"],
                    default="vector")
     a.add_argument("--rep", type=int, default=1, help="같은 문항을 몇 번째로 다시 푸는지(2 이상이면 폴더·결과 이름에 -r2처럼 붙는다)")
+    a.add_argument("--partner", default=None, help="score: 따로 한 번 더 답한 실행 이름(예: graph4-r2). 답이 다르면 답하지 않는 규칙도 잰다")
     a.add_argument("--reuse", default=None, help="graph5: 쿼리 결과가 비지 않은 문항은 이 graph4 기록을 그대로 쓴다")
     a.add_argument("--per-type", type=int, default=0, help="꼴마다 앞에서 몇 문항(0이면 전부)")
     a.add_argument("--only", default=None, help="이 꼴만(예: history)")
@@ -157,7 +158,8 @@ def main() -> None:
             print(qa.export(name, out), qa.GOLD, len(qa.gold_table()))
         else:
             if args.offline:
-                res = qa.score(Path(f"results/qa/{timeline.QSET}/{name}.jsonl"), offline=True)
+                res = qa.score(Path(f"results/qa/{timeline.QSET}/{name}.jsonl"), offline=True,
+                               partner=Path(f"results/qa/{timeline.QSET}/{args.partner}.jsonl") if args.partner else None)
             else:
                 res = qa.score(out)
                 Path(f"reports/qa_{'' if timeline.QSET == 'v1' else timeline.QSET + '_'}{name}-haiku-5.5.json").write_text(
