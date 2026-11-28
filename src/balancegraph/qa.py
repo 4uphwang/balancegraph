@@ -354,15 +354,27 @@ def facts(session, uids: list[str], max_paths: int = 20, outside: bool = False, 
     return "\n".join(lines)[: 9000 if focus else 6000]
 
 
-def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -> list[dict]:
+EMPTY_RETRY = """Your query returned no rows. It may be too restrictive: a wrong label or property, an extra condition,
+or a relationship the question does not need. Keep the uids given above. Write a less restrictive query that still answers
+the question."""
+
+
+def _empty(res: str) -> bool:
+    return res.strip() in ("", "[]")
+
+
+def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path, reuse: Path | None = None) -> list[dict]:
+    """reuse: graph5를 잴 때 같은 문항의 graph4 기록 폴더. 쿼리 결과가 비지 않았던 문항은 graph5도 똑같이 묻기 때문에
+    그 기록을 그대로 쓰고, 빈 결과였던 문항만 다시 푼다."""
     out.mkdir(parents=True, exist_ok=True)
     nm = names()
     texts = [text(q, nm) for q in qs]
     k = 10 if system_name == "vector" else 5
     hits = index.search(texts, k)
-    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3", "graph4") else None
-    g3 = system_name in ("graph3", "graph4")
-    g4 = system_name == "graph4"
+    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3", "graph4", "graph5") else None
+    g3 = system_name in ("graph3", "graph4", "graph5")
+    g4 = system_name in ("graph4", "graph5")
+    g5 = system_name == "graph5"
     recs = []
     with driver() as d, d.session(default_access_mode="READ") as s:
         for q, t, h in zip(qs, texts, hits, strict=False):
@@ -370,9 +382,18 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
             if f.exists():
                 recs.append(json.loads(f.read_text()))
                 continue
+            first_cy = None
+            if g5 and reuse and (reuse / f.name).exists():
+                prev = json.loads((reuse / f.name).read_text())
+                if prev.get("cypher_error") or prev.get("graph_rows_chars", 0) > 2:
+                    prev["reused"] = True
+                    f.write_text(json.dumps(prev, ensure_ascii=False))
+                    recs.append(prev)
+                    continue
+                first_cy = prev["cypher"]  # graph4가 실제로 쓴 빈 결과 쿼리에서 출발한다(첫 쿼리를 새로 뽑지 않는다)
             rec = {"qid": q["qid"], "question": t, "retrieved_prs": [ch["pr"] for _, ch in h], "cost": 0.0}
             ctx = _ctx_chunks(h)
-            if system_name in ("graph", "graph2", "graph2h", "graph3", "graph4"):
+            if system_name in ("graph", "graph2", "graph2h", "graph3", "graph4", "graph5"):
                 hint, ef = "", ""
                 if resolve:
                     found = resolve(t)
@@ -387,9 +408,13 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                           facts(s, uids, outside=system_name == "graph2h"))
                 csys = CYPHER_SYSTEM4 if g4 else CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
                 run = (lambda cy: run_cypher3(s, cy)) if g3 else (lambda cy: (*run_cypher(s, cy), None))
-                cy_out, r = _ask(csys, t + hint, CypherOut, budget, 3000 if g3 else 2000)
-                rec["cost"] += r.cost
-                cy = cy_out.cypher if cy_out else ""
+                if first_cy is not None:
+                    cy = first_cy
+                    rec["first_reused"] = True
+                else:
+                    cy_out, r = _ask(csys, t + hint, CypherOut, budget, 3000 if g3 else 2000)
+                    rec["cost"] += r.cost
+                    cy = cy_out.cypher if cy_out else ""
                 res, err, code_uids = run(cy) if cy else ("", "no query", None)
                 if err:  # 한 번 고쳐 쓰게 한다
                     cy_out, r = _ask(csys, f"{t}{hint}\n\nYour previous query failed:\n{cy}\nError: {err}\nWrite a corrected query.",
@@ -397,6 +422,14 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                     rec["cost"] += r.cost
                     cy = cy_out.cypher if cy_out else ""
                     res, err, code_uids = run(cy) if cy else ("", "no query", None)
+                if g5 and not err and _empty(res):  # 빈 결과면 조건을 풀어 한 번 더 묻는다. 행이 나오면 그 쿼리를 쓴다
+                    cy2_out, r = _ask(csys, f"{t}{hint}\n\nYour previous query:\n{cy}\n{EMPTY_RETRY}", CypherOut, budget, 3000)
+                    rec["cost"] += r.cost
+                    cy2 = cy2_out.cypher if cy2_out else ""
+                    res2, err2, uids2 = run(cy2) if cy2 else ("", "no query", None)
+                    rec["retry_cypher"], rec["retry_rows_chars"] = cy2, len(res2)
+                    if not err2 and not _empty(res2):
+                        cy, res, code_uids = cy2, res2, uids2
                 rec["code_entities"] = code_uids
                 rec.update({"cypher": cy, "cypher_error": err, "graph_rows_chars": len(res)})
                 ctx = f"<graph_query>\n{cy}\n</graph_query>\n<graph_result>\n{res or '(no rows)'}\n</graph_result>\n\n{ctx}"
@@ -514,12 +547,13 @@ def gold_table() -> dict:
     return out
 
 
-SLIM = ("qid", "cost", "cypher", "cypher_error", "code_entities", "retrieved_prs")
+SLIM = ("qid", "cost", "cypher", "cypher_error", "code_entities", "retrieved_prs", "graph_rows_chars", "retry_rows_chars",
+        "reused", "first_reused")
 
 
 def export(system: str, src: Path) -> Path:
     """답 기록에서 채점에 필요한 칸만 남겨 results/에 둔다(모델이 쓴 자유 문장 answer.answer와 질문 글은 뺀다)."""
-    dst = Path(f"results/qa/{timeline.QSET}/{system}.jsonl")
+    dst = Path(f"results/qa/{timeline.QSET}/{system}.jsonl")  # system에 반복 번호(-r2)가 붙을 수 있다
     dst.parent.mkdir(parents=True, exist_ok=True)
     lines = []
     for rec in _records(src):
@@ -546,8 +580,11 @@ def score(run_dir: Path, offline: bool = False) -> dict:
         q = qs[rec["qid"]]
         answers[q["qid"]] = rec.get("answer") or {}
         g = grade(q, rec.get("answer"), ch, rel, nm_rev, gold=gt[q["qid"]] if gt else None)
+        a = rec.get("answer") or {}
         rows.append({"qid": q["qid"], "qtype": q["qtype"], **g, "cost": rec["cost"],
-                     "cypher_error": rec.get("cypher_error")})
+                     "cypher_error": rec.get("cypher_error"),
+                     "flag_unknown": bool(a.get("unknown")),
+                     "flag_empty": "graph_rows_chars" in rec and rec["graph_rows_chars"] <= 2})
     by = defaultdict(list)
     for r in rows:
         by[r["qtype"]].append(r)
@@ -581,4 +618,21 @@ def score(run_dir: Path, offline: bool = False) -> dict:
                                   "acc": round(sum(r.get("ok_master", 0) for r in rows) / max(1, sum("ok_master" in r for r in rows)), 3),
                                   "f1": round(sum(r.get("f1_master", 0) for r in rows) / max(1, sum("ok_master" in r for r in rows)), 3)},
             "cost": round(sum(r["cost"] for r in rows), 4),
-            "cypher_errors": sum(bool(r.get("cypher_error")) for r in rows), "rows": rows}
+            "cypher_errors": sum(bool(r.get("cypher_error")) for r in rows),
+            "selective": selective(rows), "rows": rows}
+
+
+def selective(rows: list[dict]) -> dict:
+    """모르면 답하지 않기: 규칙마다 답한 비율(coverage)과 답한 것 가운데 정답 비율(acc_answered).
+    unknown: 답 모델이 unknown=true로 표시한 문항을 답하지 않은 것으로 본다.
+    unknown_or_empty: 거기에 그래프 쿼리 결과가 빈 문항도 더한다(자료 없이 글 조각만으로 답한 경우)."""
+    out = {}
+    rules = {"none": lambda r: False, "unknown": lambda r: r["flag_unknown"],
+             "unknown_or_empty": lambda r: r["flag_unknown"] or r["flag_empty"]}
+    for name, skip in rules.items():
+        ans = [r for r in rows if not skip(r) and not r.get("abstain")]
+        wrong = [r["qid"] for r in ans if r["ok"] < 1]
+        out[name] = {"answered": len(ans), "coverage": round(len(ans) / len(rows), 3),
+                     "acc_answered": round(sum(r["ok"] for r in ans) / max(1, len(ans)), 3),
+                     "wrong_answered": wrong}
+    return out

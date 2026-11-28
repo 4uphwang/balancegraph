@@ -27,6 +27,8 @@ def _score(version: str, system: str, monkeypatch) -> dict:
     ("v2", "vector", 0.08), ("v2", "graph2", 0.898), ("v2", "graph3", 0.952),
     ("v1", "vector", 0.09), ("v1", "graph", 0.72), ("v1", "graph2", 0.825),
     ("v3", "graph3", 0.952), ("v3", "graph4", 0.973),
+    ("v3", "graph3-r2", 0.959), ("v3", "graph4-r2", 0.973), ("v3", "graph4-r3", 0.959),
+    ("v3", "graph5", 0.973), ("v3", "graph5-r2", 0.98), ("v3", "graph5-r3", 0.959),
 ])
 def test_readme_numbers(version, system, acc, monkeypatch):
     assert _score(version, system, monkeypatch)["all"]["acc"] == acc
@@ -45,3 +47,9 @@ def test_search_report(method, hit1):
     """README 검색 표의 test hit@1이 커밋된 reports/search_test.json과 같은지."""
     res = json.loads(Path("reports/search_test.json").read_text())["results"]
     assert [res[s][method]["hit@1"] for s in ("template", "natural_en", "natural_ko")] == hit1
+
+
+def test_selective_v3(monkeypatch):
+    """모르면 답하지 않기: graph4 첫 실행에서 unknown 표시 + 빈 쿼리 결과를 빼면 답한 비율 0.939, 그 가운데 정답 0.986."""
+    sel = _score("v3", "graph4", monkeypatch)["selective"]["unknown_or_empty"]
+    assert (sel["coverage"], sel["acc_answered"]) == (0.939, 0.986)

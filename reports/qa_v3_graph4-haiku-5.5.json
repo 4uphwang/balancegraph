@@ -103,6 +103,37 @@
  },
  "cost": 0.166,
  "cypher_errors": 0,
+ "selective": {
+  "none": {
+   "answered": 146,
+   "coverage": 0.993,
+   "acc_answered": 0.979,
+   "wrong_answered": [
+    "m033",
+    "t007",
+    "t042"
+   ]
+  },
+  "unknown": {
+   "answered": 144,
+   "coverage": 0.98,
+   "acc_answered": 0.979,
+   "wrong_answered": [
+    "m033",
+    "t007",
+    "t042"
+   ]
+  },
+  "unknown_or_empty": {
+   "answered": 138,
+   "coverage": 0.939,
+   "acc_answered": 0.986,
+   "wrong_answered": [
+    "m033",
+    "t007"
+   ]
+  }
+ },
  "rows": [
   {
    "qid": "m000",
@@ -110,7 +141,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.001036,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m001",
@@ -118,7 +151,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0008635,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m002",
@@ -126,7 +161,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0014907,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m003",
@@ -134,7 +171,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0008155,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m004",
@@ -142,7 +181,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0007983,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m005",
@@ -150,7 +191,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0007547999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m006",
@@ -158,7 +201,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.000665,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m007",
@@ -166,7 +211,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.000869,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m008",
@@ -174,7 +221,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0009209999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m009",
@@ -182,7 +231,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0008788,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m010",
@@ -190,7 +241,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0010723,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m011",
@@ -198,7 +251,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0010259,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m012",
@@ -206,7 +261,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.000816,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m013",
@@ -214,7 +271,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0006971,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m014",
@@ -222,7 +281,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0009565,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m015",
@@ -230,7 +291,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0011392,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m016",
@@ -238,7 +301,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0022249,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m017",
@@ -246,7 +311,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0023815,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m018",
@@ -254,7 +321,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0017036,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m019",
@@ -262,7 +331,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0017406,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m020",
@@ -270,7 +341,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0013725999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m021",
@@ -278,7 +351,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0014084,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m022",
@@ -286,7 +361,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0015415,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m023",
@@ -294,7 +371,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0013235999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m024",
@@ -302,7 +381,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0015999999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m025",
@@ -310,7 +391,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0015493,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m026",
@@ -318,7 +401,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0019372,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m027",
@@ -326,7 +411,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0017264,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m028",
@@ -334,7 +421,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0012544000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m029",
@@ -342,7 +431,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0013821,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m030",
@@ -350,7 +441,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0009859,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m031",
@@ -358,7 +451,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0012035000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m032",
@@ -366,7 +461,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0013004000000000002,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m033",
@@ -374,7 +471,9 @@
    "ok": 0.0,
    "f1": 0.571,
    "cost": 0.0015545,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m034",
@@ -382,7 +481,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0011547,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m035",
@@ -390,7 +491,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0009839,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m036",
@@ -398,7 +501,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0010416000000000002,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m037",
@@ -406,7 +511,9 @@
    "ok": 0.0,
    "abstain": true,
    "cost": 0.0011811,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": true,
+   "flag_empty": true
   },
   {
    "qid": "m038",
@@ -414,7 +521,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0010324,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m039",
@@ -422,7 +531,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0012364,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m040",
@@ -430,7 +541,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0009801,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m041",
@@ -438,7 +551,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0011462,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m042",
@@ -446,7 +561,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0010032,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m043",
@@ -454,7 +571,9 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0012179,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m044",
@@ -462,392 +581,504 @@
    "ok": 1.0,
    "f1": 1.0,
    "cost": 0.0009463,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m045",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0011055,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m046",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0009979,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m047",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0006379000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": true
   },
   {
    "qid": "m048",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0012965,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m049",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0010352,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m050",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0009549,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m051",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0009251999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m052",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0010484000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m053",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.000902,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m054",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0010912,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": true,
+   "flag_empty": false
   },
   {
    "qid": "m055",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0010596,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m056",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0010124,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m057",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0008719,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "m058",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0009004,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": true
   },
   {
    "qid": "m059",
    "qtype": "why",
    "ok": 1.0,
    "cost": 0.0015282,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t000",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.001236,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t001",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0011044,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t002",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0013409000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t003",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.001153,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t004",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0010531,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t005",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0016131000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t006",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0014290000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t007",
    "qtype": "before_pr",
    "ok": 0.0,
    "cost": 0.0012852,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t008",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0015386,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t009",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0008922000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t010",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0009903,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t011",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0007895,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": true,
+   "flag_empty": false
   },
   {
    "qid": "t012",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0011099999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t013",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0032345000000000004,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t014",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0020182,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t015",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0013187,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t016",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0018597,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": true
   },
   {
    "qid": "t017",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0013024999999999998,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t018",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0016053999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": true
   },
   {
    "qid": "t019",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0015779000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t020",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0009641999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t021",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0009924,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t022",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0016667000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t023",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0015483,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t024",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0033675999999999997,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t025",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.002161,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t026",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0010257,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t027",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0007545,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t028",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0010649,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t029",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0010926,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t030",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0014469,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t031",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0013051999999999998,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t032",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0016170000000000002,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t033",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.001115,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t034",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0012246,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t035",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0032355,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": true
   },
   {
    "qid": "t036",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0016699,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t037",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0009951,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t038",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0008583,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t039",
    "qtype": "before_pr",
    "ok": 1.0,
    "cost": 0.0015696,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t040",
@@ -856,6 +1087,8 @@
    "f1": 1.0,
    "cost": 0.0010993,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false,
    "ok_master": 1.0,
    "f1_master": 1.0
   },
@@ -866,6 +1099,8 @@
    "f1": 1.0,
    "cost": 0.0013367000000000001,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false,
    "ok_master": 0.0,
    "f1_master": 0.8
   },
@@ -876,6 +1111,8 @@
    "f1": 0.6666666666666666,
    "cost": 0.0011645,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": true,
    "ok_master": 0.0,
    "f1_master": 0.667
   },
@@ -886,6 +1123,8 @@
    "f1": 1.0,
    "cost": 0.0012377,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false,
    "ok_master": 1.0,
    "f1_master": 1.0
   },
@@ -896,6 +1135,8 @@
    "f1": 1.0,
    "cost": 0.0010297000000000001,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false,
    "ok_master": 1.0,
    "f1_master": 1.0
   },
@@ -906,6 +1147,8 @@
    "f1": 1.0,
    "cost": 0.0012005,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false,
    "ok_master": 1.0,
    "f1_master": 1.0
   },
@@ -916,6 +1159,8 @@
    "f1": 1.0,
    "cost": 0.0007620000000000001,
    "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false,
    "ok_master": 0.0,
    "f1_master": 0.8
   },
@@ -924,280 +1169,360 @@
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0008078,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t048",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006734,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t049",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007719000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t050",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006642,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t051",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t052",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006704,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t053",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006894,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t054",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007792000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t055",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007505000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t056",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007222999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t057",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007693,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t058",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006410000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t059",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006642,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t060",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007404,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t061",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006983,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t062",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006931999999999999,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t063",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0013444,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t064",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0008189,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t065",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007483,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t066",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006588,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t067",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007086,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t068",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0008577,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t069",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007652,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t070",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0004769,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t071",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007371,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t072",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007741,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t073",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.000644,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t074",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0005845,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t075",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006643,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t076",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0008627000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t077",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006766,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t078",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007761,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t079",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006164,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t080",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007496,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t081",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007288,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t082",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007994,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t083",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0007197,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t084",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0010046,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t085",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006681,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   },
   {
    "qid": "t086",
    "qtype": "in_release",
    "ok": 1.0,
    "cost": 0.0006743000000000001,
-   "cypher_error": null
+   "cypher_error": null,
+   "flag_unknown": false,
+   "flag_empty": false
   }
  ]
 }
