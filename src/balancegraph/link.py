@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import defaultdict
 from difflib import SequenceMatcher
@@ -14,7 +15,10 @@ from functools import lru_cache
 from pathlib import Path
 
 INDEX = Path("runs/name_index.json")
-LINK_VERSION = "v2"  # 채점 결과 파일 이름에 남긴다. v1: 정규화+유사도만, v2: 괄호·종류 설명 제거
+
+# 채점 결과 파일 이름에 남긴다. v1: 정규화+유사도만, v2: 괄호·종류 설명 제거,
+# v3: v2 + 쉼표·and 목록 나누기 + 이름 임베딩(bge-m3) 최근접. BG_LINK=v3로 고른다
+LINK_VERSION = os.environ.get("BG_LINK", "v2")
 _DROP = re.compile(r"^(a |an |the |pairs? of |set of )")
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -66,6 +70,10 @@ def clean(mention: str) -> str:
 
 
 def link(mention: str) -> list[str]:
+    return link3(mention) if LINK_VERSION == "v3" else link2(mention)
+
+
+def link2(mention: str) -> list[str]:
     """v2: 괄호와 종류 설명을 떼고, 이름이 정확히 맞지 않을 때만 유사도(0.88)를 쓴다."""
     idx, by_word = index()
     raw = clean(mention)
@@ -104,3 +112,58 @@ def _names_of() -> dict[str, list[tuple[str, list[str]]]]:
         for i in ids:
             rev[i].append((k, ids))
     return rev
+
+
+# ---- v3 ----
+EMB = Path("runs/link_cache/names_bge-m3.npy")
+SIM = float(os.environ.get("BG_LINK_SIM", "0.85"))  # dev 40건에서 고른 문턱(id 단위 F1)
+_SPLIT = re.compile(r"\s*(?:,|;|/|\band\b|\bor\b|&)\s*", re.I)
+_ALL = re.compile(r"^(all|every|each|most|some|other|various|several|many)\s+", re.I)
+
+
+@lru_cache(1)
+def _emb():
+    """색인 열쇠(정규화한 id·이름) 전체를 bge-m3로 임베딩. 정답은 보지 않는다(스냅샷 전체)."""
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
+
+    idx, _ = index()
+    keys = sorted(idx)
+    m = SentenceTransformer("BAAI/bge-m3")
+    if EMB.exists() and len(np.load(EMB)) == len(keys):
+        v = np.load(EMB)
+    else:
+        v = m.encode(keys, batch_size=128, normalize_embeddings=True, show_progress_bar=True).astype(np.float16)
+        EMB.parent.mkdir(parents=True, exist_ok=True)
+        np.save(EMB, v)
+    return m, keys, v
+
+
+@lru_cache(20000)
+def _nearest(m: str) -> tuple[str, float]:
+    import numpy as np
+
+    model, keys, v = _emb()
+    q = model.encode([m], normalize_embeddings=True)[0].astype(np.float16)
+    sims = v @ q
+    i = int(np.argmax(sims))
+    return keys[i], float(sims[i])
+
+
+def link3(mention: str) -> list[str]:
+    """v3: 목록이면 나눠서 각각 잇고, v2로 안 이어지는 조각만 임베딩 최근접(유사도 SIM 이상)으로 잇는다."""
+    idx, _ = index()
+    whole = link2(mention)
+    if whole:  # 이름 안에 and가 든 엔티티("salt and pepper")를 먼저 지킨다
+        return whole
+    parts = [_ALL.sub("", x).strip() for x in _SPLIT.split(clean(mention))]
+    parts = [x for x in parts if x] or [mention]
+    out: list[str] = []
+    for part in parts:
+        ids = link2(part)
+        if not ids and norm(part):
+            k, sim = _nearest(norm(part))
+            ids = idx[k] if sim >= SIM else []
+        out += [i for i in ids if i not in out]
+    return out
+

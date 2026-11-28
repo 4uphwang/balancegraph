@@ -95,7 +95,9 @@ def score_pr(gold: list[dict], ex: list[dict]) -> dict:
         if gd and e["direction"] not in ("unknown", "changed"):  # changed는 방향을 말하지 않은 것(기권)으로 본다
             dir_n += 1
             dir_ok += e["direction"] in gd
+    pred_ids = set().union(*(ids for _, ids in linked)) if linked else set()
     return {
+        "n_pred_id": len(pred_ids), "id_tp": len(pred_ids & gold_ents),
         "n_gold": len(gold_pairs), "n_gold_ent": len(gold_ents), "n_ex": len(ex),
         "ent_tp_ex": ent_hits_ex, "ent_tp_gold": len(ent_hit_gold),
         "pair_tp_ex": pair_hit_ex, "pair_tp_gold": len(pair_hit_gold),
@@ -130,6 +132,9 @@ def aggregate(rows: list[dict]) -> dict:
         "gold_changes": s["n_gold"], "gold_entities": s["n_gold_ent"], "extracted_rows": s["n_ex"],
         "entity": pr(s["ent_tp_ex"], s["n_ex"], s["ent_tp_gold"], s["n_gold_ent"])
                   | {"macro_f1": macro("ent_tp_ex", "n_ex", "ent_tp_gold", "n_gold_ent")},
+        # id 단위: PR마다 이은 id 집합 대 정답 엔티티 집합. 한 행이 여러 id로 이어질 때(목록·묶음) 행 단위 정밀도가 후해지는 것을 막는다
+        "entity_id": pr(s["id_tp"], s["n_pred_id"], s["id_tp"], s["n_gold_ent"])
+                     | {"macro_f1": macro("id_tp", "n_pred_id", "id_tp", "n_gold_ent")},
         "entity_attr": pr(s["pair_tp_ex"], s["n_ex"], s["pair_tp_gold"], s["n_gold"])
                        | {"macro_f1": macro("pair_tp_ex", "n_ex", "pair_tp_gold", "n_gold")},
         "value_acc": {"n": s["val_n"], "acc": round(s["val_ok"] / s["val_n"], 3) if s["val_n"] else None},

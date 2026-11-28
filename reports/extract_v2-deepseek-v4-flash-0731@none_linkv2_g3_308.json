@@ -21,6 +21,12 @@
    "f1": 0.185,
    "macro_f1": 0.398
   },
+  "entity_id": {
+   "precision": 0.501,
+   "recall": 0.119,
+   "f1": 0.193,
+   "macro_f1": 0.395
+  },
   "entity_attr": {
    "precision": 0.246,
    "recall": 0.073,
