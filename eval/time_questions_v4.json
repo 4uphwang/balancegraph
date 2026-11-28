@@ -1,0 +1,486 @@
+{
+"seed": 20261205,
+"note": "id·경로·PR·시각만. 질문 글은 time_qa.text(), 정답은 time_qa.gold().",
+"questions": [
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_lc_armguard",
+"path": "armor[0].material[type=lc_steel].covered_by_mat",
+"pr": 87181,
+"qid": "t000"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:uzimag_100rd",
+"path": "weight",
+"pr": 71540,
+"qid": "t001"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_aztec_sword",
+"path": "steps[name=Seating the teeth and applying resin sealant].activity_level",
+"pr": 86821,
+"qid": "t002"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_lc_light_chestplate",
+"path": "armor[2].material[type=lc_steel].thickness",
+"pr": 87252,
+"qid": "t003"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_lc_heavyarmguard",
+"path": "armor[0].encumbrance",
+"pr": 87181,
+"qid": "t004"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_warhammer",
+"path": "steps[name=Fitting and wedging the head to the handle.  Attaching langets].time",
+"pr": 86972,
+"qid": "t005"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:throwing_axe",
+"path": "volume",
+"pr": 77850,
+"qid": "t006"
+},
+{
+"qtype": "before_pr",
+"entity": "SPELL:shady_raptor_spawn",
+"path": "max_aoe",
+"pr": 73704,
+"qid": "t007"
+},
+{
+"qtype": "before_pr",
+"entity": "profession:paramedic",
+"path": "skills[name=driving].level",
+"pr": 86823,
+"qid": "t008"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:hi_q_distillate",
+"path": "weight",
+"pr": 80971,
+"qid": "t009"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:donut_holes",
+"path": "weight",
+"pr": 81045,
+"qid": "t010"
+},
+{
+"qtype": "before_pr",
+"entity": "mission_definition:MISSION_ROBOFAC_MERC_1_RADIO",
+"path": "start.assign_mission_target.om_terrain",
+"pr": 85413,
+"qid": "t011"
+},
+{
+"qtype": "before_pr",
+"entity": "profession:combat-mechanic",
+"path": "requirement",
+"pr": 85485,
+"qid": "t012"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:ANTLERS_BASH",
+"path": "flat_bonuses[0].scale",
+"pr": 84912,
+"qid": "t013"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:ccpmag",
+"path": "volume",
+"pr": 71540,
+"qid": "t014"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_cavalry_sabre",
+"path": "steps[name=Final sanding and polishing].time",
+"pr": 86972,
+"qid": "t015"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:mp40mag_32rd",
+"path": "weight",
+"pr": 71540,
+"qid": "t016"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:glock_drum_50rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t017"
+},
+{
+"qtype": "before_pr",
+"entity": "npc_class:NC_godco_zachary_montes",
+"path": "skills[skill=cutting].bonus",
+"pr": 80691,
+"qid": "t018"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_lc_lightplate",
+"path": "armor[0].material[type=lc_steel].thickness",
+"pr": 87252,
+"qid": "t019"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:undershirt",
+"path": "warmth",
+"pr": 74189,
+"qid": "t020"
+},
+{
+"qtype": "before_pr",
+"entity": "MONSTER:mon_turret_searchlight",
+"path": "weight",
+"pr": 80046,
+"qid": "t021"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:thermal_outfit_on",
+"path": "power_draw",
+"pr": 78834,
+"qid": "t022"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:watermelon_wedge",
+"path": "price_postapoc",
+"pr": 80332,
+"qid": "t023"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:skull_sheep",
+"path": "copy-from",
+"pr": 87185,
+"qid": "t024"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:lightstrip",
+"path": "copy-from",
+"pr": 76029,
+"qid": "t025"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:smart_phone",
+"path": "weight",
+"pr": 76029,
+"qid": "t026"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:crutches",
+"path": "melee_damage.bash",
+"pr": 72375,
+"qid": "t027"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:bolt_ballista_steel",
+"path": "dispersion",
+"pr": 76809,
+"qid": "t028"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:hood_survivor",
+"path": "environmental_protection",
+"pr": 85635,
+"qid": "t029"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:pants_survivor",
+"path": "pocket_data[2].max_contains_weight",
+"pr": 83618,
+"qid": "t030"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:skull_canis",
+"path": "copy-from",
+"pr": 87185,
+"qid": "t031"
+},
+{
+"qtype": "before_pr",
+"entity": "movement_mode:prone",
+"path": "change_good_animal",
+"pr": 85021,
+"qid": "t032"
+},
+{
+"qtype": "before_pr",
+"entity": "proficiency:prof_quenching",
+"path": "default_time_multiplier",
+"pr": 75358,
+"qid": "t033"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:hood_wsurvivor",
+"path": "warmth",
+"pr": 85635,
+"qid": "t034"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:ANTLERS_BASH_CRIT",
+"path": "flat_bonuses[0].scale",
+"pr": 84912,
+"qid": "t035"
+},
+{
+"qtype": "before_pr",
+"entity": "material:ch_steel_chain",
+"path": "resist.bullet",
+"pr": 87144,
+"qid": "t036"
+},
+{
+"qtype": "before_pr",
+"entity": "vehicle_part:engine_electric_tiny",
+"path": "energy_consumption",
+"pr": 82902,
+"qid": "t037"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:survivor_pack",
+"path": "pocket_data[0].max_contains_volume",
+"pr": 85635,
+"qid": "t038"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:combat_exoskeleton_armor_leg_heavy",
+"path": "price",
+"pr": 73384,
+"qid": "t039"
+},
+{
+"qtype": "in_release",
+"pr": 82649,
+"qid": "t040"
+},
+{
+"qtype": "in_release",
+"pr": 81455,
+"qid": "t041"
+},
+{
+"qtype": "in_release",
+"pr": 73390,
+"qid": "t042"
+},
+{
+"qtype": "in_release",
+"pr": 84609,
+"qid": "t043"
+},
+{
+"qtype": "in_release",
+"pr": 84292,
+"qid": "t044"
+},
+{
+"qtype": "in_release",
+"pr": 71302,
+"qid": "t045"
+},
+{
+"qtype": "in_release",
+"pr": 83328,
+"qid": "t046"
+},
+{
+"qtype": "in_release",
+"pr": 85855,
+"qid": "t047"
+},
+{
+"qtype": "in_release",
+"pr": 78627,
+"qid": "t048"
+},
+{
+"qtype": "in_release",
+"pr": 86849,
+"qid": "t049"
+},
+{
+"qtype": "in_release",
+"pr": 86094,
+"qid": "t050"
+},
+{
+"qtype": "in_release",
+"pr": 85261,
+"qid": "t051"
+},
+{
+"qtype": "in_release",
+"pr": 84642,
+"qid": "t052"
+},
+{
+"qtype": "in_release",
+"pr": 83799,
+"qid": "t053"
+},
+{
+"qtype": "in_release",
+"pr": 84672,
+"qid": "t054"
+},
+{
+"qtype": "in_release",
+"pr": 85154,
+"qid": "t055"
+},
+{
+"qtype": "in_release",
+"pr": 86146,
+"qid": "t056"
+},
+{
+"qtype": "in_release",
+"pr": 83618,
+"qid": "t057"
+},
+{
+"qtype": "in_release",
+"pr": 81798,
+"qid": "t058"
+},
+{
+"qtype": "in_release",
+"pr": 76691,
+"qid": "t059"
+},
+{
+"qtype": "in_release",
+"pr": 72957,
+"qid": "t060"
+},
+{
+"qtype": "in_release",
+"pr": 72536,
+"qid": "t061"
+},
+{
+"qtype": "in_release",
+"pr": 80332,
+"qid": "t062"
+},
+{
+"qtype": "in_release",
+"pr": 82765,
+"qid": "t063"
+},
+{
+"qtype": "in_release",
+"pr": 81211,
+"qid": "t064"
+},
+{
+"qtype": "in_release",
+"pr": 72687,
+"qid": "t065"
+},
+{
+"qtype": "in_release",
+"pr": 75505,
+"qid": "t066"
+},
+{
+"qtype": "in_release",
+"pr": 74385,
+"qid": "t067"
+},
+{
+"qtype": "in_release",
+"pr": 73704,
+"qid": "t068"
+},
+{
+"qtype": "in_release",
+"pr": 83754,
+"qid": "t069"
+},
+{
+"qtype": "in_release",
+"pr": 86020,
+"qid": "t070"
+},
+{
+"qtype": "in_release",
+"pr": 73458,
+"qid": "t071"
+},
+{
+"qtype": "in_release",
+"pr": 85398,
+"qid": "t072"
+},
+{
+"qtype": "in_release",
+"pr": 84589,
+"qid": "t073"
+},
+{
+"qtype": "in_release",
+"pr": 80813,
+"qid": "t074"
+},
+{
+"qtype": "in_release",
+"pr": 75729,
+"qid": "t075"
+},
+{
+"qtype": "in_release",
+"pr": 75354,
+"qid": "t076"
+},
+{
+"qtype": "in_release",
+"pr": 81492,
+"qid": "t077"
+},
+{
+"qtype": "in_release",
+"pr": 86821,
+"qid": "t078"
+},
+{
+"qtype": "in_release",
+"pr": 87110,
+"qid": "t079"
+}
+]
+}

@@ -12,8 +12,8 @@ def _score(version: str, system: str, monkeypatch) -> dict:
         monkeypatch.setenv("BG_CHANGES", "changes.jsonl")
     else:
         monkeypatch.delenv("BG_CHANGES", raising=False)
-    if version == "v3":
-        monkeypatch.setenv("BG_QSET", "v3")
+    if version in ("v3", "v4"):
+        monkeypatch.setenv("BG_QSET", version)
     else:
         monkeypatch.delenv("BG_QSET", raising=False)
     from balancegraph import qa, time_qa, timeline
@@ -29,6 +29,7 @@ def _score(version: str, system: str, monkeypatch) -> dict:
     ("v3", "graph3", 0.952), ("v3", "graph4", 0.973),
     ("v3", "graph3-r2", 0.959), ("v3", "graph4-r2", 0.973), ("v3", "graph4-r3", 0.959),
     ("v3", "graph5", 0.973), ("v3", "graph5-r2", 0.98), ("v3", "graph5-r3", 0.959),
+    ("v4", "graph4", 0.94),
 ])
 def test_readme_numbers(version, system, acc, monkeypatch):
     assert _score(version, system, monkeypatch)["all"]["acc"] == acc
@@ -57,7 +58,7 @@ def test_selective_v3(monkeypatch):
 
 @pytest.mark.parametrize(("version", "system", "cov", "acc"), [
     ("v3", "graph4", 0.973, 0.993), ("v3", "graph4-r2", 0.973, 0.986), ("v3", "graph4-r3", 0.98, 0.972),
-    ("v2", "graph3", 0.952, 0.978),
+    ("v2", "graph3", 0.952, 0.978), ("v4", "graph4", 0.97, 0.938),
 ])
 def test_verified_selective(version, system, cov, acc, monkeypatch):
     """답·근거 대조(verify.py)로 표시된 문항을 답하지 않을 때의 답한 비율과 답한 것 중 정답."""

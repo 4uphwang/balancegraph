@@ -21,14 +21,14 @@ from .graph import _j, driver
 
 # v2(목록 원소 내용 키 경로, 질문 글 수리, 새 seed)는 따로 둔다. v1 숫자는 BG_CHANGES=changes.jsonl로 다시 낸다
 EVAL = Path({"v1": "eval/time_questions.json"}.get(timeline.QSET, f"eval/time_questions_{timeline.QSET}.json"))
-SEEDS = {"v1": 20261127, "v2": 20261201, "v3": 20261203}
+SEEDS = {"v1": 20261127, "v2": 20261201, "v3": 20261203, "v4": 20261205}
+PRIOR = {"v3": ["v2"], "v4": ["v2", "v3"]}  # 새 판은 앞 판에서 쓴 문항을 다시 뽑지 않는다
 
 
 def _seen_before() -> set[tuple]:
-    """v3: v2 문항에 쓴 (꼴, 엔티티, 경로, PR)은 다시 뽑지 않는다."""
-    if timeline.QSET != "v3":
-        return set()
-    old = json.loads(Path("eval/time_questions_v2.json").read_text())["questions"]
+    """v3 이후: 앞 판 문항에 쓴 (꼴, 엔티티, 경로, PR)은 다시 뽑지 않는다."""
+    old = [q for v in PRIOR.get(timeline.QSET, [])
+           for q in json.loads(Path(f"eval/time_questions_{v}.json").read_text())["questions"]]
     return {(q["qtype"], q.get("entity"), q.get("path"), q.get("pr")) for q in old}
 
 

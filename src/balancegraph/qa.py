@@ -49,13 +49,12 @@ MAKE = {
 
 
 def make(seed: int | None = None, n_each: int = 15) -> list[dict]:
-    seed = seed or {"v1": 20261128, "v2": 20261202, "v3": 20261204}[timeline.QSET]
+    seed = seed or {"v1": 20261128, "v2": 20261202, "v3": 20261204, "v4": 20261206}[timeline.QSET]
     rng = random.Random(seed)
     qs = []
-    seen: set[tuple] = set()
-    if timeline.QSET == "v3":  # v2에서 쓴 문항은 다시 뽑지 않는다
-        seen = {(q["qtype"], q["entity"], q.get("pr"), q.get("path"))
-                for q in json.loads(Path("eval/multihop_questions_v2.json").read_text())["questions"]}
+    seen = {(q["qtype"], q["entity"], q.get("pr"), q.get("path"))  # 앞 판에서 쓴 문항은 다시 뽑지 않는다
+            for v in time_qa.PRIOR.get(timeline.QSET, [])
+            for q in json.loads(Path(f"eval/multihop_questions_{v}.json").read_text())["questions"]}
     with driver() as d, d.session() as s:
         for kind, cy in MAKE.items():
             rows = sorted((dict(r) for r in s.run(cy)), key=lambda r: (r.get("pr") or 0, r["key"]))

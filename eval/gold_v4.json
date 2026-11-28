@@ -1,0 +1,774 @@
+{
+"note": "qa score --offline용 정답 표. 값은 CDDA 게임 데이터(CC BY-SA 3.0)",
+"questions": {
+"t000": {
+"gold": 100
+},
+"t001": {
+"gold": "780 g"
+},
+"t002": {
+"gold": "LIGHT_EXERCISE"
+},
+"t003": {
+"gold": 1.45
+},
+"t004": {
+"gold": 20
+},
+"t005": {
+"gold": "30 m"
+},
+"t006": {
+"gold": "750 ml"
+},
+"t007": {
+"gold": 2
+},
+"t008": {
+"gold": 3
+},
+"t009": {
+"gold": "1 g"
+},
+"t010": {
+"gold": "62 g"
+},
+"t011": {
+"gold": "radio_tower_1"
+},
+"t012": {
+"gold": "achievement_reach_military_bunker"
+},
+"t013": {
+"gold": 0.25
+},
+"t014": {
+"gold": "176 ml"
+},
+"t015": {
+"gold": "3 h"
+},
+"t016": {
+"gold": "303 g"
+},
+"t017": {
+"gold": "500 ml"
+},
+"t018": {
+"gold": 2
+},
+"t019": {
+"gold": 1.55
+},
+"t020": {
+"gold": 10
+},
+"t021": {
+"gold": "120 kg"
+},
+"t022": {
+"gold": "130 W"
+},
+"t023": {
+"gold": "40 cent"
+},
+"t024": {
+"gold": "skull_abstract"
+},
+"t025": {
+"gold": "lightstrip_base"
+},
+"t026": {
+"gold": "200 g"
+},
+"t027": {
+"gold": 24
+},
+"t028": {
+"gold": 35
+},
+"t029": {
+"gold": 3
+},
+"t030": {
+"gold": "2 kg"
+},
+"t031": {
+"gold": "skull_abstract"
+},
+"t032": {
+"gold": "You stop your steed."
+},
+"t033": {
+"gold": 3
+},
+"t034": {
+"gold": 75
+},
+"t035": {
+"gold": 0.375
+},
+"t036": {
+"gold": 6.5
+},
+"t037": {
+"gold": "2 kW"
+},
+"t038": {
+"gold": "30 L"
+},
+"t039": {
+"gold": "20 kUSD"
+},
+"t040": {
+"gold": false
+},
+"t041": {
+"gold": true
+},
+"t042": {
+"gold": true
+},
+"t043": {
+"gold": false
+},
+"t044": {
+"gold": false
+},
+"t045": {
+"gold": true
+},
+"t046": {
+"gold": false
+},
+"t047": {
+"gold": true
+},
+"t048": {
+"gold": true
+},
+"t049": {
+"gold": false
+},
+"t050": {
+"gold": false
+},
+"t051": {
+"gold": false
+},
+"t052": {
+"gold": false
+},
+"t053": {
+"gold": false
+},
+"t054": {
+"gold": false
+},
+"t055": {
+"gold": false
+},
+"t056": {
+"gold": false
+},
+"t057": {
+"gold": false
+},
+"t058": {
+"gold": false
+},
+"t059": {
+"gold": true
+},
+"t060": {
+"gold": true
+},
+"t061": {
+"gold": true
+},
+"t062": {
+"gold": true
+},
+"t063": {
+"gold": false
+},
+"t064": {
+"gold": true
+},
+"t065": {
+"gold": true
+},
+"t066": {
+"gold": true
+},
+"t067": {
+"gold": true
+},
+"t068": {
+"gold": true
+},
+"t069": {
+"gold": false
+},
+"t070": {
+"gold": false
+},
+"t071": {
+"gold": true
+},
+"t072": {
+"gold": false
+},
+"t073": {
+"gold": false
+},
+"t074": {
+"gold": true
+},
+"t075": {
+"gold": true
+},
+"t076": {
+"gold": true
+},
+"t077": {
+"gold": true
+},
+"t078": {
+"gold": false
+},
+"t079": {
+"gold": false
+},
+"m000": {
+"names": {
+"clay pellet": [
+"pebble_clay"
+],
+"clay canning pot": [
+"pot_canning_clay"
+]
+}
+},
+"m001": {
+"names": {
+"almond milk": [
+"almond_milk"
+],
+"peanut butter": [
+"peanutbutter"
+],
+"fluffernutter sandwich": [
+"sandwich_pbf"
+]
+}
+},
+"m002": {
+"names": {
+"cataphract armor": [
+"armor_thessalonian"
+],
+"cataphract leggings": [
+"leggings_thessalonian"
+]
+}
+},
+"m003": {
+"names": {
+"steel-plated kevlar jumpsuit": [
+"hsurvivor_jumpsuit"
+],
+"light kevlar jumpsuit": [
+"lsurvivor_jumpsuit"
+],
+"kevlar jumpsuit": [
+"survivor_jumpsuit"
+],
+"compression top": [
+"under_armor"
+],
+"compression shorts": [
+"under_armor_shorts"
+],
+"fur kevlar jumpsuit": [
+"wsurvivor_jumpsuit"
+],
+"faux fur kevlar jumpsuit": [
+"wsurvivor_jumpsuit_nofur"
+]
+}
+},
+"m004": {
+"names": {
+"pro fishing rod": [
+"fishing_rod_professional"
+],
+"telescoping fishing rod (packed)": [
+"fishing_rod_tele_packed"
+],
+"lead (id lead)": [
+"lead"
+]
+}
+},
+"m005": {
+"names": {
+"wool cloak": [
+"cloak_wool"
+],
+"greatcoat": [
+"greatcoat"
+]
+}
+},
+"m006": {
+"names": {
+"case hardened arm guard": [
+"armor_ch_armguard"
+],
+"case hardened light arm guard": [
+"armor_ch_lightarmguard"
+],
+"large steel drum": [
+"hd_steel_drum"
+],
+"hardened armored jeans": [
+"jeans_mod_ch"
+],
+"exodii worker": [
+"mon_exodii_worker"
+]
+}
+},
+"m007": {
+"names": {
+"diamond dental grill": [
+"diamond_dental_grill"
+],
+"gold (id gold_small)": [
+"gold_small"
+]
+}
+},
+"m008": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m009": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m010": {
+"names": {
+"riot chest guard": [
+"armor_riot_torso"
+],
+"pair of bifocal glasses": [
+"glasses_bifocal"
+],
+"pair of reading glasses": [
+"glasses_reading"
+],
+"heavy-duty flashlight (off)": [
+"heavy_flashlight"
+],
+"leg ammo pouch": [
+"legpouch_large"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m011": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m012": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m013": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"scrap metal": [
+"scrap"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m014": {
+"names": {
+"flashlight (off)": [
+"flashlight"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m015": {
+"names": {
+"geiger counter (off)": [
+"geiger_off"
+],
+"dust mask": [
+"mask_dust"
+]
+}
+},
+"m016": {
+"names": {
+"glass shard": [
+"glass_shard"
+],
+"gold (id gold_small)": [
+"gold_small"
+],
+"marble": [
+"marble"
+],
+"scrap metal": [
+"scrap"
+],
+"bone skewer": [
+"skewer_bone"
+]
+}
+},
+"m017": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m018": {
+"names": {
+"dress": [
+"dress"
+],
+"rapier (id rapier_fake)": [
+"rapier_fake"
+],
+"tuxedo": [
+"tux"
+],
+"union suit": [
+"union_suit"
+]
+}
+},
+"m019": {
+"names": {
+"ice axe": [
+"iceaxe"
+]
+}
+},
+"m020": {
+"names": {
+"dress": [
+"dress"
+],
+"ripped jeans": [
+"jeans_ripped"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"leather skirt": [
+"skirt_leather"
+],
+"long skirt": [
+"skirt_long"
+],
+"compression shorts": [
+"under_armor_shorts"
+]
+}
+},
+"m021": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m022": {
+"names": {
+"riot chest guard": [
+"armor_riot_torso"
+],
+"pair of bifocal glasses": [
+"glasses_bifocal"
+],
+"pair of reading glasses": [
+"glasses_reading"
+],
+"heavy-duty flashlight (off)": [
+"heavy_flashlight"
+],
+"leg ammo pouch": [
+"legpouch_large"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m023": {
+"names": {}
+},
+"m024": {
+"names": {
+"mild steel shamshir": [
+"lc_scimitar"
+],
+"shamshir (id scimitar)": [
+"scimitar"
+],
+"shamshir (id scimitar_fake)": [
+"scimitar_fake"
+],
+"shamshir (id scimitar_inferior)": [
+"scimitar_inferior"
+]
+}
+},
+"m025": {
+"names": {}
+},
+"m026": {
+"names": {}
+},
+"m027": {
+"names": {
+"cockroach": [
+"mon_large_cockroach"
+],
+"pregnant giant cockroach": [
+"mon_pregnant_giant_cockroach"
+]
+}
+},
+"m028": {
+"names": {
+"zombie (id mon_pseudo_dormant_zombie)": [
+"mon_pseudo_dormant_zombie"
+],
+"malicious mane": [
+"mon_zombie_fursuit"
+],
+"zombie medic": [
+"mon_zombie_medical"
+],
+"prisoner zombie": [
+"mon_zombie_prisoner"
+],
+"ravenous reenactor": [
+"mon_zombie_reenactor"
+],
+"sleek zombie": [
+"mon_zombie_resort_dancer"
+]
+}
+},
+"m029": {
+"names": {
+"industrial trash can (id integrated_trashcan)": [
+"integrated_trashcan"
+]
+}
+},
+"m030": {
+"names": {}
+},
+"m031": {
+"names": {}
+},
+"m032": {
+"names": {}
+},
+"m033": {
+"names": {
+"case hardened light plate armor": [
+"armor_ch_lightplate"
+],
+"high steel light plate armor (id armor_hc_lightplate)": [
+"armor_hc_lightplate"
+],
+"medium steel light plate armor (id armor_mc_lightplate)": [
+"armor_mc_lightplate"
+],
+"tempered light plate armor": [
+"armor_qt_lightplate"
+]
+}
+},
+"m034": {
+"names": {
+"tanto (id tanto_fake)": [
+"tanto_fake"
+],
+"tanto (id tanto_inferior)": [
+"tanto_inferior"
+]
+}
+},
+"m035": {
+"names": {
+"paramilitary zombie": [
+"mon_zombie_paramilitary"
+],
+"veteran survivor zombie": [
+"mon_zombie_survivor_elite"
+],
+"zombie survivor test only": [
+"mon_zombie_survivor_no_weakpoints"
+]
+}
+},
+"m036": {
+"names": {}
+},
+"m037": {
+"names": {
+"medical horror": [
+"mon_zombie_medical_brute"
+],
+"prisoner brute": [
+"mon_zombie_prisoner_brute"
+]
+}
+},
+"m038": {},
+"m039": {},
+"m040": {},
+"m041": {},
+"m042": {},
+"m043": {},
+"m044": {},
+"m045": {},
+"m046": {},
+"m047": {},
+"m048": {},
+"m049": {},
+"m050": {},
+"m051": {},
+"m052": {}
+}
+}
