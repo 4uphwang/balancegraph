@@ -26,6 +26,9 @@ def main() -> None:
     t = sub.add_parser("timeline", help="3장 시간축: 값 사슬 확인, 릴리스 소속, 어긋남 표본 추적, 시간 질문")
     t.add_argument("action", choices=["check", "release", "gaps", "questions", "graph-check", "extra", "history"])
     t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
+    dm = sub.add_parser("demo", help="README 데모: 4장 실제 답 기록을 질문 → Cypher → Neo4j 결과 → 답 → 채점 순서로 보인다(무료)")
+    dm.add_argument("qid", nargs="+", help="문항 id(예: t001 m003). 판은 BG_QSET")
+    dm.add_argument("--system", default="graph4")
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
     a.add_argument("action", choices=["make", "run", "score", "export", "verify"])
     a.add_argument("--offline", action="store_true", help="score: results/와 eval/gold_*.json만으로 채점(가공 데이터·API 불필요)")
@@ -130,6 +133,13 @@ def main() -> None:
         else:
             res = time_qa.check()
         print(json.dumps(res, ensure_ascii=False, indent=1))
+    elif args.cmd == "demo":
+        from . import demo
+
+        for i, qid in enumerate(args.qid):
+            if i:
+                print()
+            demo.show(qid, args.system)
     elif args.cmd == "qa":
         from . import qa, rag, timeline
 

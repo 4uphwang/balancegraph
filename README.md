@@ -19,6 +19,11 @@
 같은 구조는 패치노트와 기획 데이터 테이블이 있는 라이브 게임에 그대로 옮길 수 있습니다.
 PR은 패치나 빌드로, JSON diff는 데이터 테이블 변경 이력으로, 릴리스 브랜치는 라이브 빌드로 바꾸면 됩니다.
 
+<img src="docs/img/demo.gif" alt="데모: 질문 → 엔티티 잇기 → Haiku가 쓴 Cypher → Neo4j 읽기 전용 실행 결과 → 답 → diff 정답으로 코드 채점. PR 직전 값 질문 하나와 몬스터 드롭 여러 단계 질문 하나" width="100%">
+
+<sub>v5 문항 t001(PR 직전 값)과 m002(몬스터 → 드롭 그룹 → 아이템)의 실제 답 기록을 재생한 화면입니다. Cypher는 로컬 Neo4j에서 다시 실행한 결과입니다.
+`BG_QSET=v5 uv run balancegraph demo t001 m002`, GIF는 `scripts/demo_gif.py`로 만듭니다.</sub>
+
 ## 결과 한눈에
 
 ### 처음 보는 125문항에서 정답률 0.976
