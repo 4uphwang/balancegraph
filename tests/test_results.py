@@ -57,8 +57,8 @@ def test_selective_v3(monkeypatch):
 
 
 @pytest.mark.parametrize(("version", "system", "cov", "acc"), [
-    ("v3", "graph4", 0.973, 0.993), ("v3", "graph4-r2", 0.973, 0.986), ("v3", "graph4-r3", 0.98, 0.972),
-    ("v2", "graph3", 0.952, 0.978), ("v4", "graph4", 0.97, 0.938),
+    ("v3", "graph4", 0.966, 0.993), ("v3", "graph4-r2", 0.959, 0.986), ("v3", "graph4-r3", 0.98, 0.972),
+    ("v2", "graph3", 0.829, 0.987), ("v4", "graph4", 0.947, 0.944),
 ])
 def test_verified_selective(version, system, cov, acc, monkeypatch):
     """답·근거 대조(verify.py)로 표시된 문항을 답하지 않을 때의 답한 비율과 답한 것 중 정답."""

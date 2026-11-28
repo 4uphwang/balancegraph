@@ -94,7 +94,9 @@ def text(q: dict, nm: dict[str, str]) -> str:
         if q["qtype"] == "material":
             return (f"Which game entities (items, monsters, etc.) made of {name} were changed in balance PRs, "
                     f"and in which PRs?")
-        if q["qtype"] == "drop" and timeline.QSET == "v3":  # v2 m019·m023: "두 단계"를 세 단계로 읽었다. 정답은 그룹 안 + 그 안 그룹 한 단계
+        # v2 m019·m023: "두 단계"를 세 단계로 읽었다. 정답은 그룹 안 + 그 안 그룹 한 단계.
+        # v3부터 이 문장을 쓴다(v4 첫 실행은 조건을 v3만으로 잘못 둬서 v2 문장으로 나갔다)
+        if q["qtype"] == "drop" and timeline.QSET != "v2":
             return (f"Which items that the monster {name} can drop were changed in balance PRs? Count items listed directly "
                     f"in its drop item groups, plus items in groups nested one level inside those groups (not deeper).")
         if q["qtype"] == "drop":

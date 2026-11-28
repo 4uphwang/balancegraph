@@ -65,7 +65,7 @@
 {"qid": "t004", "flags": []}
 {"qid": "t005", "flags": []}
 {"qid": "t006", "flags": []}
-{"qid": "t007", "flags": ["value_unsupported"]}
+{"qid": "t007", "flags": ["index_missing", "value_unsupported"]}
 {"qid": "t008", "flags": []}
 {"qid": "t009", "flags": []}
 {"qid": "t010", "flags": []}
@@ -82,7 +82,7 @@
 {"qid": "t021", "flags": []}
 {"qid": "t022", "flags": []}
 {"qid": "t023", "flags": []}
-{"qid": "t024", "flags": []}
+{"qid": "t024", "flags": ["index_missing"]}
 {"qid": "t025", "flags": []}
 {"qid": "t026", "flags": []}
 {"qid": "t027", "flags": []}

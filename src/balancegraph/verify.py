@@ -10,6 +10,10 @@
 - pr_unsupported: 바뀐 횟수·PR 질문에서, 답한 PR이 쿼리 결과 행에도, 그 경로의 변경 PR에도 없다.
 - no_value: 값을 묻는 질문인데 값 칸이 비었다(unknown 표시도 없이 글로만 답했다).
 - type_mismatch: 질문이 "the recipe X"처럼 종류를 밝혔는데, 쿼리가 X의 다른 종류 uid를 썼다.
+- depth_violation: 질문이 묶음 깊이를 정했는데("nested one level inside those groups (not deeper)"), 쿼리의 CONTAINS 가변 길이
+  위 한계가 그보다 크거나 없다. 드롭 그룹에서 아이템까지 직접이면 1단계, 한 단계 안쪽 묶음이면 2단계까지다.
+- index_missing: 값·이력 질문에 "#N" 번호가 있는데(PR 번호 말고) 쿼리에 [N-1]이 없다. 원소가 하나뿐이면 맞을 수도 있지만,
+  번호를 무시한 쿼리라 근거가 약하다고 본다.
 날짜 기준 값이나 PR 목록이 완전한지는 보지 않는다. 그것을 보려면 코드가 답을 직접 다시 계산해야 하고, 정답 표도 같은 계산이라 시험이 무의미해진다.
 결과는 results/qa/<판>/verify/<실행>.jsonl에 문항마다 표시만 남겨, 채점은 오프라인으로 다시 낼 수 있다.
 """
@@ -105,6 +109,16 @@ def flags(rec: dict, q: dict, rows: list[dict] | None, hist: tuple[list, set[int
             if used - {want}:  # 질문이 밝힌 종류가 아닌 uid를 썼다
                 out.append("type_mismatch")
                 break
+    depth = 2 if "nested one level inside those groups" in ql else 3 if "up to two nesting levels" in ql else None
+    if depth is not None:
+        for lo, dots, hi in re.findall(r"CONTAINS\s*\*\s*(\d*)\s*(\.\.)?\s*(\d*)", cy, re.I):
+            top = hi if dots else lo  # 위 한계. 비었으면 끝없음
+            if top == "" or int(top) > depth:
+                out.append("depth_violation")
+                break
+    nums = [int(n) for n in re.findall(r"(?<!PR )#(\d+)", rec["question"])]
+    if (t in VALUE_Q or t == "history") and any(f"[{n - 1}]" not in cy for n in nums):  # 값을 고르는 질문만
+        out.append("index_missing")
     leaves = _leaves(rows or [], []) + hist[0]
     if t in VALUE_Q and not a.get("value") and not a.get("unknown"):
         out.append("no_value")
