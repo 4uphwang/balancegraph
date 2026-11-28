@@ -111,6 +111,15 @@ Return JSON with:
   the author accepted them (accepted / rejected / unclear).
 Quote evidence briefly. Output JSON only."""
 
+CAND_NOTE = """
+
+A list of candidate entity ids from the game data follows the discussion. It was found by matching words
+in the text, so most candidates are NOT changed. Use it only to write the right id:
+- When an entity in the text is one of the candidates, write the candidate id instead of the name.
+- When the text names a group ("all acid chitin armor", "extended fishing rods") and some candidates are
+  clearly members of that group, write one row per member candidate.
+- Never add a change just because an entity is in the list. Entities not in the list are written as before."""
+
 _TEMPLATE = re.compile(r"<!--.*?-->", re.S)
 
 
@@ -128,7 +137,7 @@ def discussion_raw(pr: dict, limit: int = 40000) -> str:
     return text[:limit]
 
 
-def run(model: str, prs: list[int], out_dir: Path, workers: int = 6, max_tokens: int = 12000) -> list[dict]:
+def run(model: str, prs: list[int], out_dir: Path, workers: int = 6, max_tokens: int = 12000, cand: bool = False) -> list[dict]:
     """PR마다 결과를 out_dir/<번호>.json에 둔다. 이미 있으면 건너뛴다."""
     out_dir.mkdir(parents=True, exist_ok=True)
     schema = strict_schema(Extraction)
@@ -138,15 +147,27 @@ def run(model: str, prs: list[int], out_dir: Path, workers: int = 6, max_tokens:
     for c in prepare.read("comments.jsonl"):
         comments.setdefault(c["pr"], []).append(c)
 
+    blocks: dict[int, str] = {}
+    if cand:  # 임베딩 모델은 한 스레드에서 미리 돌린다
+        from .candidates import block
+
+        blocks = {n: block(prepare.discussion(prs[n], comments.get(n, []))) for n in wanted
+                  if not (out_dir / f"{n}.json").exists()}
+
     def one(n: int) -> dict:
         path = out_dir / f"{n}.json"
         if path.exists():
             return json.loads(path.read_text())
         pr, cs = prs[n], comments.get(n, [])
-        rec: dict = {"pr": n, "model": model, "prompt": PROMPT_VERSION, "input": "processed", "max_tokens": max_tokens}
+        rec: dict = {"pr": n, "model": model, "prompt": PROMPT_VERSION + ("c" if cand else ""), "input": "processed",
+                     "max_tokens": max_tokens}
+        text = prepare.discussion(pr, cs)
+        system = SYSTEM + (CAND_NOTE if cand else "")
+        if cand:
+            text = text + "\n\n" + blocks[n]
         try:
             for _attempt in range(3):  # v2: 빈 답(deepseek에서 40건 중 2건)이면 다시 묻는다
-                rep = llm.chat(model, SYSTEM, prepare.discussion(pr, cs), schema=schema, max_tokens=max_tokens)
+                rep = llm.chat(model, system, text, schema=schema, max_tokens=max_tokens)
                 if rep.text.strip():
                     break
             rec.update(prompt_tokens=rep.prompt_tokens, output_tokens=rep.output_tokens, cost=rep.cost,

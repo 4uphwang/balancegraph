@@ -38,8 +38,10 @@ def main() -> None:
     e.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     e.add_argument("--tag", default="v2", help="실행 폴더 앞에 붙일 판 이름")
     e.add_argument("--out", default=None)
+    e.add_argument("--cand", action="store_true", help="v3c: 글에서 뽑은 후보 엔티티 id 목록을 붙인다(정답은 보지 않음)")
     s = sub.add_parser("score", help="추출 결과를 diff 정답과 맞춰 채점한다")
     s.add_argument("run_dir")
+    s.add_argument("--also", action="append", default=[], help="같은 PR의 다른 추출을 합쳐 채점(여러 번 가능)")
     s.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     args = p.parse_args()
 
@@ -159,14 +161,14 @@ def main() -> None:
 
         prs = _split(args.split)
         out = Path(args.out or f"runs/extract/{args.tag}-{args.model.split('/')[-1]}")
-        recs = run(args.model, prs, out)
+        recs = run(args.model, prs, out, cand=args.cand)
         cost = sum(r.get("cost", 0) for r in recs)
         errs = sum("error" in r for r in recs)
         print(f"{len(recs)}건, 오류 {errs}, 비용 ${cost:.4f} → {out}")
     elif args.cmd == "score":
         from .report import score_run
 
-        print(json.dumps(score_run(Path(args.run_dir), _split(args.split)), ensure_ascii=False, indent=1))
+        print(json.dumps(score_run(Path(args.run_dir), _split(args.split), [Path(x) for x in args.also]), ensure_ascii=False, indent=1))
 
 
 def _split(name: str) -> list[int]:
