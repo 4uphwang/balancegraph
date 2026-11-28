@@ -27,7 +27,7 @@ def main() -> None:
     t.add_argument("action", choices=["check", "release", "gaps", "questions", "graph-check", "extra", "history"])
     t.add_argument("--n", type=int, default=30, help="gaps 표본 수(쪽마다)")
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
-    a.add_argument("action", choices=["make", "run", "score", "export"])
+    a.add_argument("action", choices=["make", "run", "score", "export", "verify"])
     a.add_argument("--offline", action="store_true", help="score: results/와 eval/gold_*.json만으로 채점(가공 데이터·API 불필요)")
     a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h", "graph3", "graph4", "graph5"],
                    default="vector")
@@ -149,6 +149,10 @@ def main() -> None:
                 qa.answer(args.system, qs, rag.Index(), b, out, Path(args.reuse) if args.reuse else None)
             finally:
                 print(f"{args.system}: {len(qs)}문항, 이번 호출 {b.calls}회 ${b.spent:.4f} → {out}")
+        elif args.action == "verify":  # 답과 근거 대조(무료, 로컬 Neo4j). 결과는 results/qa/<판>/verify/
+            from . import verify
+
+            print(verify.run(out, name))
         elif args.action == "export":
             print(qa.export(name, out), qa.GOLD, len(qa.gold_table()))
         else:

@@ -53,3 +53,13 @@ def test_selective_v3(monkeypatch):
     """모르면 답하지 않기: graph4 첫 실행에서 unknown 표시 + 빈 쿼리 결과를 빼면 답한 비율 0.939, 그 가운데 정답 0.986."""
     sel = _score("v3", "graph4", monkeypatch)["selective"]["unknown_or_empty"]
     assert (sel["coverage"], sel["acc_answered"]) == (0.939, 0.986)
+
+
+@pytest.mark.parametrize(("version", "system", "cov", "acc"), [
+    ("v3", "graph4", 0.973, 0.993), ("v3", "graph4-r2", 0.973, 0.986), ("v3", "graph4-r3", 0.98, 0.972),
+    ("v2", "graph3", 0.952, 0.978),
+])
+def test_verified_selective(version, system, cov, acc, monkeypatch):
+    """답·근거 대조(verify.py)로 표시된 문항을 답하지 않을 때의 답한 비율과 답한 것 중 정답."""
+    sel = _score(version, system, monkeypatch)["selective"]["verified"]
+    assert (sel["coverage"], sel["acc_answered"]) == (cov, acc)

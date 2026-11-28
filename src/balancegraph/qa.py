@@ -619,16 +619,27 @@ def score(run_dir: Path, offline: bool = False) -> dict:
                                   "f1": round(sum(r.get("f1_master", 0) for r in rows) / max(1, sum("ok_master" in r for r in rows)), 3)},
             "cost": round(sum(r["cost"] for r in rows), 4),
             "cypher_errors": sum(bool(r.get("cypher_error")) for r in rows),
-            "selective": selective(rows), "rows": rows}
+            "selective": selective(rows, _verify_flags(run_dir)), "rows": rows}
 
 
-def selective(rows: list[dict]) -> dict:
+def _verify_flags(run_dir: Path) -> dict[str, list[str]] | None:
+    """verify.py가 남긴 대조 표시(results/qa/<판>/verify/<실행>.jsonl). 없으면 None."""
+    from . import verify
+
+    name = run_dir.stem if run_dir.suffix == ".jsonl" else run_dir.name.removesuffix("-haiku-5.5")
+    return verify.load(Path(f"results/qa/{timeline.QSET}/{name}.jsonl"))
+
+
+def selective(rows: list[dict], vflags: dict[str, list[str]] | None = None) -> dict:
     """모르면 답하지 않기: 규칙마다 답한 비율(coverage)과 답한 것 가운데 정답 비율(acc_answered).
     unknown: 답 모델이 unknown=true로 표시한 문항을 답하지 않은 것으로 본다.
-    unknown_or_empty: 거기에 그래프 쿼리 결과가 빈 문항도 더한다(자료 없이 글 조각만으로 답한 경우)."""
+    unknown_or_empty: 거기에 그래프 쿼리 결과가 빈 문항도 더한다(자료 없이 글 조각만으로 답한 경우).
+    verified: verify.py가 답과 근거가 맞지 않는다고 표시한 문항(모호한 엔티티, 근거에 없는 값·PR 등)을 답하지 않는다."""
     out = {}
     rules = {"none": lambda r: False, "unknown": lambda r: r["flag_unknown"],
              "unknown_or_empty": lambda r: r["flag_unknown"] or r["flag_empty"]}
+    if vflags is not None:
+        rules["verified"] = lambda r: bool(vflags.get(r["qid"]))
     for name, skip in rules.items():
         ans = [r for r in rows if not skip(r) and not r.get("abstain")]
         wrong = [r["qid"] for r in ans if r["ok"] < 1]
