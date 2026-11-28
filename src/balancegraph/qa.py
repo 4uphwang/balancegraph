@@ -29,7 +29,7 @@ from .extract import strict_schema
 from .graph import driver
 from .score import value_eq
 
-EVAL = Path("eval/multihop_questions_v2.json" if timeline.V2 else "eval/multihop_questions.json")
+EVAL = Path({"v1": "eval/multihop_questions.json"}.get(timeline.QSET, f"eval/multihop_questions_{timeline.QSET}.json"))
 MODEL = "openrouter:anthropic/claude-haiku-5.5"
 
 
@@ -49,12 +49,17 @@ MAKE = {
 
 
 def make(seed: int | None = None, n_each: int = 15) -> list[dict]:
-    seed = seed or (20261202 if timeline.V2 else 20261128)
+    seed = seed or {"v1": 20261128, "v2": 20261202, "v3": 20261204}[timeline.QSET]
     rng = random.Random(seed)
     qs = []
+    seen: set[tuple] = set()
+    if timeline.QSET == "v3":  # v2에서 쓴 문항은 다시 뽑지 않는다
+        seen = {(q["qtype"], q["entity"], q.get("pr"), q.get("path"))
+                for q in json.loads(Path("eval/multihop_questions_v2.json").read_text())["questions"]}
     with driver() as d, d.session() as s:
         for kind, cy in MAKE.items():
             rows = sorted((dict(r) for r in s.run(cy)), key=lambda r: (r.get("pr") or 0, r["key"]))
+            rows = [r for r in rows if (kind, r["key"], r.get("pr"), None) not in seen]
             for r in rng.sample(rows, min(n_each, len(rows))):
                 q = {"qtype": kind, "entity": r["key"], "gold": sorted(r["gold"])}
                 if "pr" in r:
@@ -62,7 +67,7 @@ def make(seed: int | None = None, n_each: int = 15) -> list[dict]:
                 qs.append(q)
     rq = json.loads(Path("eval/retrieval_questions.json").read_text())["questions"]
     test = set(json.loads(Path("eval/split.json").read_text())["test"])
-    attr = [q for q in rq if q["path"] and q["source_pr"] in test]
+    attr = [q for q in rq if q["path"] and q["source_pr"] in test and ("why", q["entity"], None, q["path"]) not in seen]
     for q in rng.sample(attr, n_each):
         qs.append({"qtype": "why", "entity": q["entity"], "path": q["path"], "gold": q["answer_prs"]})
     for k, q in enumerate(qs):
@@ -90,6 +95,9 @@ def text(q: dict, nm: dict[str, str]) -> str:
         if q["qtype"] == "material":
             return (f"Which game entities (items, monsters, etc.) made of {name} were changed in balance PRs, "
                     f"and in which PRs?")
+        if q["qtype"] == "drop" and timeline.QSET == "v3":  # v2 m019·m023: "두 단계"를 세 단계로 읽었다. 정답은 그룹 안 + 그 안 그룹 한 단계
+            return (f"Which items that the monster {name} can drop were changed in balance PRs? Count items listed directly "
+                    f"in its drop item groups, plus items in groups nested one level inside those groups (not deeper).")
         if q["qtype"] == "drop":
             return (f"Which items that the monster {name} can drop were changed in balance PRs? Count items listed in "
                     f"its drop item groups and in groups nested inside them, up to two nesting levels.")
@@ -166,6 +174,28 @@ answer the user's question.
 - If the question asks WHICH entities/items, put the answer entity's uid in a column named answer_uid, and return only
   entities that satisfy every condition in the question. Otherwise do not return an answer_uid column.
 - Add LIMIT 200."""
+
+# graph4(2026-11-28): v2 오답 9개에서 나온 일반 규칙만 더한다. v3 새 문항으로 잰다
+CYPHER_SYSTEM4 = CYPHER_SYSTEM3 + """
+- Positions written as "#N" in a question are 1-based. In a path the index is N-1: "entries #15" is entries[14].
+- A nested attribute written "x (in a > b)" is the path a.b.x (e.g. "balance (in to hit)" is to_hit.balance). Match the
+  full path exactly with c.path = '...'; never match only the first key.
+- When the question names the type of an entity ("the recipe X", "the item X"), use only the uid of that type, even if
+  another entity type has the same id."""
+
+_KIND = {"recipe": "recipe:", "item": "ITEM:", "monster": "MONSTER:"}
+
+
+def type_filter(question: str, found: list[tuple[str, list[str]]]) -> list[tuple[str, list[str]]]:
+    """graph4: 질문이 "the recipe X"처럼 종류를 밝히면 그 종류 uid만 남긴다(v2 inherit 오답 4개: 같은 id의 아이템까지 이었다)."""
+    q = question.lower()
+    out = []
+    for ph, us in found:
+        m = re.search(r"\bthe (recipe|item|monster) " + re.escape(ph.lower()) + r"\b", q)
+        keep = [u for u in us if u.startswith(_KIND[m.group(1)])] if m else us
+        out.append((ph, keep or us))
+    return out
+
 
 _WRITE = re.compile(r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD|CALL)\b", re.I)
 
@@ -330,8 +360,9 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
     texts = [text(q, nm) for q in qs]
     k = 10 if system_name == "vector" else 5
     hits = index.search(texts, k)
-    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3") else None
-    g3 = system_name == "graph3"
+    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3", "graph4") else None
+    g3 = system_name in ("graph3", "graph4")
+    g4 = system_name == "graph4"
     recs = []
     with driver() as d, d.session(default_access_mode="READ") as s:
         for q, t, h in zip(qs, texts, hits, strict=False):
@@ -341,10 +372,12 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                 continue
             rec = {"qid": q["qid"], "question": t, "retrieved_prs": [ch["pr"] for _, ch in h], "cost": 0.0}
             ctx = _ctx_chunks(h)
-            if system_name in ("graph", "graph2", "graph2h", "graph3"):
+            if system_name in ("graph", "graph2", "graph2h", "graph3", "graph4"):
                 hint, ef = "", ""
                 if resolve:
                     found = resolve(t)
+                    if g4:
+                        found = type_filter(t, found)
                     rec["resolved"] = found
                     uids = [u for _, us in found for u in us]
                     if found:
@@ -352,7 +385,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path) -
                             f"'{ph}' -> {', '.join(us)}" for ph, us in found)
                     ef = (facts(s, uids, max_paths=30, focus=t) if g3 else
                           facts(s, uids, outside=system_name == "graph2h"))
-                csys = CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
+                csys = CYPHER_SYSTEM4 if g4 else CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
                 run = (lambda cy: run_cypher3(s, cy)) if g3 else (lambda cy: (*run_cypher(s, cy), None))
                 cy_out, r = _ask(csys, t + hint, CypherOut, budget, 3000 if g3 else 2000)
                 rec["cost"] += r.cost
@@ -449,7 +482,7 @@ def _records(src: Path) -> list[dict]:
     return [json.loads(f.read_text()) for f in sorted(src.glob("*.json"))]
 
 
-GOLD = Path("eval/gold_v2.json" if timeline.V2 else "eval/gold_v1.json")
+GOLD = Path(f"eval/gold_{timeline.QSET}.json")
 
 
 def gold_table() -> dict:
@@ -486,7 +519,7 @@ SLIM = ("qid", "cost", "cypher", "cypher_error", "code_entities", "retrieved_prs
 
 def export(system: str, src: Path) -> Path:
     """답 기록에서 채점에 필요한 칸만 남겨 results/에 둔다(모델이 쓴 자유 문장 answer.answer와 질문 글은 뺀다)."""
-    dst = Path(f"results/qa/{'v2' if timeline.V2 else 'v1'}/{system}.jsonl")
+    dst = Path(f"results/qa/{timeline.QSET}/{system}.jsonl")
     dst.parent.mkdir(parents=True, exist_ok=True)
     lines = []
     for rec in _records(src):

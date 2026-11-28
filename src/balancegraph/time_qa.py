@@ -20,23 +20,34 @@ from . import prepare, timeline
 from .graph import _j, driver
 
 # v2(목록 원소 내용 키 경로, 질문 글 수리, 새 seed)는 따로 둔다. v1 숫자는 BG_CHANGES=changes.jsonl로 다시 낸다
-EVAL = Path("eval/time_questions_v2.json" if timeline.V2 else "eval/time_questions.json")
+EVAL = Path({"v1": "eval/time_questions.json"}.get(timeline.QSET, f"eval/time_questions_{timeline.QSET}.json"))
+SEEDS = {"v1": 20261127, "v2": 20261201, "v3": 20261203}
+
+
+def _seen_before() -> set[tuple]:
+    """v3: v2 문항에 쓴 (꼴, 엔티티, 경로, PR)은 다시 뽑지 않는다."""
+    if timeline.QSET != "v3":
+        return set()
+    old = json.loads(Path("eval/time_questions_v2.json").read_text())["questions"]
+    return {(q["qtype"], q.get("entity"), q.get("path"), q.get("pr")) for q in old}
 
 
 def make(seed: int | None = None, n_each: int = 40) -> list[dict]:
-    seed = seed or (20261201 if timeline.V2 else 20261127)
+    seed = seed or SEEDS[timeline.QSET]
     rng = random.Random(seed)
+    seen = _seen_before()
     test = set(json.loads(Path("eval/split.json").read_text())["test"])
     ch = {k: v for k, v in timeline.chains().items() if k[1] != ""}
     qs: list[dict] = []
     scalar = lambda x: isinstance(x, (str, int, float)) and not isinstance(x, bool)  # 자동 채점할 수 있는 값만
     single = [(k, v) for k, v in sorted(ch.items()) if v[0]["pr"] in test and v[0]["op"] == "modified"
-              and scalar(v[0]["old"])]
+              and scalar(v[0]["old"]) and ("before_pr", k[0], k[1], v[0]["pr"]) not in seen]
     for (uid, path), cs in rng.sample(single, n_each):
         qs.append({"qtype": "before_pr", "entity": uid, "path": path, "pr": cs[0]["pr"]})
     multi = [(k, v) for k, v in sorted(ch.items()) if len(v) >= 2]
     multi_scalar = [(k, v) for k, v in multi if all(scalar(c["old"]) and scalar(c["new"]) for c in v)]
-    for (uid, path), cs in rng.sample(multi_scalar, min(n_each, len(multi_scalar))):
+    asof = [(k, v) for k, v in multi_scalar if ("as_of", k[0], k[1], None) not in seen]
+    for (uid, path), cs in rng.sample(asof, min(n_each, len(asof))):
         a, b = cs[0]["merged_at"], cs[1]["merged_at"]
         when = rng.choice(["before", "between", "after"])
         # 질문에는 날짜만 보이므로 그날 변경이 없는 날의 정오로 잡는다(v1은 머지 시각 그대로라 그날 값이 모호했다)
@@ -49,11 +60,11 @@ def make(seed: int | None = None, n_each: int = 40) -> list[dict]:
         t = f"{pick.isoformat()}T12:00:00Z"
         qs.append({"qtype": "as_of", "entity": uid, "path": path, "when": t, "where": when})
     # v2: history도 끝 값(수·문자열) 경로만. 'armor' 같은 목록 통째 경로는 하위 경로 변경까지 세야 하는지 모호했다
-    hist = multi_scalar if timeline.V2 else multi
+    hist = [(k, v) for k, v in (multi_scalar if timeline.V2 else multi) if ("history", k[0], k[1], None) not in seen]
     for (uid, path), _cs in rng.sample(hist, min(n_each // 2, len(hist))):
         qs.append({"qtype": "history", "entity": uid, "path": path})
     rel = {r["pr"]: r for r in prepare.read("releases.jsonl")}
-    prs = sorted(p for p in rel if p in test)
+    prs = sorted(p for p in rel if p in test and ("in_release", None, None, p) not in seen)
     for p in rng.sample(prs, n_each):
         qs.append({"qtype": "in_release", "pr": p})
     for k, q in enumerate(qs):

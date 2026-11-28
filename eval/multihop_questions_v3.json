@@ -1,0 +1,636 @@
+{
+"seed": 20261204,
+"note": "id·PR 번호만. 정답은 그래프에서 뽑았다.",
+"questions": [
+{
+"qtype": "material",
+"entity": "material:nomex",
+"gold": [
+"ITEM:boots_lsurvivor",
+"ITEM:boots_survivor",
+"ITEM:boots_wsurvivor",
+"ITEM:boots_wsurvivor_nofur",
+"ITEM:fsurvivor_jumpsuit"
+],
+"qid": "m000"
+},
+{
+"qtype": "material",
+"entity": "material:ceramic",
+"gold": [
+"ITEM:ceramic_shard",
+"ITEM:dimensional_anchor",
+"ITEM:robofac_armor_anchor",
+"ITEM:wheel_armor"
+],
+"qid": "m001"
+},
+{
+"qtype": "material",
+"entity": "material:lc_steel_chain",
+"gold": [
+"ITEM:armor_lc_armguard",
+"ITEM:armor_lc_heavy_leg_guard",
+"ITEM:armor_lc_heavyplate",
+"ITEM:armor_lc_leg_guard",
+"ITEM:armor_lc_light_leg_guard",
+"ITEM:armor_lc_lightarmguard",
+"ITEM:armor_lc_lightplate",
+"ITEM:armor_lc_plate"
+],
+"qid": "m002"
+},
+{
+"qtype": "material",
+"entity": "material:charcoal",
+"gold": [
+"ITEM:heavy_dry_cell",
+"ITEM:light_dry_cell",
+"ITEM:medium_dry_cell"
+],
+"qid": "m003"
+},
+{
+"qtype": "material",
+"entity": "material:exodii_ceramic",
+"gold": [
+"MONSTER:mon_zomborg",
+"MONSTER:mon_zomborg_devourer"
+],
+"qid": "m004"
+},
+{
+"qtype": "material",
+"entity": "material:egg",
+"gold": [
+"ITEM:sandwich_egg_salad",
+"ITEM:sandwich_pbf"
+],
+"qid": "m005"
+},
+{
+"qtype": "material",
+"entity": "material:chitin",
+"gold": [
+"ITEM:chitin_armor_cow",
+"ITEM:chitin_armor_horse"
+],
+"qid": "m006"
+},
+{
+"qtype": "material",
+"entity": "material:plut_cell",
+"gold": [
+"ITEM:heavy_atomic_battery_cell",
+"ITEM:huge_atomic_battery_cell"
+],
+"qid": "m007"
+},
+{
+"qtype": "material",
+"entity": "material:paper",
+"gold": [
+"ITEM:bag_paper_powder",
+"ITEM:bag_paper_powder_bulk",
+"ITEM:book_fict_hard_tpl",
+"ITEM:book_fict_soft_tpl",
+"ITEM:cig_lit",
+"ITEM:cigar_lit",
+"ITEM:joint_lit",
+"ITEM:wrapper"
+],
+"qid": "m008"
+},
+{
+"qtype": "material",
+"entity": "material:qt_steel_chain",
+"gold": [
+"ITEM:armor_qt_armguard",
+"ITEM:armor_qt_lightarmguard"
+],
+"qid": "m009"
+},
+{
+"qtype": "material",
+"entity": "material:faux_fur",
+"gold": [
+"ITEM:boots_wsurvivor_nofur",
+"ITEM:duster_faux_fur",
+"ITEM:gloves_wsurvivor_nofur",
+"ITEM:hood_wsurvivor_nofur",
+"ITEM:wsurvivor_jumpsuit_nofur",
+"ITEM:xl_hood_wsurvivor_nofur"
+],
+"qid": "m010"
+},
+{
+"qtype": "material",
+"entity": "material:hc_steel_chain",
+"gold": [
+"ITEM:armor_hc_armguard",
+"ITEM:armor_hc_lightarmguard"
+],
+"qid": "m011"
+},
+{
+"qtype": "material",
+"entity": "material:mc_steel_chain",
+"gold": [
+"ITEM:armor_mc_armguard",
+"ITEM:armor_mc_lightarmguard"
+],
+"qid": "m012"
+},
+{
+"qtype": "material",
+"entity": "material:thermo_resin",
+"gold": [
+"ITEM:armor_riot_torso",
+"ITEM:heavy_flashlight",
+"ITEM:wearable_big_light"
+],
+"qid": "m013"
+},
+{
+"qtype": "material",
+"entity": "material:silver",
+"gold": [
+"ITEM:office_letter_opener",
+"ITEM:silver_small"
+],
+"qid": "m014"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_scissorlimbs",
+"gold": [
+"ITEM:bone_tainted",
+"ITEM:fat_tainted",
+"ITEM:meat_tainted",
+"ITEM:tainted_marrow"
+],
+"qid": "m015"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_feral_armored_mace",
+"gold": [
+"ITEM:armor_junk_lightplate",
+"ITEM:armor_junk_plate",
+"ITEM:armor_plarmor",
+"ITEM:armor_samurai",
+"ITEM:cuirass_lightplate",
+"ITEM:legguard_lightplate",
+"ITEM:mc_mace",
+"ITEM:union_suit"
+],
+"qid": "m016"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_phase_skulker",
+"gold": [
+"ITEM:dimensional_anchor"
+],
+"qid": "m017"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_nursebot",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m018"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_feral_prisoner",
+"gold": [
+"ITEM:glass_shiv",
+"ITEM:striped_pants"
+],
+"qid": "m019"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_robofac_camspy",
+"gold": [
+"ITEM:flashlight",
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m020"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zomborg",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m021"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_XEDRA_officer",
+"gold": [
+"ITEM:legpouch_large"
+],
+"qid": "m022"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_turret_searchlight",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m023"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_hanging_innards",
+"gold": [
+"ITEM:bone_tainted",
+"ITEM:fat_tainted",
+"ITEM:meat_tainted",
+"ITEM:tainted_marrow"
+],
+"qid": "m024"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_medical_brute",
+"gold": [
+"ITEM:denim_shirt",
+"ITEM:dress",
+"ITEM:mask_dust",
+"ITEM:skirt",
+"ITEM:skirt_denim",
+"ITEM:skirt_long"
+],
+"qid": "m025"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_skeleton_hulk",
+"gold": [
+"ITEM:dress",
+"ITEM:jeans_ripped",
+"ITEM:pants_tactical",
+"ITEM:skirt",
+"ITEM:skirt_denim",
+"ITEM:skirt_leather",
+"ITEM:skirt_long",
+"ITEM:under_armor_shorts"
+],
+"qid": "m026"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_feral_sailor_mop",
+"gold": [
+"ITEM:flashlight",
+"ITEM:two_way_radio"
+],
+"qid": "m027"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:exodii_sniper_drone",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m028"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_marloss_zealot_f",
+"gold": [
+"ITEM:tunic",
+"ITEM:tunic_rag"
+],
+"qid": "m029"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:steel_lump",
+"gold": [
+"ITEM:budget_steel_lump",
+"ITEM:ch_steel_lump",
+"ITEM:hc_steel_lump",
+"ITEM:lc_steel_lump",
+"ITEM:mc_steel_lump",
+"ITEM:qt_steel_lump"
+],
+"pr": 83004,
+"qid": "m030"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:vehicle_controls",
+"gold": [
+"ITEM:drive_by_wire_controls",
+"ITEM:robot_controls",
+"ITEM:turret_controls"
+],
+"pr": 76204,
+"qid": "m031"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:armor_lc_heavy_chestplate",
+"gold": [
+"ITEM:armor_ch_heavy_chestplate",
+"ITEM:armor_hc_heavy_chestplate",
+"ITEM:armor_mc_heavy_chestplate",
+"ITEM:armor_qt_heavy_chestplate"
+],
+"pr": 87252,
+"qid": "m032"
+},
+{
+"qtype": "inherit",
+"entity": "vehicle_part:washing_machine",
+"gold": [
+"vehicle_part:ap_washing_machine",
+"vehicle_part:heattank"
+],
+"pr": 73630,
+"qid": "m033"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armguard_bronze",
+"gold": [
+"recipe:xl_armguard_bronze",
+"recipe:xs_armguard_bronze"
+],
+"pr": 80260,
+"qid": "m034"
+},
+{
+"qtype": "inherit",
+"entity": "MONSTER:mon_deer",
+"gold": [
+"MONSTER:mon_dermatik_incubator_deer",
+"MONSTER:mon_dermatik_incubator_dog"
+],
+"pr": 75340,
+"qid": "m035"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:stanag100drum",
+"gold": [
+"ITEM:augmag_100rd",
+"ITEM:ruger100"
+],
+"pr": 71540,
+"qid": "m036"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:helmet_scrap",
+"gold": [
+"recipe:helmet_scrap_xs",
+"recipe:xl_helmet_scrap"
+],
+"pr": 82946,
+"qid": "m037"
+},
+{
+"qtype": "inherit",
+"entity": "MONSTER:mon_skeleton",
+"gold": [
+"MONSTER:mon_skeleton_dusted",
+"MONSTER:mon_skeleton_executioner",
+"MONSTER:mon_skeleton_fungalize",
+"MONSTER:mon_skeleton_fungus",
+"MONSTER:mon_skeleton_medical",
+"MONSTER:mon_skeleton_reaper",
+"MONSTER:mon_skeleton_slasher"
+],
+"pr": 78902,
+"qid": "m038"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:mc_rapier",
+"gold": [
+"ITEM:hc_rapier",
+"ITEM:rapier",
+"ITEM:rapier_fake"
+],
+"pr": 86849,
+"qid": "m039"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armor_plarmor",
+"gold": [
+"recipe:armor_plarmor_xs",
+"recipe:xl_armor_plarmor"
+],
+"pr": 80260,
+"qid": "m040"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:elderberries",
+"gold": [
+"ITEM:nannyberries",
+"ITEM:tupelo_fruit"
+],
+"pr": 80332,
+"qid": "m041"
+},
+{
+"qtype": "inherit",
+"entity": "MONSTER:mon_zougar",
+"gold": [
+"MONSTER:mon_ziger",
+"MONSTER:mon_zougar_hunter",
+"MONSTER:mon_zougar_shady"
+],
+"pr": 75340,
+"qid": "m042"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:stanag10",
+"gold": [
+"ITEM:augmag_10rd",
+"ITEM:ruger10"
+],
+"pr": 71540,
+"qid": "m043"
+},
+{
+"qtype": "inherit",
+"entity": "MONSTER:mon_big_rat",
+"gold": [
+"MONSTER:mon_mausketeer",
+"MONSTER:mon_pack_rat",
+"MONSTER:mon_teke_mouse",
+"MONSTER:mon_tunnel_rat"
+],
+"pr": 75340,
+"qid": "m044"
+},
+{
+"qtype": "why",
+"entity": "ITEM:tactical_holster",
+"path": "price_postapoc",
+"gold": [
+73257
+],
+"qid": "m045"
+},
+{
+"qtype": "why",
+"entity": "MONSTER:mon_shadow",
+"path": "anger_triggers",
+"gold": [
+83570
+],
+"qid": "m046"
+},
+{
+"qtype": "why",
+"entity": "ITEM:pike_copper",
+"path": "techniques",
+"gold": [
+77812
+],
+"qid": "m047"
+},
+{
+"qtype": "why",
+"entity": "ITEM:heavy_flashlight",
+"path": "price",
+"gold": [
+76029,
+77667
+],
+"qid": "m048"
+},
+{
+"qtype": "why",
+"entity": "weather_type:mist",
+"path": "priority",
+"gold": [
+84245,
+85855
+],
+"qid": "m049"
+},
+{
+"qtype": "why",
+"entity": "mutation:DEX_UP_3",
+"path": "leads_to",
+"gold": [
+86340
+],
+"qid": "m050"
+},
+{
+"qtype": "why",
+"entity": "MONSTER:mon_turret_searchlight",
+"path": "death_function.effect",
+"gold": [
+80046
+],
+"qid": "m051"
+},
+{
+"qtype": "why",
+"entity": "mutation:RABBIT_FEET",
+"path": "enchantments",
+"gold": [
+85812
+],
+"qid": "m052"
+},
+{
+"qtype": "why",
+"entity": "ITEM:military_nvg",
+"path": "price_postapoc",
+"gold": [
+84391
+],
+"qid": "m053"
+},
+{
+"qtype": "why",
+"entity": "ITEM:light_minus_disposable_cell",
+"path": "material",
+"gold": [
+75865
+],
+"qid": "m054"
+},
+{
+"qtype": "why",
+"entity": "ITEM:chitin_armor_cow",
+"path": "material",
+"gold": [
+71100
+],
+"qid": "m055"
+},
+{
+"qtype": "why",
+"entity": "proficiency:prof_wp_syn_armored",
+"path": "time_to_learn",
+"gold": [
+87361
+],
+"qid": "m056"
+},
+{
+"qtype": "why",
+"entity": "ITEM:bronze_atlatl_spear",
+"path": "critical_multiplier",
+"gold": [
+77776
+],
+"qid": "m057"
+},
+{
+"qtype": "why",
+"entity": "ITEM:knife_combat",
+"path": "to_hit_mod",
+"gold": [
+81254
+],
+"qid": "m058"
+},
+{
+"qtype": "why",
+"entity": "vehicle_part:wheel_10",
+"path": "folded_volume",
+"gold": [
+76442
+],
+"qid": "m059"
+}
+]
+}

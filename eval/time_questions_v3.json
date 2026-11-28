@@ -1,0 +1,528 @@
+{
+"seed": 20261203,
+"note": "id·경로·PR·시각만. 질문 글은 time_qa.text(), 정답은 time_qa.gold().",
+"questions": [
+{
+"qtype": "before_pr",
+"entity": "ITEM:enhanced_nvg",
+"path": "price_postapoc",
+"pr": 84391,
+"qid": "t000"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:blueberries",
+"path": "price_postapoc",
+"pr": 80332,
+"qid": "t001"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:heavy_battery_cell",
+"path": "weight",
+"pr": 75865,
+"qid": "t002"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:raw_tainted_leather",
+"path": "price_postapoc",
+"pr": 86581,
+"qid": "t003"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:mp5mag_20rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t004"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:radiocontrol",
+"path": "turns_per_charge",
+"pr": 86568,
+"qid": "t005"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:chestpouch_leather",
+"path": "price_postapoc",
+"pr": 73257,
+"qid": "t006"
+},
+{
+"qtype": "before_pr",
+"entity": "mutation:BIONIC_ARM_BASIC_BOTH",
+"path": "enchantments[0].modified_bodyparts[6].gain",
+"pr": 87152,
+"qid": "t007"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:stanag20",
+"path": "volume",
+"pr": 71540,
+"qid": "t008"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:fish_sandwich",
+"path": "volume",
+"pr": 80955,
+"qid": "t009"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:combat_exoskeleton_armor_head_heavy",
+"path": "price_postapoc",
+"pr": 73384,
+"qid": "t010"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:mace",
+"path": "time",
+"pr": 86821,
+"qid": "t011"
+},
+{
+"qtype": "before_pr",
+"entity": "mission_definition:MISSION_GODCO_GET_GUITAR_STRING",
+"path": "dialogue.offer",
+"pr": 76204,
+"qid": "t012"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:vibrator",
+"path": "pocket_data[0].pocket_type",
+"pr": 76691,
+"qid": "t013"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:wsurvivor_jumpsuit",
+"path": "price_postapoc",
+"pr": 85635,
+"qid": "t014"
+},
+{
+"qtype": "before_pr",
+"entity": "vehicle_part:engine_electric",
+"path": "energy_consumption",
+"pr": 82902,
+"qid": "t015"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:TAIL_CLUB_BASH_CRIT",
+"path": "flat_bonuses[0].scale",
+"pr": 85269,
+"qid": "t016"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:gloves_liner",
+"path": "warmth",
+"pr": 74189,
+"qid": "t017"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:vambrace_larmor",
+"path": "armor[0].encumbrance",
+"pr": 71922,
+"qid": "t018"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:radio",
+"path": "pocket_data[0].default_magazine",
+"pr": 75865,
+"qid": "t019"
+},
+{
+"qtype": "before_pr",
+"entity": "npc_class:NC_godco_darryl",
+"path": "skills[skill=cutting].bonus",
+"pr": 80691,
+"qid": "t020"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:mp5mag_10rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t021"
+},
+{
+"qtype": "before_pr",
+"entity": "npc_class:NC_godco_kostas",
+"path": "skills[skill=fabrication].bonus",
+"pr": 80691,
+"qid": "t022"
+},
+{
+"qtype": "before_pr",
+"entity": "material:acidchitin",
+"path": "resist.cut",
+"pr": 71100,
+"qid": "t023"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:flashlight",
+"path": "pocket_data[0].default_magazine",
+"pr": 75865,
+"qid": "t024"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_aztec_sword",
+"path": "steps[name=Rough grinding].activity_level",
+"pr": 86849,
+"qid": "t025"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:tactical_shotshell_pouch",
+"path": "price_postapoc",
+"pr": 73257,
+"qid": "t026"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:bag_canvas_small",
+"path": "volume",
+"pr": 81108,
+"qid": "t027"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:tainted_marrow",
+"path": "price_postapoc",
+"pr": 86581,
+"qid": "t028"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:sidearms_cop_in_field_no_gun",
+"path": "items[group=field_glock_19].prob",
+"pr": 71145,
+"qid": "t029"
+},
+{
+"qtype": "before_pr",
+"entity": "SPELL:wretch_raptor_spawn",
+"path": "min_aoe",
+"pr": 73704,
+"qid": "t030"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:bag_zipper",
+"path": "volume",
+"pr": 81108,
+"qid": "t031"
+},
+{
+"qtype": "before_pr",
+"entity": "MONSTER:mon_zombie_brute",
+"path": "melee_damage[0].damage_type",
+"pr": 84815,
+"qid": "t032"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:advanced_gpnvg",
+"path": "price_postapoc",
+"pr": 84391,
+"qid": "t033"
+},
+{
+"qtype": "before_pr",
+"entity": "profession:hazmat_unit",
+"path": "skills[name=firstaid].level",
+"pr": 86823,
+"qid": "t034"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:wrapper_foil_roll",
+"path": "pocket_data[0].max_contains_volume",
+"pr": 81108,
+"qid": "t035"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:hardtack_cracker",
+"path": "weight",
+"pr": 81045,
+"qid": "t036"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:ppq9mag_10rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t037"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:portable_game",
+"path": "weight",
+"pr": 76029,
+"qid": "t038"
+},
+{
+"qtype": "before_pr",
+"entity": "profession:hitman",
+"path": "skills[name=pistol].level",
+"pr": 80813,
+"qid": "t039"
+},
+{
+"qtype": "history",
+"entity": "ITEM:heavy_flashlight_on",
+"path": "power_draw",
+"qid": "t040"
+},
+{
+"qtype": "history",
+"entity": "recipe:qt_warhammer",
+"path": "steps[name=Rough grinding and shaping the spike and face].time",
+"qid": "t041"
+},
+{
+"qtype": "history",
+"entity": "profession:urbex",
+"path": "items.both.entries[14].item",
+"qid": "t042"
+},
+{
+"qtype": "history",
+"entity": "ITEM:thermal_mask",
+"path": "pocket_data[0].default_magazine",
+"qid": "t043"
+},
+{
+"qtype": "history",
+"entity": "ITEM:char_kiln",
+"path": "weight",
+"qid": "t044"
+},
+{
+"qtype": "history",
+"entity": "ITEM:armor_lc_heavyarmguard",
+"path": "armor[0].encumbrance",
+"qid": "t045"
+},
+{
+"qtype": "history",
+"entity": "ITEM:jacket_jean",
+"path": "warmth",
+"qid": "t046"
+},
+{
+"qtype": "in_release",
+"pr": 85812,
+"qid": "t047"
+},
+{
+"qtype": "in_release",
+"pr": 77936,
+"qid": "t048"
+},
+{
+"qtype": "in_release",
+"pr": 75130,
+"qid": "t049"
+},
+{
+"qtype": "in_release",
+"pr": 83025,
+"qid": "t050"
+},
+{
+"qtype": "in_release",
+"pr": 74513,
+"qid": "t051"
+},
+{
+"qtype": "in_release",
+"pr": 84147,
+"qid": "t052"
+},
+{
+"qtype": "in_release",
+"pr": 77016,
+"qid": "t053"
+},
+{
+"qtype": "in_release",
+"pr": 82883,
+"qid": "t054"
+},
+{
+"qtype": "in_release",
+"pr": 82005,
+"qid": "t055"
+},
+{
+"qtype": "in_release",
+"pr": 86449,
+"qid": "t056"
+},
+{
+"qtype": "in_release",
+"pr": 73081,
+"qid": "t057"
+},
+{
+"qtype": "in_release",
+"pr": 73997,
+"qid": "t058"
+},
+{
+"qtype": "in_release",
+"pr": 72117,
+"qid": "t059"
+},
+{
+"qtype": "in_release",
+"pr": 81108,
+"qid": "t060"
+},
+{
+"qtype": "in_release",
+"pr": 80060,
+"qid": "t061"
+},
+{
+"qtype": "in_release",
+"pr": 73396,
+"qid": "t062"
+},
+{
+"qtype": "in_release",
+"pr": 87144,
+"qid": "t063"
+},
+{
+"qtype": "in_release",
+"pr": 87197,
+"qid": "t064"
+},
+{
+"qtype": "in_release",
+"pr": 71100,
+"qid": "t065"
+},
+{
+"qtype": "in_release",
+"pr": 87272,
+"qid": "t066"
+},
+{
+"qtype": "in_release",
+"pr": 82946,
+"qid": "t067"
+},
+{
+"qtype": "in_release",
+"pr": 78454,
+"qid": "t068"
+},
+{
+"qtype": "in_release",
+"pr": 81254,
+"qid": "t069"
+},
+{
+"qtype": "in_release",
+"pr": 85290,
+"qid": "t070"
+},
+{
+"qtype": "in_release",
+"pr": 73729,
+"qid": "t071"
+},
+{
+"qtype": "in_release",
+"pr": 75155,
+"qid": "t072"
+},
+{
+"qtype": "in_release",
+"pr": 79512,
+"qid": "t073"
+},
+{
+"qtype": "in_release",
+"pr": 78444,
+"qid": "t074"
+},
+{
+"qtype": "in_release",
+"pr": 83560,
+"qid": "t075"
+},
+{
+"qtype": "in_release",
+"pr": 83210,
+"qid": "t076"
+},
+{
+"qtype": "in_release",
+"pr": 86393,
+"qid": "t077"
+},
+{
+"qtype": "in_release",
+"pr": 74093,
+"qid": "t078"
+},
+{
+"qtype": "in_release",
+"pr": 86670,
+"qid": "t079"
+},
+{
+"qtype": "in_release",
+"pr": 84476,
+"qid": "t080"
+},
+{
+"qtype": "in_release",
+"pr": 84662,
+"qid": "t081"
+},
+{
+"qtype": "in_release",
+"pr": 76768,
+"qid": "t082"
+},
+{
+"qtype": "in_release",
+"pr": 81535,
+"qid": "t083"
+},
+{
+"qtype": "in_release",
+"pr": 74894,
+"qid": "t084"
+},
+{
+"qtype": "in_release",
+"pr": 72955,
+"qid": "t085"
+},
+{
+"qtype": "in_release",
+"pr": 74296,
+"qid": "t086"
+}
+]
+}

@@ -25,6 +25,9 @@ from .diff import _elem_key, family, objects
 # 3·4장이 읽는 변경 파일. v2는 목록 원소를 내용 키로 부른다(diff.KEYED). BG_CHANGES=changes.jsonl이면 v1.
 CHANGES = os.environ.get("BG_CHANGES", "changes_v2.jsonl")
 V2 = CHANGES != "changes.jsonl"
+# 4장 문항 판. v1·v2는 변경 파일을 따른다. v3(2026-11-28): v2 오답 9개를 본 뒤 고친 graph4를 재려고 seed를 바꾸고
+# v2에서 쓴 문항을 뺀 새 셋. BG_QSET=v3로 고른다(v2 변경 파일 위에서만)
+QSET = os.environ.get("BG_QSET") or ("v2" if V2 else "v1")
 HISTORY = "history_chains.json" if V2 else "history_chains_v1.json"  # history.py 결과(경로 규칙이 같아야 한다)
 MISSING = object()
 _TOKEN = re.compile(r"([^.\[\]]+)|\[(\d+)\]|\[([^\]=]+=[^\]]*)\]")
