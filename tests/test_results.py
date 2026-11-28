@@ -12,6 +12,10 @@ def _score(version: str, system: str, monkeypatch) -> dict:
         monkeypatch.setenv("BG_CHANGES", "changes.jsonl")
     else:
         monkeypatch.delenv("BG_CHANGES", raising=False)
+    if version == "v3":
+        monkeypatch.setenv("BG_QSET", "v3")
+    else:
+        monkeypatch.delenv("BG_QSET", raising=False)
     from balancegraph import qa, time_qa, timeline
 
     for m in (timeline, time_qa, qa):  # 판(v1/v2)에 따라 평가 파일 경로가 바뀐다
@@ -22,6 +26,7 @@ def _score(version: str, system: str, monkeypatch) -> dict:
 @pytest.mark.parametrize(("version", "system", "acc"), [
     ("v2", "vector", 0.08), ("v2", "graph2", 0.898), ("v2", "graph3", 0.952),
     ("v1", "vector", 0.09), ("v1", "graph", 0.72), ("v1", "graph2", 0.825),
+    ("v3", "graph3", 0.952), ("v3", "graph4", 0.973),
 ])
 def test_readme_numbers(version, system, acc, monkeypatch):
     assert _score(version, system, monkeypatch)["all"]["acc"] == acc

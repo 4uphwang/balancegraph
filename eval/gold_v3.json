@@ -1,0 +1,977 @@
+{
+"note": "qa score --offline용 정답 표. 값은 CDDA 게임 데이터(CC BY-SA 3.0)",
+"questions": {
+"t000": {
+"gold": "350 USD"
+},
+"t001": {
+"gold": "1 USD"
+},
+"t002": {
+"gold": "1000 g"
+},
+"t003": {
+"gold": "10 cent"
+},
+"t004": {
+"gold": "172 ml"
+},
+"t005": {
+"gold": 5
+},
+"t006": {
+"gold": "20 USD"
+},
+"t007": {
+"gold": "arm_bionic_basic_r"
+},
+"t008": {
+"gold": "230 ml"
+},
+"t009": {
+"gold": "250 ml"
+},
+"t010": {
+"gold": "100 USD"
+},
+"t011": {
+"gold": "3 h"
+},
+"t012": {
+"gold": "One of my guitar strings busted from where I smacked a zombie.  If you could get me a piano wire, I can fix my guitar."
+},
+"t013": {
+"gold": "MAGAZINE_WELL"
+},
+"t014": {
+"gold": "50 USD"
+},
+"t015": {
+"gold": "40 kW"
+},
+"t016": {
+"gold": 0.75
+},
+"t017": {
+"gold": 15
+},
+"t018": {
+"gold": 5
+},
+"t019": {
+"gold": "light_disposable_cell"
+},
+"t020": {
+"gold": 2
+},
+"t021": {
+"gold": "86 ml"
+},
+"t022": {
+"gold": 2
+},
+"t023": {
+"gold": 3.7
+},
+"t024": {
+"gold": "light_disposable_cell"
+},
+"t025": {
+"gold": "MODERATE_EXERCISE"
+},
+"t026": {
+"gold": "2 USD"
+},
+"t027": {
+"gold": "14 ml"
+},
+"t028": {
+"gold": "10 cent"
+},
+"t029": {
+"gold": 15
+},
+"t030": {
+"gold": 2
+},
+"t031": {
+"gold": "10 ml"
+},
+"t032": {
+"gold": "cut"
+},
+"t033": {
+"gold": "300 USD"
+},
+"t034": {
+"gold": 6
+},
+"t035": {
+"gold": "1 L"
+},
+"t036": {
+"gold": "72 g"
+},
+"t037": {
+"gold": "207 ml"
+},
+"t038": {
+"gold": "200 g"
+},
+"t039": {
+"gold": 5
+},
+"t040": {
+"gold": [
+76029,
+77667
+],
+"master_prs": [
+76029,
+77667
+]
+},
+"t041": {
+"gold": [
+86849,
+86972
+],
+"master_prs": [
+86821,
+86849,
+86972
+]
+},
+"t042": {
+"gold": [
+75865,
+76029
+],
+"master_prs": [
+75865,
+76029
+]
+},
+"t043": {
+"gold": [
+75865,
+78834
+],
+"master_prs": [
+75865,
+78834
+]
+},
+"t044": {
+"gold": [
+77139,
+78622
+],
+"master_prs": [
+77139,
+78622
+]
+},
+"t045": {
+"gold": [
+87181,
+87252
+],
+"master_prs": [
+87181,
+87252
+]
+},
+"t046": {
+"gold": [
+76861,
+76924
+],
+"master_prs": [
+69581,
+76861,
+76924
+]
+},
+"t047": {
+"gold": false
+},
+"t048": {
+"gold": true
+},
+"t049": {
+"gold": true
+},
+"t050": {
+"gold": false
+},
+"t051": {
+"gold": true
+},
+"t052": {
+"gold": false
+},
+"t053": {
+"gold": true
+},
+"t054": {
+"gold": false
+},
+"t055": {
+"gold": false
+},
+"t056": {
+"gold": false
+},
+"t057": {
+"gold": true
+},
+"t058": {
+"gold": true
+},
+"t059": {
+"gold": true
+},
+"t060": {
+"gold": true
+},
+"t061": {
+"gold": true
+},
+"t062": {
+"gold": true
+},
+"t063": {
+"gold": false
+},
+"t064": {
+"gold": false
+},
+"t065": {
+"gold": true
+},
+"t066": {
+"gold": false
+},
+"t067": {
+"gold": false
+},
+"t068": {
+"gold": true
+},
+"t069": {
+"gold": true
+},
+"t070": {
+"gold": false
+},
+"t071": {
+"gold": true
+},
+"t072": {
+"gold": true
+},
+"t073": {
+"gold": true
+},
+"t074": {
+"gold": true
+},
+"t075": {
+"gold": false
+},
+"t076": {
+"gold": false
+},
+"t077": {
+"gold": false
+},
+"t078": {
+"gold": true
+},
+"t079": {
+"gold": false
+},
+"t080": {
+"gold": false
+},
+"t081": {
+"gold": false
+},
+"t082": {
+"gold": true
+},
+"t083": {
+"gold": true
+},
+"t084": {
+"gold": true
+},
+"t085": {
+"gold": true
+},
+"t086": {
+"gold": true
+},
+"m000": {
+"names": {
+"pair of light survivor boots": [
+"boots_lsurvivor"
+],
+"pair of survivor boots": [
+"boots_survivor"
+],
+"pair of winter survivor boots": [
+"boots_wsurvivor"
+],
+"pair of faux fur winter survivor boots": [
+"boots_wsurvivor_nofur"
+],
+"kevlar firesuit": [
+"fsurvivor_jumpsuit"
+]
+}
+},
+"m001": {
+"names": {
+"ceramic shard": [
+"ceramic_shard"
+],
+"5-point anchor": [
+"dimensional_anchor"
+],
+"hub 01 modular defense anchor": [
+"robofac_armor_anchor"
+],
+"armored wheel (id wheel_armor)": [
+"wheel_armor"
+]
+}
+},
+"m002": {
+"names": {
+"mild steel arm guard": [
+"armor_lc_armguard"
+],
+"mild steel heavy leg guard": [
+"armor_lc_heavy_leg_guard"
+],
+"mild steel heavy plate armor (id armor_lc_heavyplate)": [
+"armor_lc_heavyplate"
+],
+"mild steel leg guard": [
+"armor_lc_leg_guard"
+],
+"mild steel light leg guard": [
+"armor_lc_light_leg_guard"
+],
+"mild steel light arm guard": [
+"armor_lc_lightarmguard"
+],
+"mild steel light plate armor (id armor_lc_lightplate)": [
+"armor_lc_lightplate"
+],
+"mild steel plate armor (id armor_lc_plate)": [
+"armor_lc_plate"
+]
+}
+},
+"m003": {
+"names": {
+"heavy dry battery": [
+"heavy_dry_cell"
+],
+"light dry battery": [
+"light_dry_cell"
+],
+"medium dry battery": [
+"medium_dry_cell"
+]
+}
+},
+"m004": {
+"names": {
+"zomborg": [
+"mon_zomborg"
+],
+"zomborg devourer": [
+"mon_zomborg_devourer"
+]
+}
+},
+"m005": {
+"names": {
+"egg salad sandwich": [
+"sandwich_egg_salad"
+],
+"fluffernutter sandwich": [
+"sandwich_pbf"
+]
+}
+},
+"m006": {
+"names": {
+"chitin cow armor": [
+"chitin_armor_cow"
+],
+"chitin horse armor": [
+"chitin_armor_horse"
+]
+}
+},
+"m007": {
+"names": {
+"heavy plutonium fuel battery": [
+"heavy_atomic_battery_cell"
+],
+"military plutonium fuel cell": [
+"huge_atomic_battery_cell"
+]
+}
+},
+"m008": {
+"names": {
+"small powder paper bag": [
+"bag_paper_powder"
+],
+"large powder paper bag": [
+"bag_paper_powder_bulk"
+],
+"generic hard bound fiction book": [
+"book_fict_hard_tpl"
+],
+"paperback novel (id book_fict_soft_tpl)": [
+"book_fict_soft_tpl"
+],
+"cigarette (id cig_lit)": [
+"cig_lit"
+],
+"cigar (id cigar_lit)": [
+"cigar_lit"
+],
+"joint (id joint_lit)": [
+"joint_lit"
+],
+"paper wrapper": [
+"wrapper"
+]
+}
+},
+"m009": {
+"names": {
+"tempered arm guard": [
+"armor_qt_armguard"
+],
+"tempered light arm guard": [
+"armor_qt_lightarmguard"
+]
+}
+},
+"m010": {
+"names": {
+"pair of faux fur winter survivor boots": [
+"boots_wsurvivor_nofur"
+],
+"faux fur duster": [
+"duster_faux_fur"
+],
+"pair of faux fur winter survivor gloves": [
+"gloves_wsurvivor_nofur"
+],
+"winter faux fur survivor hood": [
+"hood_wsurvivor_nofur"
+],
+"faux fur kevlar jumpsuit": [
+"wsurvivor_jumpsuit_nofur"
+],
+"xl faux fur winter survivor hood": [
+"xl_hood_wsurvivor_nofur"
+]
+}
+},
+"m011": {
+"names": {
+"high steel arm guard": [
+"armor_hc_armguard"
+],
+"high steel light arm guard": [
+"armor_hc_lightarmguard"
+]
+}
+},
+"m012": {
+"names": {
+"medium steel arm guard": [
+"armor_mc_armguard"
+],
+"medium steel light arm guard": [
+"armor_mc_lightarmguard"
+]
+}
+},
+"m013": {
+"names": {
+"riot chest guard": [
+"armor_riot_torso"
+],
+"heavy-duty flashlight (off)": [
+"heavy_flashlight"
+],
+"heavy-duty headlamp": [
+"wearable_big_light"
+]
+}
+},
+"m014": {
+"names": {
+"letter opener": [
+"office_letter_opener"
+],
+"silver (id silver_small)": [
+"silver_small"
+]
+}
+},
+"m015": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m016": {
+"names": {
+"junk plate armor": [
+"armor_junk_lightplate"
+],
+"junk ornamental plate armor": [
+"armor_junk_plate"
+],
+"plated leather armor": [
+"armor_plarmor"
+],
+"ō-yoroi": [
+"armor_samurai"
+],
+"cuirass": [
+"cuirass_lightplate"
+],
+"pair of steel leg guards": [
+"legguard_lightplate"
+],
+"medium steel mace": [
+"mc_mace"
+],
+"union suit": [
+"union_suit"
+]
+}
+},
+"m017": {
+"names": {
+"5-point anchor": [
+"dimensional_anchor"
+]
+}
+},
+"m018": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m019": {
+"names": {
+"glass shiv": [
+"glass_shiv"
+],
+"striped pants": [
+"striped_pants"
+]
+}
+},
+"m020": {
+"names": {
+"flashlight (off)": [
+"flashlight"
+],
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m021": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m022": {
+"names": {
+"leg ammo pouch": [
+"legpouch_large"
+]
+}
+},
+"m023": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m024": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m025": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m026": {
+"names": {
+"dress": [
+"dress"
+],
+"ripped jeans": [
+"jeans_ripped"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"leather skirt": [
+"skirt_leather"
+],
+"long skirt": [
+"skirt_long"
+],
+"compression shorts": [
+"under_armor_shorts"
+]
+}
+},
+"m027": {
+"names": {
+"flashlight (off)": [
+"flashlight"
+],
+"two-way radio": [
+"two_way_radio"
+]
+}
+},
+"m028": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m029": {
+"names": {
+"tunic": [
+"tunic"
+],
+"rag tunic": [
+"tunic_rag"
+]
+}
+},
+"m030": {
+"names": {
+"lump of budget steel": [
+"budget_steel_lump"
+],
+"lump of hardened steel": [
+"ch_steel_lump"
+],
+"lump of high steel": [
+"hc_steel_lump"
+],
+"lump of mild steel": [
+"lc_steel_lump"
+],
+"lump of medium steel": [
+"mc_steel_lump"
+],
+"lump of tempered steel": [
+"qt_steel_lump"
+]
+}
+},
+"m031": {
+"names": {
+"drive by wire controls (id drive_by_wire_controls)": [
+"drive_by_wire_controls"
+],
+"robot driving unit": [
+"robot_controls"
+],
+"turret control unit (id turret_controls)": [
+"turret_controls"
+]
+}
+},
+"m032": {
+"names": {
+"hardened heavy chestplate": [
+"armor_ch_heavy_chestplate"
+],
+"high steel heavy chestplate": [
+"armor_hc_heavy_chestplate"
+],
+"medium steel heavy chestplate": [
+"armor_mc_heavy_chestplate"
+],
+"tempered heavy chestplate": [
+"armor_qt_heavy_chestplate"
+]
+}
+},
+"m033": {
+"names": {
+"heated tank (60l)": [
+"heattank"
+]
+}
+},
+"m034": {
+"names": {}
+},
+"m035": {
+"names": {
+"motionless deer": [
+"mon_dermatik_incubator_deer"
+],
+"helpless dog": [
+"mon_dermatik_incubator_dog"
+]
+}
+},
+"m036": {
+"names": {
+"aug 100-round double drum magazine": [
+"augmag_100rd"
+],
+"mini-14 100-round double drum magazine": [
+"ruger100"
+]
+}
+},
+"m037": {
+"names": {}
+},
+"m038": {
+"names": {
+"dusted skeletal zombie": [
+"mon_skeleton_dusted"
+],
+"skeletal executioner": [
+"mon_skeleton_executioner"
+],
+"fungal stalk skeleton": [
+"mon_skeleton_fungalize"
+],
+"fungal skeletal zombie": [
+"mon_skeleton_fungus"
+],
+"sawbones": [
+"mon_skeleton_medical"
+],
+"skeletal reaper": [
+"mon_skeleton_reaper"
+],
+"skeletal slasher": [
+"mon_skeleton_slasher"
+]
+}
+},
+"m039": {
+"names": {
+"high steel rapier": [
+"hc_rapier"
+],
+"rapier (id rapier)": [
+"rapier"
+],
+"rapier (id rapier_fake)": [
+"rapier_fake"
+]
+}
+},
+"m040": {
+"names": {}
+},
+"m041": {
+"names": {
+"handful of nannyberries": [
+"nannyberries"
+],
+"handful of tupelo fruits": [
+"tupelo_fruit"
+]
+}
+},
+"m042": {
+"names": {
+"tiger wight": [
+"mon_ziger"
+],
+"spearcat hunter": [
+"mon_zougar_hunter"
+],
+"shadowcat": [
+"mon_zougar_shady"
+]
+}
+},
+"m043": {
+"names": {
+"aug 10-round magazine": [
+"augmag_10rd"
+],
+"mini-14 10-round magazine": [
+"ruger10"
+]
+}
+},
+"m044": {
+"names": {
+"mausketeer": [
+"mon_mausketeer"
+],
+"pack rat": [
+"mon_pack_rat"
+],
+"mouse of nema": [
+"mon_teke_mouse"
+],
+"tunnel runner": [
+"mon_tunnel_rat"
+]
+}
+},
+"m045": {},
+"m046": {},
+"m047": {},
+"m048": {},
+"m049": {},
+"m050": {},
+"m051": {},
+"m052": {},
+"m053": {},
+"m054": {},
+"m055": {},
+"m056": {},
+"m057": {},
+"m058": {},
+"m059": {}
+}
+}
