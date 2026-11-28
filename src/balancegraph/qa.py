@@ -49,7 +49,7 @@ MAKE = {
 
 
 def make(seed: int | None = None, n_each: int = 15) -> list[dict]:
-    seed = seed or {"v1": 20261128, "v2": 20261202, "v3": 20261204, "v4": 20261206}[timeline.QSET]
+    seed = seed or {"v1": 20261128, "v2": 20261202, "v3": 20261204, "v4": 20261206, "v5": 20261208}[timeline.QSET]
     rng = random.Random(seed)
     qs = []
     seen = {(q["qtype"], q["entity"], q.get("pr"), q.get("path"))  # 앞 판에서 쓴 문항은 다시 뽑지 않는다

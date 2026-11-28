@@ -1,0 +1,486 @@
+{
+"seed": 20261207,
+"note": "id·경로·PR·시각만. 질문 글은 time_qa.text(), 정답은 time_qa.gold().",
+"questions": [
+{
+"qtype": "before_pr",
+"entity": "ITEM:handflare_lit",
+"path": "use_action.moves",
+"pr": 81665,
+"qid": "t000"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:down_mattress",
+"path": "use_action.moves",
+"pr": 81665,
+"qid": "t001"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:gloves_wsurvivor",
+"path": "warmth",
+"pr": 85635,
+"qid": "t002"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:gloves_survivor",
+"path": "warmth",
+"pr": 85635,
+"qid": "t003"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:TAIL_THICK_BASH_CRIT",
+"path": "flat_bonuses[2].scale",
+"pr": 85269,
+"qid": "t004"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:smart_lamp",
+"path": "volume",
+"pr": 76029,
+"qid": "t005"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:scar_l",
+"path": "price_postapoc",
+"pr": 78947,
+"qid": "t006"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:ref_matches",
+"path": "use_action.moves_slow",
+"pr": 81665,
+"qid": "t007"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:clip223_10rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t008"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armor_lc_lightplate",
+"path": "armor[2].material[type=lc_steel].thickness",
+"pr": 87252,
+"qid": "t009"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:cig_lit",
+"path": "use_action[type=firestarter].moves",
+"pr": 81665,
+"qid": "t010"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_broadsword",
+"path": "steps[name=Rough grinding and filing the fuller].time",
+"pr": 86972,
+"qid": "t011"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:hood_wsurvivor_nofur",
+"path": "time",
+"pr": 85635,
+"qid": "t012"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:skull_cervine_spideer",
+"path": "volume",
+"pr": 87185,
+"qid": "t013"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:HOOVES_KICK_CRIT",
+"path": "flat_bonuses[0].scale",
+"pr": 85269,
+"qid": "t014"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:grenade_act",
+"path": "countdown_action.explosion.shrapnel.fragment_mass",
+"pr": 71585,
+"qid": "t015"
+},
+{
+"qtype": "before_pr",
+"entity": "npc_class:NC_godco_theresa",
+"path": "skills[skill=tailor].bonus",
+"pr": 80691,
+"qid": "t016"
+},
+{
+"qtype": "before_pr",
+"entity": "scenario:ambushed",
+"path": "start_of_cataclysm.day",
+"pr": 81492,
+"qid": "t017"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:lsurvivor_jumpsuit",
+"path": "weight",
+"pr": 85635,
+"qid": "t018"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:armguard_scrap",
+"path": "armor[0].material[type=budget_steel].covered_by_mat",
+"pr": 82946,
+"qid": "t019"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:kiln_done",
+"path": "weight",
+"pr": 77215,
+"qid": "t020"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:warhammer",
+"path": "melee_damage.stab",
+"pr": 86894,
+"qid": "t021"
+},
+{
+"qtype": "before_pr",
+"entity": "bionic:bio_flashlight_highmode",
+"path": "act_cost",
+"pr": 85398,
+"qid": "t022"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:flight_helmet",
+"path": "pocket_data[0].default_magazine",
+"pr": 75865,
+"qid": "t023"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:leg_sheath6",
+"path": "pocket_data[1].max_item_length",
+"pr": 77850,
+"qid": "t024"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:kpf9mag_8rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t025"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:marshmallow",
+"path": "container",
+"pr": 81964,
+"qid": "t026"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:tec9mag_10rd",
+"path": "weight",
+"pr": 71540,
+"qid": "t027"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:hsurvivor_jumpsuit",
+"path": "time",
+"pr": 85635,
+"qid": "t028"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:HOOVES_KICK_CRIT",
+"path": "flat_bonuses[1].scale",
+"pr": 85269,
+"qid": "t029"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:qt_nodachi",
+"path": "steps[name=Rough grinding].time",
+"pr": 86972,
+"qid": "t030"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:police_armory_any_9mm",
+"path": "entries[group=police_armory_glock_19].prob",
+"pr": 71145,
+"qid": "t031"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:TOE_TALONS_KICK_CRIT",
+"path": "flat_bonuses[0].scale",
+"pr": 85269,
+"qid": "t032"
+},
+{
+"qtype": "before_pr",
+"entity": "item_group:sidearms_cop",
+"path": "items[item=glock_22].prob",
+"pr": 71145,
+"qid": "t033"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:p08mag_8rd",
+"path": "volume",
+"pr": 71540,
+"qid": "t034"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:vibrator",
+"path": "charges_per_use",
+"pr": 76029,
+"qid": "t035"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:flint_steel",
+"path": "use_action.moves_slow",
+"pr": 81665,
+"qid": "t036"
+},
+{
+"qtype": "before_pr",
+"entity": "technique:ANTLERS_BASH",
+"path": "flat_bonuses[1].scale",
+"pr": 84912,
+"qid": "t037"
+},
+{
+"qtype": "before_pr",
+"entity": "ITEM:plums",
+"path": "price_postapoc",
+"pr": 80332,
+"qid": "t038"
+},
+{
+"qtype": "before_pr",
+"entity": "recipe:red_phosphorous",
+"path": "charges",
+"pr": 74722,
+"qid": "t039"
+},
+{
+"qtype": "in_release",
+"pr": 80046,
+"qid": "t040"
+},
+{
+"qtype": "in_release",
+"pr": 86568,
+"qid": "t041"
+},
+{
+"qtype": "in_release",
+"pr": 77850,
+"qid": "t042"
+},
+{
+"qtype": "in_release",
+"pr": 86578,
+"qid": "t043"
+},
+{
+"qtype": "in_release",
+"pr": 72952,
+"qid": "t044"
+},
+{
+"qtype": "in_release",
+"pr": 86580,
+"qid": "t045"
+},
+{
+"qtype": "in_release",
+"pr": 86340,
+"qid": "t046"
+},
+{
+"qtype": "in_release",
+"pr": 73937,
+"qid": "t047"
+},
+{
+"qtype": "in_release",
+"pr": 85972,
+"qid": "t048"
+},
+{
+"qtype": "in_release",
+"pr": 74400,
+"qid": "t049"
+},
+{
+"qtype": "in_release",
+"pr": 85380,
+"qid": "t050"
+},
+{
+"qtype": "in_release",
+"pr": 75865,
+"qid": "t051"
+},
+{
+"qtype": "in_release",
+"pr": 74056,
+"qid": "t052"
+},
+{
+"qtype": "in_release",
+"pr": 71961,
+"qid": "t053"
+},
+{
+"qtype": "in_release",
+"pr": 77139,
+"qid": "t054"
+},
+{
+"qtype": "in_release",
+"pr": 81373,
+"qid": "t055"
+},
+{
+"qtype": "in_release",
+"pr": 74722,
+"qid": "t056"
+},
+{
+"qtype": "in_release",
+"pr": 86603,
+"qid": "t057"
+},
+{
+"qtype": "in_release",
+"pr": 84835,
+"qid": "t058"
+},
+{
+"qtype": "in_release",
+"pr": 71540,
+"qid": "t059"
+},
+{
+"qtype": "in_release",
+"pr": 81705,
+"qid": "t060"
+},
+{
+"qtype": "in_release",
+"pr": 86369,
+"qid": "t061"
+},
+{
+"qtype": "in_release",
+"pr": 81963,
+"qid": "t062"
+},
+{
+"qtype": "in_release",
+"pr": 73297,
+"qid": "t063"
+},
+{
+"qtype": "in_release",
+"pr": 75725,
+"qid": "t064"
+},
+{
+"qtype": "in_release",
+"pr": 73643,
+"qid": "t065"
+},
+{
+"qtype": "in_release",
+"pr": 86581,
+"qid": "t066"
+},
+{
+"qtype": "in_release",
+"pr": 84686,
+"qid": "t067"
+},
+{
+"qtype": "in_release",
+"pr": 76176,
+"qid": "t068"
+},
+{
+"qtype": "in_release",
+"pr": 71145,
+"qid": "t069"
+},
+{
+"qtype": "in_release",
+"pr": 80935,
+"qid": "t070"
+},
+{
+"qtype": "in_release",
+"pr": 84590,
+"qid": "t071"
+},
+{
+"qtype": "in_release",
+"pr": 85831,
+"qid": "t072"
+},
+{
+"qtype": "in_release",
+"pr": 81740,
+"qid": "t073"
+},
+{
+"qtype": "in_release",
+"pr": 75340,
+"qid": "t074"
+},
+{
+"qtype": "in_release",
+"pr": 73654,
+"qid": "t075"
+},
+{
+"qtype": "in_release",
+"pr": 73257,
+"qid": "t076"
+},
+{
+"qtype": "in_release",
+"pr": 85513,
+"qid": "t077"
+},
+{
+"qtype": "in_release",
+"pr": 77904,
+"qid": "t078"
+},
+{
+"qtype": "in_release",
+"pr": 85269,
+"qid": "t079"
+}
+]
+}

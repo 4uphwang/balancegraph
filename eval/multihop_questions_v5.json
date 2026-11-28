@@ -1,0 +1,468 @@
+{
+"seed": 20261208,
+"note": "id·PR 번호만. 정답은 그래프에서 뽑았다.",
+"questions": [
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_meat_cocoon_tiny",
+"gold": [
+"ITEM:bone_tainted",
+"ITEM:fat_tainted",
+"ITEM:meat_tainted",
+"ITEM:tainted_marrow"
+],
+"qid": "m000"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_feral_jackboot",
+"gold": [
+"ITEM:duster_leather",
+"ITEM:energy_drink",
+"ITEM:foodplace_zero_drink",
+"ITEM:jeans_ripped",
+"ITEM:meth",
+"ITEM:pants_tactical",
+"ITEM:thermal_socks",
+"ITEM:trenchcoat_leather"
+],
+"qid": "m001"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_gasbag_impaler",
+"gold": [
+"ITEM:bone_tainted",
+"ITEM:fat_tainted",
+"ITEM:meat_tainted",
+"ITEM:tainted_marrow"
+],
+"qid": "m002"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_devourer_lab_sec",
+"gold": [
+"ITEM:m9mag"
+],
+"qid": "m003"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_mech_lifter",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m004"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_reenactor",
+"gold": [
+"ITEM:hardtack",
+"ITEM:long_underpants"
+],
+"qid": "m005"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_lab_security_drone_BM",
+"gold": [
+"ITEM:flashlight",
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m006"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_grocerybot",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m007"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_feral_fancy_crossbow",
+"gold": [
+"ITEM:dress",
+"ITEM:tux",
+"ITEM:union_suit"
+],
+"qid": "m008"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_structural_spur",
+"gold": [
+"ITEM:scrap"
+],
+"qid": "m009"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_marloss_zealot_m",
+"gold": [
+"ITEM:tunic",
+"ITEM:tunic_rag"
+],
+"qid": "m010"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_feral_maid_knife",
+"gold": [
+"ITEM:knife_large",
+"ITEM:tux",
+"ITEM:union_suit"
+],
+"qid": "m011"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_stiltwalker_1_1",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m012"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_mech_combat",
+"gold": [
+"ITEM:heavy_battery_cell",
+"ITEM:heavy_disposable_cell",
+"ITEM:heavy_plus_battery_cell",
+"ITEM:steel_chunk",
+"ITEM:steel_lump"
+],
+"qid": "m013"
+},
+{
+"qtype": "drop",
+"entity": "MONSTER:mon_zombie_medical_regenerating",
+"gold": [
+"ITEM:denim_shirt",
+"ITEM:dress",
+"ITEM:mask_dust",
+"ITEM:skirt",
+"ITEM:skirt_denim",
+"ITEM:skirt_long"
+],
+"qid": "m014"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:ch_elbow_guards",
+"gold": [
+"recipe:ch_elbow_guards_xs",
+"recipe:xl_ch_elbow_guards"
+],
+"pr": 86735,
+"qid": "m015"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armor_lc_heavyplate",
+"gold": [
+"recipe:xl_armor_ch_heavyplate",
+"recipe:xl_armor_hc_heavyplate",
+"recipe:xl_armor_lc_heavyplate",
+"recipe:xl_armor_mc_heavyplate",
+"recipe:xl_armor_qt_heavyplate"
+],
+"pr": 87181,
+"qid": "m016"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:qt_helmet_nasal",
+"gold": [
+"recipe:xl_qt_helmet_nasal",
+"recipe:xs_qt_helmet_nasal"
+],
+"pr": 86735,
+"qid": "m017"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:qt_knee_guards",
+"gold": [
+"recipe:qt_knee_guards_xs",
+"recipe:xl_qt_knee_guards"
+],
+"pr": 86735,
+"qid": "m018"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:ch_mirror_armor",
+"gold": [
+"recipe:xl_ch_mirror_armor",
+"recipe:xs_ch_mirror_armor"
+],
+"pr": 86735,
+"qid": "m019"
+},
+{
+"qtype": "inherit",
+"entity": "vehicle_part:hdboard_abstract",
+"gold": [
+"vehicle_part:hdboard",
+"vehicle_part:hdhalfboard"
+],
+"pr": 75850,
+"qid": "m020"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armguard_ch_brigandine",
+"gold": [
+"recipe:armguard_ch_brigandine_xs",
+"recipe:xl_armguard_ch_brigandine"
+],
+"pr": 86735,
+"qid": "m021"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armor_lc_plate",
+"gold": [
+"recipe:xl_armor_ch_plate",
+"recipe:xl_armor_hc_plate",
+"recipe:xl_armor_lc_plate",
+"recipe:xl_armor_mc_plate",
+"recipe:xl_armor_qt_plate"
+],
+"pr": 87181,
+"qid": "m022"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armguard_scrap",
+"gold": [
+"recipe:xl_armguard_scrap",
+"recipe:xs_armguard_scrap"
+],
+"pr": 82946,
+"qid": "m023"
+},
+{
+"qtype": "inherit",
+"entity": "ITEM:armor_lc_plate",
+"gold": [
+"ITEM:armor_ch_plate",
+"ITEM:armor_hc_plate",
+"ITEM:armor_mc_plate",
+"ITEM:armor_qt_plate"
+],
+"pr": 87252,
+"qid": "m024"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:ch_chainmail_aventail",
+"gold": [
+"recipe:xl_ch_chainmail_aventail",
+"recipe:xs_ch_chainmail_aventail"
+],
+"pr": 86735,
+"qid": "m025"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:armor_lc_lightplate",
+"gold": [
+"recipe:xl_armor_ch_lightplate",
+"recipe:xl_armor_hc_lightplate",
+"recipe:xl_armor_lc_lightplate",
+"recipe:xl_armor_mc_lightplate",
+"recipe:xl_armor_qt_lightplate"
+],
+"pr": 87252,
+"qid": "m026"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:legguard_ch_brigandine",
+"gold": [
+"recipe:legguard_ch_brigandine_xs",
+"recipe:xl_legguard_ch_brigandine"
+],
+"pr": 86735,
+"qid": "m027"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:helmet_bronze",
+"gold": [
+"recipe:xl_helmet_bronze",
+"recipe:xs_helmet_bronze"
+],
+"pr": 80858,
+"qid": "m028"
+},
+{
+"qtype": "inherit",
+"entity": "recipe:legguard_scrap",
+"gold": [
+"recipe:xl_legguard_scrap",
+"recipe:xs_legguard_scrap"
+],
+"pr": 80260,
+"qid": "m029"
+},
+{
+"qtype": "why",
+"entity": "MONSTER:base_drone",
+"path": "species",
+"gold": [
+73390
+],
+"qid": "m030"
+},
+{
+"qtype": "why",
+"entity": "ITEM:pot_canning",
+"path": "price_postapoc",
+"gold": [
+73283
+],
+"qid": "m031"
+},
+{
+"qtype": "why",
+"entity": "mutation:MUZZLE_BEAR",
+"path": "prereqs2",
+"gold": [
+85261
+],
+"qid": "m032"
+},
+{
+"qtype": "why",
+"entity": "ITEM:wearable_light",
+"path": "volume",
+"gold": [
+77461
+],
+"qid": "m033"
+},
+{
+"qtype": "why",
+"entity": "MONSTER:mon_zombie_brute_ninja",
+"path": "melee_damage",
+"gold": [
+84815
+],
+"qid": "m034"
+},
+{
+"qtype": "why",
+"entity": "MONSTER:mon_opossum",
+"path": "families",
+"gold": [
+75340
+],
+"qid": "m035"
+},
+{
+"qtype": "why",
+"entity": "ITEM:sourdough_starter_uncovered",
+"path": "weight",
+"gold": [
+81326
+],
+"qid": "m036"
+},
+{
+"qtype": "why",
+"entity": "ITEM:under_armor",
+"path": "warmth",
+"gold": [
+74189
+],
+"qid": "m037"
+},
+{
+"qtype": "why",
+"entity": "ITEM:platinum_small",
+"path": "price_postapoc",
+"gold": [
+87411
+],
+"qid": "m038"
+},
+{
+"qtype": "why",
+"entity": "ITEM:brandied_fruit",
+"path": "use_action",
+"gold": [
+73396
+],
+"qid": "m039"
+},
+{
+"qtype": "why",
+"entity": "MONSTER:mon_zombie_base",
+"path": "flags",
+"gold": [
+84201
+],
+"qid": "m040"
+},
+{
+"qtype": "why",
+"entity": "ITEM:bag_canvas",
+"path": "pocket_data[0].magazine_well",
+"gold": [
+81108
+],
+"qid": "m041"
+},
+{
+"qtype": "why",
+"entity": "faction:exodii",
+"path": "price_rules",
+"gold": [
+84738,
+86146
+],
+"qid": "m042"
+},
+{
+"qtype": "why",
+"entity": "ITEM:armor_ch_lightarmguard",
+"path": "replace_materials",
+"gold": [
+87144
+],
+"qid": "m043"
+},
+{
+"qtype": "why",
+"entity": "martial_art:style_judo",
+"path": "weapon_category",
+"gold": [
+75940
+],
+"qid": "m044"
+}
+]
+}

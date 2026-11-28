@@ -1,0 +1,565 @@
+{
+"note": "qa score --offline용 정답 표. 값은 CDDA 게임 데이터(CC BY-SA 3.0)",
+"questions": {
+"t000": {
+"gold": 50
+},
+"t001": {
+"gold": 100
+},
+"t002": {
+"gold": 75
+},
+"t003": {
+"gold": 15
+},
+"t004": {
+"gold": 0.75
+},
+"t005": {
+"gold": "500 ml"
+},
+"t006": {
+"gold": "22 USD 50 cent"
+},
+"t007": {
+"gold": 1000
+},
+"t008": {
+"gold": "10 ml"
+},
+"t009": {
+"gold": 0.8
+},
+"t010": {
+"gold": 200
+},
+"t011": {
+"gold": "4 h 15 m"
+},
+"t012": {
+"gold": "6 h"
+},
+"t013": {
+"gold": "72 L"
+},
+"t014": {
+"gold": 0.75
+},
+"t015": {
+"gold": 0.08
+},
+"t016": {
+"gold": 6
+},
+"t017": {
+"gold": 61
+},
+"t018": {
+"gold": "5563 g"
+},
+"t019": {
+"gold": 75
+},
+"t020": {
+"gold": "8142 g"
+},
+"t021": {
+"gold": 23
+},
+"t022": {
+"gold": "15 J"
+},
+"t023": {
+"gold": "light_plus_battery_cell"
+},
+"t024": {
+"gold": "10 cm"
+},
+"t025": {
+"gold": "70 ml"
+},
+"t026": {
+"gold": "bag_plastic_small"
+},
+"t027": {
+"gold": "64 g"
+},
+"t028": {
+"gold": "20 h"
+},
+"t029": {
+"gold": 4.4
+},
+"t030": {
+"gold": "4 h"
+},
+"t031": {
+"gold": 50
+},
+"t032": {
+"gold": 4.4
+},
+"t033": {
+"gold": 20
+},
+"t034": {
+"gold": "78 ml"
+},
+"t035": {
+"gold": 10
+},
+"t036": {
+"gold": 5000
+},
+"t037": {
+"gold": 0.5
+},
+"t038": {
+"gold": "1 USD"
+},
+"t039": {
+"gold": 3
+},
+"t040": {
+"gold": true
+},
+"t041": {
+"gold": false
+},
+"t042": {
+"gold": true
+},
+"t043": {
+"gold": false
+},
+"t044": {
+"gold": true
+},
+"t045": {
+"gold": false
+},
+"t046": {
+"gold": false
+},
+"t047": {
+"gold": true
+},
+"t048": {
+"gold": false
+},
+"t049": {
+"gold": true
+},
+"t050": {
+"gold": false
+},
+"t051": {
+"gold": true
+},
+"t052": {
+"gold": true
+},
+"t053": {
+"gold": true
+},
+"t054": {
+"gold": true
+},
+"t055": {
+"gold": true
+},
+"t056": {
+"gold": true
+},
+"t057": {
+"gold": false
+},
+"t058": {
+"gold": false
+},
+"t059": {
+"gold": true
+},
+"t060": {
+"gold": true
+},
+"t061": {
+"gold": false
+},
+"t062": {
+"gold": false
+},
+"t063": {
+"gold": true
+},
+"t064": {
+"gold": true
+},
+"t065": {
+"gold": true
+},
+"t066": {
+"gold": false
+},
+"t067": {
+"gold": false
+},
+"t068": {
+"gold": true
+},
+"t069": {
+"gold": true
+},
+"t070": {
+"gold": true
+},
+"t071": {
+"gold": false
+},
+"t072": {
+"gold": false
+},
+"t073": {
+"gold": false
+},
+"t074": {
+"gold": true
+},
+"t075": {
+"gold": true
+},
+"t076": {
+"gold": true
+},
+"t077": {
+"gold": false
+},
+"t078": {
+"gold": true
+},
+"t079": {
+"gold": false
+},
+"m000": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m001": {
+"names": {
+"leather duster": [
+"duster_leather"
+],
+"energy drink": [
+"energy_drink"
+],
+"foodplace's refreshing drink™": [
+"foodplace_zero_drink"
+],
+"ripped jeans": [
+"jeans_ripped"
+],
+"low-grade methamphetamine": [
+"meth"
+],
+"tactical pants": [
+"pants_tactical"
+],
+"pair of thermal electric socks": [
+"thermal_socks"
+],
+"leather trenchcoat": [
+"trenchcoat_leather"
+]
+}
+},
+"m002": {
+"names": {
+"tainted bone": [
+"bone_tainted"
+],
+"tainted fat": [
+"fat_tainted"
+],
+"chunk of tainted meat": [
+"meat_tainted"
+],
+"tainted bone marrow": [
+"tainted_marrow"
+]
+}
+},
+"m003": {
+"names": {
+"m9 15-round magazine": [
+"m9mag"
+]
+}
+},
+"m004": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m005": {
+"names": {
+"hardtack": [
+"hardtack"
+],
+"long underwear bottom": [
+"long_underpants"
+]
+}
+},
+"m006": {
+"names": {
+"flashlight (off)": [
+"flashlight"
+],
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m007": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m008": {
+"names": {
+"dress": [
+"dress"
+],
+"tuxedo": [
+"tux"
+],
+"union suit": [
+"union_suit"
+]
+}
+},
+"m009": {
+"names": {
+"scrap metal": [
+"scrap"
+]
+}
+},
+"m010": {
+"names": {
+"tunic": [
+"tunic"
+],
+"rag tunic": [
+"tunic_rag"
+]
+}
+},
+"m011": {
+"names": {
+"large kitchen knife": [
+"knife_large"
+],
+"tuxedo": [
+"tux"
+],
+"union suit": [
+"union_suit"
+]
+}
+},
+"m012": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m013": {
+"names": {
+"heavy battery (id heavy_battery_cell)": [
+"heavy_battery_cell"
+],
+"heavy disposable battery": [
+"heavy_disposable_cell"
+],
+"heavy battery (high-capacity) (id heavy_plus_battery_cell)": [
+"heavy_plus_battery_cell"
+],
+"chunk of steel": [
+"steel_chunk"
+],
+"lump of steel": [
+"steel_lump"
+]
+}
+},
+"m014": {
+"names": {
+"denim shirt": [
+"denim_shirt"
+],
+"dress": [
+"dress"
+],
+"dust mask": [
+"mask_dust"
+],
+"skirt": [
+"skirt"
+],
+"jean skirt": [
+"skirt_denim"
+],
+"long skirt": [
+"skirt_long"
+]
+}
+},
+"m015": {
+"names": {}
+},
+"m016": {
+"names": {}
+},
+"m017": {
+"names": {}
+},
+"m018": {
+"names": {}
+},
+"m019": {
+"names": {}
+},
+"m020": {
+"names": {
+"heavy-duty board": [
+"hdboard"
+],
+"heavy-duty quarterpanel": [
+"hdhalfboard"
+]
+}
+},
+"m021": {
+"names": {}
+},
+"m022": {
+"names": {}
+},
+"m023": {
+"names": {}
+},
+"m024": {
+"names": {
+"case hardened plate armor": [
+"armor_ch_plate"
+],
+"high steel plate armor (id armor_hc_plate)": [
+"armor_hc_plate"
+],
+"medium steel plate armor (id armor_mc_plate)": [
+"armor_mc_plate"
+],
+"tempered plate armor": [
+"armor_qt_plate"
+]
+}
+},
+"m025": {
+"names": {}
+},
+"m026": {
+"names": {}
+},
+"m027": {
+"names": {}
+},
+"m028": {
+"names": {}
+},
+"m029": {
+"names": {}
+},
+"m030": {},
+"m031": {},
+"m032": {},
+"m033": {},
+"m034": {},
+"m035": {},
+"m036": {},
+"m037": {},
+"m038": {},
+"m039": {},
+"m040": {},
+"m041": {},
+"m042": {},
+"m043": {},
+"m044": {}
+}
+}
