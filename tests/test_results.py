@@ -39,6 +39,12 @@ def test_history_vs_master(monkeypatch):
     assert _score("v2", "graph3", monkeypatch)["history_vs_master"]["acc"] == 0.6
 
 
+@pytest.mark.parametrize(("version", "acc"), [("v2", 0.8), ("v3", 0.714)])
+def test_history_vs_master_graph4m(version, acc, monkeypatch):
+    """graph4m: master 전체 이력으로 묻고 바깥 변경도 읽으면 실제 이력 기준 정답이 오른다."""
+    assert _score(version, "graph4m", monkeypatch)["history_vs_master"]["acc"] == acc
+
+
 @pytest.mark.parametrize("method,hit1", [
     ("bge", [0.575, 0.545, 0.397]),
     ("qwen+bm25|rerank50", [0.691, 0.619, 0.524]),

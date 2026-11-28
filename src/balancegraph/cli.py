@@ -29,7 +29,7 @@ def main() -> None:
     a = sub.add_parser("qa", help="4장: 벡터만 vs 그래프+벡터 질의응답(Haiku). make는 무료, run은 유료")
     a.add_argument("action", choices=["make", "run", "score", "export", "verify"])
     a.add_argument("--offline", action="store_true", help="score: results/와 eval/gold_*.json만으로 채점(가공 데이터·API 불필요)")
-    a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h", "graph3", "graph4", "graph5"],
+    a.add_argument("--system", choices=["vector", "graph", "graph2", "graph2h", "graph3", "graph4", "graph5", "graph4m"],
                    default="vector")
     a.add_argument("--rep", type=int, default=1, help="같은 문항을 몇 번째로 다시 푸는지(2 이상이면 폴더·결과 이름에 -r2처럼 붙는다)")
     a.add_argument("--partner", default=None, help="score: 따로 한 번 더 답한 실행 이름(예: graph4-r2). 답이 다르면 답하지 않는 규칙도 잰다")

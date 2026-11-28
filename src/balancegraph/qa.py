@@ -184,6 +184,14 @@ CYPHER_SYSTEM4 = CYPHER_SYSTEM3 + """
 - When the question names the type of an entity ("the recipe X", "the item X"), use only the uid of that type, even if
   another entity type has the same id."""
 
+# graph4m(2026-11-29): "바뀐 횟수"를 Balance PR이 아니라 master 전체 이력으로 묻는다. 바깥 변경(3장 보강)을 스키마에 알린다
+CYPHER_SYSTEM4M = CYPHER_SYSTEM4 + """
+- (OutsideChange {path, pr, new, valid_from, source:'git-history'})-[:ON]->(Entity): a change to the entity made in master
+  OUTSIDE the collected balance PRs (other PRs). It has no old value. When a question asks about the full master history,
+  count both direct balance Changes (cosmetic:false, inherited:false) and OutsideChanges on the same path, and return
+  the PR numbers of both."""
+MASTER_Q = " Count every change in the full master git history: balance PRs and all other PRs."
+
 _KIND = {"recipe": "recipe:", "item": "ITEM:", "monster": "MONSTER:"}
 
 
@@ -369,12 +377,13 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path, r
     그 기록을 그대로 쓰고, 빈 결과였던 문항만 다시 푼다."""
     out.mkdir(parents=True, exist_ok=True)
     nm = names()
-    texts = [text(q, nm) for q in qs]
+    texts = [text(q, nm) + (MASTER_Q if system_name == "graph4m" and q["qtype"] == "history" else "") for q in qs]
     k = 10 if system_name == "vector" else 5
     hits = index.search(texts, k)
-    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3", "graph4", "graph5") else None
-    g3 = system_name in ("graph3", "graph4", "graph5")
-    g4 = system_name in ("graph4", "graph5")
+    resolve = Resolver() if system_name in ("graph2", "graph2h", "graph3", "graph4", "graph5", "graph4m") else None
+    g3 = system_name in ("graph3", "graph4", "graph5", "graph4m")
+    g4 = system_name in ("graph4", "graph5", "graph4m")
+    g4m = system_name == "graph4m"
     g5 = system_name == "graph5"
     recs = []
     with driver() as d, d.session(default_access_mode="READ") as s:
@@ -394,7 +403,7 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path, r
                 first_cy = prev["cypher"]  # graph4가 실제로 쓴 빈 결과 쿼리에서 출발한다(첫 쿼리를 새로 뽑지 않는다)
             rec = {"qid": q["qid"], "question": t, "retrieved_prs": [ch["pr"] for _, ch in h], "cost": 0.0}
             ctx = _ctx_chunks(h)
-            if system_name in ("graph", "graph2", "graph2h", "graph3", "graph4", "graph5"):
+            if system_name in ("graph", "graph2", "graph2h", "graph3", "graph4", "graph5", "graph4m"):
                 hint, ef = "", ""
                 if resolve:
                     found = resolve(t)
@@ -405,9 +414,9 @@ def answer(system_name: str, qs: list[dict], index, budget: Budget, out: Path, r
                     if found:
                         hint = "\n\nEntities found in the question (match by uid): " + "; ".join(
                             f"'{ph}' -> {', '.join(us)}" for ph, us in found)
-                    ef = (facts(s, uids, max_paths=30, focus=t) if g3 else
+                    ef = (facts(s, uids, max_paths=30, focus=t, outside=g4m) if g3 else
                           facts(s, uids, outside=system_name == "graph2h"))
-                csys = CYPHER_SYSTEM4 if g4 else CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
+                csys = CYPHER_SYSTEM4M if g4m else CYPHER_SYSTEM4 if g4 else CYPHER_SYSTEM3 if g3 else CYPHER_SYSTEM
                 run = (lambda cy: run_cypher3(s, cy)) if g3 else (lambda cy: (*run_cypher(s, cy), None))
                 if first_cy is not None:
                     cy = first_cy
